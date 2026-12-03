@@ -1,0 +1,17 @@
+# Normalize line endings (important on WSL/Windows)
+* text=auto eol=lf
+
+*.py    text diff=python
+*.md    text diff=markdown
+*.sh    text eol=lf
+*.bat   text eol=crlf
+
+# Binary files
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.nc    binary
+*.grib  binary
+*.grib2 binary

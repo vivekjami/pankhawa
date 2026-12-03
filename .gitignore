@@ -1,0 +1,71 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Package managers / tooling caches
+.uv/
+.pdm-python
+.pdm-build/
+__pypackages__/
+
+# Testing / coverage / type checking / linting
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# --- Secrets & local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Data / logs (wind & migration data can get large) ---
+*.log
+logs/
+data/raw/
+data/cache/
+*.sqlite3
+*.db
+*.nc
+*.grib
+*.grib2
+
+# --- Web frontend (if added later) ---
+node_modules/
+.next/
+.cache/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
