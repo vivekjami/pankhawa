@@ -1,0 +1,9 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        files: ^pipeline/
+      - id: ruff-format
+        files: ^pipeline/
+  # prettier and eslint hooks are added with the web app (P0-SETUP-07)
