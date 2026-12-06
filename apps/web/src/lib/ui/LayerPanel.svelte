@@ -11,7 +11,8 @@
 	const items: { id: Layer; label: string; sub: string }[] = [
 		{ id: 'wind', label: 'Wind', sub: 'Live flow' },
 		{ id: 'outlook', label: 'Outlook', sub: 'Migration forecast' },
-		{ id: 'birds', label: 'Birds', sub: 'Recent sightings' }
+		{ id: 'birds', label: 'Birds', sub: 'Recent sightings' },
+		{ id: 'tracks', label: 'Tagged birds', sub: 'Satellite journeys' }
 	];
 	const heights = [
 		{ id: 'sfc', label: 'Surface' },
@@ -57,7 +58,11 @@
 							<span class="dot" aria-hidden="true"></span>
 							<span class="txt">
 								<span class="label">{it.label}</span>
-								<span class="sub">{it.sub}</span>
+								<span class="sub">
+									{it.id === 'tracks' && manifestState.isSample
+										? 'Sample journeys (synthetic)'
+										: it.sub}
+								</span>
 							</span>
 							<span class="switch" aria-hidden="true"><span></span></span>
 						</button>
@@ -79,6 +84,11 @@
 					{/each}
 				</div>
 			</div>
+
+			<label class="arrows">
+				<input type="checkbox" bind:checked={layerState.arrows} />
+				Direction arrows
+			</label>
 
 			<div class="group">
 				<span class="eyebrow">Colour wind by</span>
@@ -187,6 +197,29 @@
 	}
 	.row.birds {
 		--c: var(--bird-light);
+	}
+	.row.tracks {
+		--c: #ffd29a;
+	}
+	.row.tracks .dot {
+		border-radius: 2px;
+		height: 0.2rem;
+		width: 1rem;
+	}
+	.arrows {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2rem;
+		padding: 0 0.4rem;
+		font-size: 0.82rem;
+		color: var(--text);
+		cursor: pointer;
+	}
+	.arrows input {
+		width: 1rem;
+		height: 1rem;
+		accent-color: var(--wind-slow);
 	}
 	.dot {
 		width: 0.7rem;

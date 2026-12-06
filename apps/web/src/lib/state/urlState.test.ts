@@ -9,7 +9,7 @@ describe('urlState', () => {
 			view: undefined,
 			t: undefined,
 			lvl: 'sfc',
-			layers: ['wind', 'birds', 'outlook']
+			layers: ['wind', 'birds', 'outlook', 'tracks']
 		});
 	});
 	it('round-trips', () => {
@@ -32,6 +32,8 @@ describe('urlState', () => {
 		expect(q('lat=10&lon=20').view).toBeUndefined();
 	});
 	it('omits defaults when serializing', () => {
-		expect(serializeUrlState({ lvl: 'sfc', layers: ['wind', 'birds', 'outlook'] })).toBe('');
+		expect(serializeUrlState({ lvl: 'sfc', layers: ['wind', 'birds', 'outlook', 'tracks'] })).toBe(
+			''
+		);
 	});
 });

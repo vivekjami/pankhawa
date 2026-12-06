@@ -3,7 +3,7 @@ import type { View } from '$lib/map/createMap';
 
 export const LEVELS = ['sfc', 'p925', 'p850', 'p700'] as const;
 export type Level = (typeof LEVELS)[number];
-export const LAYERS = ['wind', 'birds', 'outlook'] as const;
+export const LAYERS = ['wind', 'birds', 'outlook', 'tracks'] as const;
 export type Layer = (typeof LAYERS)[number];
 
 export interface UrlState {
@@ -14,7 +14,7 @@ export interface UrlState {
 	layers: Layer[];
 }
 
-const DEFAULT_LAYERS: Layer[] = ['wind', 'birds', 'outlook'];
+const DEFAULT_LAYERS: Layer[] = ['wind', 'birds', 'outlook', 'tracks'];
 const TIME = /^\d{8}T\d{2}Z$/;
 
 function num(v: string | null, lo: number, hi: number): number | undefined {

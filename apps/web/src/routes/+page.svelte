@@ -30,6 +30,9 @@
 	import { pickTier } from '$lib/wind/particles';
 	import { nightFor, OutlookLayer } from '$lib/outlook/outlook';
 	import { loadCities, nearestPlace } from '$lib/sky/places';
+	import { WindArrows } from '$lib/wind/arrows';
+	import { loadTrack, loadTracksIndex, TracksLayer, type Track } from '$lib/tracks/tracks';
+	import TrackCard from '$lib/ui/TrackCard.svelte';
 
 	/** Overlays sit under coastlines, borders and labels. */
 	const UNDER = 'water_coast';
@@ -42,6 +45,10 @@
 	let sightings = $state<Sightings | null>(null);
 	let place = $state<{ name: string; sub?: string; lat: number; lon: number } | null>(null);
 	let hint = $state(true);
+	let arrows = $state<WindArrows | null>(null);
+	let tracksLayer: TracksLayer | null = null;
+	let tracks = $state<Track[]>([]);
+	let track = $state<Track | null>(null);
 	let marker: Marker | null = null;
 	let pulsing = false;
 
@@ -50,7 +57,12 @@
 
 	function start(map: Map) {
 		map.on('moveend', () => writeUrl(map));
-		map.on('click', (e) => void pickPoint(e.lngLat.lat, e.lngLat.lng));
+		map.on('click', (e) => {
+			// a tagged bird's route or head takes the tap; anywhere else opens the place card
+			const t = tracksLayer?.trackAt(e.point);
+			if (t && layerState.has('tracks')) selectTrack(t, false);
+			else void pickPoint(e.lngLat.lat, e.lngLat.lng);
+		});
 		mapRef = map;
 		const nav = navigator as Navigator & {
 			deviceMemory?: number;
@@ -67,7 +79,9 @@
 		);
 		windLayer = layer;
 		heat = new WindHeat(map, UNDER);
+		arrows = new WindArrows(map);
 		setTimeout(() => (hint = false), 9000);
+		void showTracks(map);
 	}
 
 	// the controller and the outlook need the manifest; it may arrive after the map
@@ -77,7 +91,10 @@
 		if (!m || !map || !windLayer) return;
 		if (!controller) {
 			const c = new WindController(map, windLayer, DATA_BASE, m);
-			c.onwind = (w) => heat?.set(w);
+			c.onwind = (w) => {
+				heat?.set(w);
+				arrows?.set(w);
+			};
 			controller = c;
 		}
 		if (!outlook && m.outlook)
@@ -102,7 +119,45 @@
 		const on = layerState.has('wind');
 		windLayer?.setVisible(on);
 		heat?.setVisible(on);
+		arrows?.setVisible(on && layerState.arrows);
 	});
+	$effect(() => tracksLayer?.setVisible(layerState.has('tracks') && tracks.length > 0));
+
+	/** Tagged-bird journeys; an empty index (no studies yet) shows nothing. */
+	async function showTracks(map: Map) {
+		try {
+			const index = await loadTracksIndex(DATA_BASE);
+			if (!index.tracks.length) return;
+			const loaded = await Promise.all(index.tracks.map((t) => loadTrack(DATA_BASE, t)));
+			tracksLayer = new TracksLayer(map);
+			tracksLayer.show(loaded);
+			tracks = tracksLayer.tracks;
+			map.on('mouseenter', 'tracks-line', () => (map.getCanvas().style.cursor = 'pointer'));
+			map.on('mouseleave', 'tracks-line', () => (map.getCanvas().style.cursor = ''));
+		} catch (e) {
+			console.warn('tracks failed', e);
+		}
+	}
+
+	function selectTrack(t: Track, fly = true) {
+		hint = false;
+		place = null;
+		marker?.remove();
+		track = t;
+		if (!layerState.has('tracks')) layerState.toggle('tracks');
+		if (fly && mapRef) {
+			const b = new maplibregl.LngLatBounds();
+			for (const c of t.coords) b.extend(c);
+			const narrow = window.innerWidth < 860;
+			mapRef.fitBounds(b, {
+				padding: narrow
+					? { top: 120, bottom: 360, left: 30, right: 30 }
+					: { top: 90, bottom: 180, left: 360, right: 300 },
+				maxZoom: 6,
+				duration: 1800
+			});
+		}
+	}
 	$effect(() => {
 		const month = timeState.ms ? new Date(timeState.ms).getUTCMonth() + 1 : 0;
 		const h = layerState.tailwind && month ? defaultHeading(month) : null;
@@ -160,6 +215,7 @@
 	/** A tapped point gets the name of the nearest town, when there is one close by. */
 	async function pickPoint(lat: number, lon: number) {
 		hint = false;
+		track = null;
 		place = { name: `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`, lat, lon };
 		showMarker(lat, lon);
 		const near = nearestPlace(await loadCities(), lat, lon);
@@ -169,6 +225,7 @@
 
 	function pickPlace(p: { name: string; lat: number; lon: number }) {
 		hint = false;
+		track = null;
 		place = { ...p, sub: 'Place' };
 		showMarker(p.lat, p.lon);
 		mapRef?.flyTo({ center: [p.lon, p.lat], zoom: Math.max(mapRef.getZoom(), 6), duration: 1800 });
@@ -230,14 +287,17 @@
 	{#if place}
 		<PlaceCard {place} {controller} {outlook} {sightings} onclose={closePlace} />
 	{/if}
-	{#if hint && !place}
+	{#if track}
+		<TrackCard {track} {controller} onclose={() => (track = null)} />
+	{/if}
+	{#if hint && !place && !track}
 		<p class="hint panel" role="status">
 			<span class="tap" aria-hidden="true"></span>
 			Tap anywhere to read the wind, the outlook and the birds there
 		</p>
 	{/if}
 	<TimeBar />
-	{#if !place}<Legend />{/if}
+	{#if !place && !track}<Legend {tracks} onselect={(t) => selectTrack(t)} />{/if}
 </div>
 
 <style>

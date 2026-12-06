@@ -36,3 +36,8 @@ segments into a 2D canvas laid over the map. Trails come from fading the canvas 
   from the same blended sampler into a MapLibre canvas source. Rows are resampled to even
   Mercator spacing so the field sits correctly on the globe. It is redrawn at most every 180 ms.
 - Still not measured on real phones.
+- Particle drift is now set in screen pixels (3 px/s per m/s at every zoom) from the metres per
+  pixel at the map centre. The earlier zoom-based scale moved a 10 m/s wind about 3 px/s at the
+  default view, so particles read as dots and direction was hard to see.
+- A sparse grid of direction arrows (one per 64 px, length and brightness by speed) sits over the
+  particles, so direction is readable in a still frame; it can be switched off.

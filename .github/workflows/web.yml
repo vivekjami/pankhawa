@@ -46,6 +46,9 @@ jobs:
       - name: e2e - tap for a place card
         if: always()
         run: pnpm exec playwright test --reporter=github -g "tapping the map"
+      - name: e2e - tagged birds
+        if: always()
+        run: pnpm exec playwright test --reporter=github -g "tagged-bird journeys"
       - name: e2e - a copied URL
         if: always()
         run: pnpm exec playwright test --reporter=github -g "a copied URL"

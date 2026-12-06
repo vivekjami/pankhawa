@@ -39,7 +39,7 @@ test('scrubbing moves the time and the URL', async ({ page }) => {
 
 test('shows and hides sightings', async ({ page }) => {
 	await page.waitForFunction(() => (window as unknown as Win).__map?.getLayer('sightings-circles'));
-	const birds = page.getByRole('button', { name: 'Birds' });
+	const birds = page.getByRole('button', { name: /^Birds/ });
 	await birds.click();
 	await expect(birds).toHaveAttribute('aria-pressed', 'false');
 	await birds.click();
@@ -68,6 +68,12 @@ test('tapping the map opens a place card', async ({ page }) => {
 	await page.mouse.click(640, 400);
 	await expect(page.getByRole('article')).toBeVisible();
 	await expect(page.getByText('Birds nearby')).toBeVisible();
+});
+
+test('tagged-bird journeys open a track card', async ({ page }) => {
+	await page.getByRole('button', { name: 'Bar-headed Goose' }).click();
+	await expect(page.getByText('km flown')).toBeVisible();
+	await expect(page.getByText('Synthetic sample track, not real data')).toBeVisible();
 });
 
 test('a copied URL restores the view', async ({ page }) => {
