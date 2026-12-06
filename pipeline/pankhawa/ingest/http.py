@@ -71,6 +71,9 @@ class UrllibHttp:
             headers["Range"] = f"bytes={byte_range[0]}-{end}"
         return self._request(url, "GET", headers)
 
+    def get_with_headers(self, url: str, headers: dict[str, str]) -> bytes:
+        return self._request(url, "GET", headers)
+
     def exists(self, url: str) -> bool:
         try:
             self._request(url, "HEAD", {})

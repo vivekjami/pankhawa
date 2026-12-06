@@ -97,6 +97,26 @@ def wind_backfill(
 
 
 @app.command()
+def sightings(dry_run: bool = DryRun) -> None:
+    """Daily migrant sightings from eBird, snapped to 0.5 degree cells (A§12.1)."""
+    from pankhawa import sightings_job as sj
+    from pankhawa.ingest.ebird import EBird
+
+    settings = get_settings()
+    state = open_state(settings)
+    ref = settings.reference_dir
+    client = EBird(UrllibHttp(retries=3), settings.ebird_api_key)
+    run_job(
+        "sightings",
+        sj.sightings_job(client, ref / "migrants.csv", ref / "ebird_regions.txt"),
+        settings,
+        state,
+        publisher_for(settings, state, dry_run),
+        dry_run=dry_run,
+    )
+
+
+@app.command()
 def retention(dry_run: bool = DryRun) -> None:
     """Delete expired files from R2 and the VM (ARCHITECTURE §7.5)."""
     settings = get_settings()

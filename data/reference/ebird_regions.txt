@@ -1,0 +1,44 @@
+# eBird region codes (ISO 3166-2 for Indian states). Verify against the eBird API
+# https://api.ebird.org/v2/ref/region/list/subnational1/IN before the first live run.
+# Smaller regions keep each request under the API's 10,000-record cap.
+IN-AN
+IN-AP
+IN-AR
+IN-AS
+IN-BR
+IN-CH
+IN-CT
+IN-DL
+IN-DN
+IN-GA
+IN-GJ
+IN-HP
+IN-HR
+IN-JH
+IN-JK
+IN-KA
+IN-KL
+IN-LA
+IN-MH
+IN-ML
+IN-MN
+IN-MP
+IN-MZ
+IN-NL
+IN-OR
+IN-PB
+IN-PY
+IN-RJ
+IN-SK
+IN-TN
+IN-TR
+IN-UP
+IN-UT
+IN-WB
+# neighbours on the flyway
+NP
+BD
+BT
+LK
+PK
+MV

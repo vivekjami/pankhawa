@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     public_base_url: str = "https://data.pankhawa.org"
 
     ebird_api_key: str = ""
+    reference_override: str = ""  # REFERENCE_OVERRIDE; default <base_dir>/app/data/reference
     r2_account_id: str = ""
     r2_access_key_id: str = ""
     r2_secret_access_key: str = ""
@@ -31,6 +32,11 @@ class Settings(BaseSettings):
     @property
     def base_dir_path(self) -> Path:
         return Path(self.base_dir)
+
+    @property
+    def reference_dir(self) -> Path:
+        """Reference data (migrants list, regions): the checked-out repo on the VM."""
+        return Path(self.reference_override or Path(self.base_dir) / "app" / "data" / "reference")
 
     @property
     def work_root(self) -> Path:
