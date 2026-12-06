@@ -1,5 +1,6 @@
 <script lang="ts">
 	import MapView from '$lib/map/MapView.svelte';
+	import Legend from '$lib/ui/Legend.svelte';
 </script>
 
 <svelte:head>
@@ -10,4 +11,14 @@
 	/>
 </svelte:head>
 
-<MapView />
+<div class="stage">
+	<MapView />
+	<Legend />
+</div>
+
+<style>
+	.stage {
+		position: fixed;
+		inset: 0;
+	}
+</style>
