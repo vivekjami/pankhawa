@@ -52,6 +52,20 @@ class JobContext:
     info: dict[str, Any] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     outputs: list[Path] = field(default_factory=list)
+    raw_dir: Path = Path("raw")
+    publisher: R2Publisher | None = None
+
+    def upload_now(self) -> list[str]:
+        """Upload the outputs registered so far and forget them.
+
+        For long jobs (backfill) that must not record progress in the ledger before the files
+        it refers to are actually published.
+        """
+        if self.dry_run or self.publisher is None:
+            return []  # nothing is uploaded; outputs stay registered for the final sync
+        uploaded = self.publisher.sync(self.outputs).uploaded if self.outputs else []
+        self.outputs.clear()
+        return uploaded
 
     def add_output(self, path: Path) -> None:
         """Register a file under ``publish_dir`` to upload when the job succeeds."""
@@ -143,7 +157,16 @@ def _run_locked(
     work_dir.mkdir(parents=True, exist_ok=True)
     publish_dir = settings.publish_root
     publish_dir.mkdir(parents=True, exist_ok=True)
-    ctx = JobContext(job, run_id, work_dir, publish_dir, state, dry_run)
+    ctx = JobContext(
+        job,
+        run_id,
+        work_dir,
+        publish_dir,
+        state,
+        dry_run,
+        raw_dir=settings.base_dir_path / "raw",
+        publisher=publisher,
+    )
     pinger.ping(job, "/start")
     run_open = True
     try:

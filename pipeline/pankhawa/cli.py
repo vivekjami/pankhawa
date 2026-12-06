@@ -10,7 +10,9 @@ from typing import Any
 import typer
 
 from pankhawa import __version__
+from pankhawa import wind_job as wind_mod
 from pankhawa.config import Settings, get_settings
+from pankhawa.ingest.http import Http, UrllibHttp
 from pankhawa.jobs import JobContext, run_job
 from pankhawa.publish import retention as retention_mod
 from pankhawa.publish.r2 import R2Publisher, S3Client, make_client
@@ -37,6 +39,18 @@ def r2_client(settings: Settings) -> S3Client | None:
     )
 
 
+def make_http() -> Http:
+    # Few retries per request: a throttled mirror should fail over quickly (ADR-011).
+    return UrllibHttp(retries=2)
+
+
+def publisher_for(settings: Settings, state: State, dry_run: bool) -> R2Publisher | None:
+    client = r2_client(settings)
+    if client is None:
+        return None
+    return R2Publisher(client, settings.r2_bucket, state, settings.publish_root, dry_run)
+
+
 def open_state(settings: Settings) -> State:
     settings.state_db.parent.mkdir(parents=True, exist_ok=True)
     return State(settings.state_db)
@@ -47,6 +61,39 @@ def hello() -> None:
     """Check that the install and config work."""
     settings = get_settings()
     typer.echo(f"pankhawa {__version__} · base_dir={settings.base_dir}")
+
+
+@app.command()
+def wind(dry_run: bool = DryRun) -> None:
+    """Ingest the newest ECMWF (or overdue GFS) run, encode wind frames and publish them."""
+    settings = get_settings()
+    state = open_state(settings)
+    run_job(
+        "wind",
+        wind_mod.wind_job(make_http()),
+        settings,
+        state,
+        publisher_for(settings, state, dry_run),
+        dry_run=dry_run,
+    )
+
+
+@app.command("wind-backfill")
+def wind_backfill(
+    days: int = typer.Option(30, help="How many days of past frames to build."),
+    dry_run: bool = DryRun,
+) -> None:
+    """Build the scrubber's past (steps 0 and 3 of every cycle). Run once at first deploy."""
+    settings = get_settings()
+    state = open_state(settings)
+    run_job(
+        "wind-backfill",
+        wind_mod.backfill_job(make_http(), days),
+        settings,
+        state,
+        publisher_for(settings, state, dry_run),
+        dry_run=dry_run,
+    )
 
 
 @app.command()

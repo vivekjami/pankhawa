@@ -10,6 +10,11 @@ from pankhawa.ingest.http import NotFound, UrllibHttp
 RUN = ecmwf.Run(datetime(2026, 12, 5, 12, tzinfo=UTC))
 
 
+@pytest.fixture(autouse=True)
+def fresh_default_mirrors(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ecmwf, "DEFAULT_MIRRORS", ecmwf.Mirrors())
+
+
 def index_text(step: int, drop: str | None = None) -> str:
     rows = []
     off = 0

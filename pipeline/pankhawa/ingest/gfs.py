@@ -135,14 +135,16 @@ def fetch_step(run: Run, step: int, dest: Path, http: Http) -> Path:
     return dest
 
 
-def fetch(run: Run, raw_dir: Path, http: Http, dry_run: bool = False) -> list[Path]:
+def fetch(
+    run: Run, raw_dir: Path, http: Http, dry_run: bool = False, steps: list[int] | None = None
+) -> list[Path]:
     """Fetch every needed step of ``run`` into ``raw_dir/{run_id}/stepNNN.grib2`` (resumable)."""
     if not is_ready(run, http):
         raise RuntimeError(f"{run.run_id} is not published yet")
     if dry_run:
         return []
     paths = []
-    for step in run.steps:
+    for step in steps if steps is not None else run.steps:
         paths.append(fetch_step(run, step, raw_dir / run.run_id / f"step{step:03d}.grib2", http))
         log.info("%s step %d done", run.run_id, step)
     return paths
