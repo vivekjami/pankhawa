@@ -206,7 +206,7 @@ gantt
 | [ ] P1-SIGHT-01 | Starter migrant list | `data/reference/migrants.csv` from the SoIB 2023 species table; flags for sensitive (eBird list) and IUCN EN/CR | — | 1 | ≥ 300 species with status; reviewed by one bird expert |
 | [ ] P1-SIGHT-02 | Sightings job | `ingest/ebird.py` + `process/sightings.py` per A§12.1; throttled to 1 request per second; retries | 01, P1-PIPE-04, P0-DATA-01 | 1.5 | Daily file published; privacy test passes |
 | [ ] P1-SIGHT-03 | Sightings layer | GeoJSON circles on `S05`, soft pulse animation, size by species count; tap shows top species | 02, P1-MAP-04 | 1 | Layer toggles; no exact locations anywhere in the payload |
-| [ ] P1-SKY-01 | Cities list | `data/reference/cities.json` (~500 places, English + Hindi names) | — | 0.5 | Search finds Pune, Bharatpur, Chilika, Kutch |
+| [x] P1-SKY-01 | Cities list | `data/reference/cities.json` (~500 places, English + Hindi names) | — | 0.5 | Search finds Pune, Bharatpur, Chilika, Kutch |
 | [ ] P1-SKY-02 | My sky tonight (v1) | Bottom sheet (mobile) / side panel (desktop): wind speed and direction at 850 hPa for tonight, sunset, moon phase (`suncalc`), recent migrants from the nearest sightings cell, "use my location" (browser only) | 01, P1-WLAYER-02, P1-SIGHT-03 | 1.5 | Works for a searched city and for geolocation; nothing sent to any server |
 
 ### 6.7 Operations

@@ -15,6 +15,7 @@
 			used: 'Base map',
 			terms: '© OpenStreetMap contributors, ODbL'
 		},
+		{ name: 'GeoNames', used: 'Place names for search', terms: 'CC BY 4.0' },
 		{ name: 'Noto Sans, Inter, Space Grotesk', used: 'Fonts', terms: 'SIL Open Font Licence' }
 	];
 </script>
