@@ -47,9 +47,9 @@ git clone -q --depth 1 --branch "$ASSETS_REF" "$ASSETS_REPO" "$TMP/assets" 2>/de
 mkdir -p "$OUT/fonts" "$OUT/sprites"
 for stack in "Noto Sans Regular" "Noto Sans Medium" "Noto Sans Italic" "Noto Sans Devanagari Regular v1"; do
   if [[ "$MODE" == "--sample" ]]; then
-    # only the glyph ranges the sample views need: Latin, punctuation, Devanagari
+    # only the glyph ranges the sample views need: Latin, Cyrillic, Arabic, Devanagari, punctuation
     mkdir -p "$OUT/fonts/$stack"
-    for r in 0-255 256-511 8192-8447 2304-2559; do
+    for r in 0-255 256-511 512-767 1024-1279 1280-1535 1536-1791 1792-2047 2304-2559 8192-8447; do
       [[ -f "$TMP/assets/fonts/$stack/$r.pbf" ]] && cp "$TMP/assets/fonts/$stack/$r.pbf" "$OUT/fonts/$stack/"
     done
   else
