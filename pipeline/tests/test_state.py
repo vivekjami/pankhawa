@@ -120,3 +120,8 @@ def test_persists_on_disk(tmp_path: Path) -> None:
     s2 = State(db)
     assert s2.last_ok("wind") is not None
     assert s2.is_published("a", "x")
+
+
+def test_auto_run_ids_are_unique_within_one_second(state: State) -> None:
+    a, b = state.start_run("wind"), state.start_run("wind")
+    assert a == "wind-20261206T040000Z" and b == "wind-20261206T040000Z-2"
