@@ -1,7 +1,7 @@
 <script lang="ts">
 	import MapView from '$lib/map/MapView.svelte';
 	import Legend from '$lib/ui/Legend.svelte';
-	import { parseUrlState, serializeUrlState } from '$lib/state/urlState';
+	import { parseUrlState, serializeUrlState, type Level } from '$lib/state/urlState';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { browser } from '$app/environment';
@@ -9,18 +9,25 @@
 	import { DATA_BASE } from '$lib/config';
 	import { manifestState } from '$lib/state/manifest.svelte';
 	import { timeState } from '$lib/state/time.svelte';
+	import { layerState } from '$lib/state/layers.svelte';
+	import LayerToggles from '$lib/ui/LayerToggles.svelte';
+	import { loadSightings, setSightingsVisible, showSightings } from '$lib/sightings/sightings';
+	import { formatValid } from '$lib/wind/time';
 	import TimeScrubber from '$lib/ui/TimeScrubber.svelte';
 	import { WindLayer } from '$lib/wind/WindLayer';
 	import { WindController } from '$lib/wind/controller';
 	import { pickTier } from '$lib/wind/particles';
 
 	let controller = $state<WindController | null>(null);
+	let mapRef = $state<Map | null>(null);
+	let windLayer = $state<WindLayer | null>(null);
 
 	// Read once: a copied URL restores the exact view (A§11.4).
 	const initial = parseUrlState(new URLSearchParams(browser ? page.url.search : ''));
 
 	function start(map: Map) {
 		sync(map);
+		mapRef = map;
 		const nav = navigator as Navigator & {
 			deviceMemory?: number;
 			connection?: { saveData?: boolean };
@@ -34,6 +41,7 @@
 				memory: nav.deviceMemory
 			})
 		);
+		windLayer = layer;
 		const m = manifestState.manifest;
 		if (m) controller = new WindController(map, layer, DATA_BASE, m);
 		else {
@@ -48,6 +56,8 @@
 		}
 	}
 
+	timeState.level = initial.lvl;
+
 	// the first time is set from the manifest, preferring the URL's t
 	$effect(() => {
 		const m = manifestState.manifest;
@@ -58,6 +68,22 @@
 			);
 		}
 	});
+	layerState.on = initial.layers;
+	$effect(() => windLayer?.setVisible(layerState.has('wind')));
+	$effect(() => {
+		const map = mapRef;
+		const latest = manifestState.manifest?.sightings?.latest;
+		if (!map || !latest) return;
+		loadSightings(DATA_BASE, latest)
+			.then((d) => {
+				showSightings(map, d);
+				setSightingsVisible(map, layerState.has('birds'));
+			})
+			.catch((e) => console.warn('sightings failed', e));
+	});
+	$effect(() => {
+		if (mapRef) setSightingsVisible(mapRef, layerState.has('birds'));
+	});
 	$effect(() => controller?.setTime(timeState.ms));
 	$effect(() => controller?.setLevel(timeState.level));
 
@@ -66,9 +92,9 @@
 			const c = map.getCenter();
 			const q = serializeUrlState({
 				view: { lat: c.lat, lon: c.lng, zoom: map.getZoom() },
-				t: initial.t,
-				lvl: initial.lvl,
-				layers: initial.layers
+				t: timeState.ms ? formatValid(timeState.ms) : initial.t,
+				lvl: timeState.level as Level,
+				layers: layerState.on
 			});
 			// eslint-disable-next-line svelte/no-navigation-without-resolve -- same-page query update
 			replaceState(q ? `?${q}` : page.url.pathname, {});
@@ -86,6 +112,7 @@
 
 <div class="stage">
 	<MapView view={initial.view} onready={start} />
+	<LayerToggles />
 	<TimeScrubber />
 	<Legend />
 </div>
