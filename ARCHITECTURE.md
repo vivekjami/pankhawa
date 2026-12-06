@@ -213,7 +213,7 @@ Each source has one ingest module in `pipeline/pankhawa/ingest/`. Every module e
 | Raw retention | 3 days |
 | Model variants | `type=fc` from `stream=oper` (IFS HRES). AIFS fetched in Phase 4 for a model-comparison view. |
 
-Verify the exact open-data parameter list in spike `S2` before writing the module; the list is published on ECMWF's open-data page.
+**Spike S2 result** ([ADR-011](docs/adr/011-ecmwf-open-data-parameters.md), 2026-12-06): every field above exists at steps 0, 3 and 144 (including `tcc` and `tp` at step 0). Runs are published all at once, **7 h 34 min after base time for 00/12 UTC and 6 h 27 min for 06/18 UTC**. A run is ready when the `.index` of its last needed step exists. Fetch serially with retry and back-off (S3 returns `503 SlowDown` under load).
 
 ### 6.2 NOAA GFS (backup forecast)
 
