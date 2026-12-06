@@ -14,7 +14,7 @@ export interface UrlState {
 	layers: Layer[];
 }
 
-const DEFAULT_LAYERS: Layer[] = ['wind', 'birds'];
+const DEFAULT_LAYERS: Layer[] = ['wind', 'birds', 'outlook'];
 const TIME = /^\d{8}T\d{2}Z$/;
 
 function num(v: string | null, lo: number, hi: number): number | undefined {

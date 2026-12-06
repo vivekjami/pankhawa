@@ -5,7 +5,7 @@ import type { WindMeta } from '$lib/data/types';
 export type GridName = 'r25' | 'g1';
 
 const cache = new Map<string, Promise<WindField>>();
-const MAX_CACHED = 12;
+const MAX_CACHED = 24; // two frames x three heights x two grids, plus scrubbing headroom
 
 export function frameUrl(
 	base: string,

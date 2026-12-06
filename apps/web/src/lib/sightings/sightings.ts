@@ -1,11 +1,17 @@
 /** Sightings overlay (P1-SIGHT-03): S05 cells as amber circles. Cell centres only, never exact points. */
-import maplibregl, { type Map, type GeoJSONSource } from 'maplibre-gl';
+import type { Map, GeoJSONSource } from 'maplibre-gl';
 import { parseCellId } from '$lib/data/grids';
 import type { Sightings } from '$lib/data/types';
+
+/** Core radius by species count, shared by the dot and its ripples. */
+const RADIUS = ['interpolate', ['linear'], ['get', 'species'], 1, 4, 30, 11, 60, 15] as const;
 
 const SOURCE = 'sightings';
 const LAYER = 'sightings-circles';
 const HALO = 'sightings-halo';
+const RIPPLE = ['sightings-ripple-a', 'sightings-ripple-b'];
+const COUNT = 'sightings-count';
+const ALL = [HALO, ...RIPPLE, LAYER, COUNT];
 
 export interface CellProps {
 	species: number;
@@ -55,39 +61,80 @@ export function showSightings(map: Map, data: Sightings): void {
 		type: 'circle',
 		source: SOURCE,
 		paint: {
-			'circle-radius': ['interpolate', ['linear'], ['get', 'species'], 1, 8, 30, 26],
-			'circle-color': '#ffb347',
-			'circle-opacity': 0.18,
+			'circle-radius': ['interpolate', ['linear'], ['get', 'species'], 1, 14, 30, 34, 60, 46],
+			'circle-color': '#ff9b3d',
+			'circle-opacity': 0.22,
 			'circle-blur': 1
 		}
 	});
+	for (const id of RIPPLE) {
+		map.addLayer({
+			id,
+			type: 'circle',
+			source: SOURCE,
+			paint: {
+				'circle-radius': RADIUS as unknown as number,
+				'circle-color': 'rgba(0,0,0,0)',
+				'circle-stroke-color': '#ffb347',
+				'circle-stroke-width': 1.2,
+				'circle-stroke-opacity': 0
+			}
+		});
+	}
 	map.addLayer({
 		id: LAYER,
 		type: 'circle',
 		source: SOURCE,
 		paint: {
-			'circle-radius': ['interpolate', ['linear'], ['get', 'species'], 1, 3, 30, 11],
-			'circle-color': ['interpolate', ['linear'], ['get', 'species'], 1, '#ffb347', 30, '#ff6b2c'],
-			'circle-opacity': 0.85,
-			'circle-stroke-width': 0.5,
-			'circle-stroke-color': '#070b14'
+			'circle-radius': RADIUS as unknown as number,
+			'circle-color': ['interpolate', ['linear'], ['get', 'species'], 1, '#ffb347', 40, '#ff6b2c'],
+			'circle-opacity': 0.95,
+			'circle-stroke-width': 1.5,
+			'circle-stroke-color': 'rgba(255, 220, 170, 0.55)'
 		}
+	});
+	// the species count, readable once zoomed in a little
+	map.addLayer({
+		id: COUNT,
+		type: 'symbol',
+		source: SOURCE,
+		minzoom: 4,
+		layout: {
+			'text-field': ['to-string', ['get', 'species']],
+			'text-font': ['Noto Sans Medium'],
+			'text-size': ['interpolate', ['linear'], ['get', 'species'], 1, 9, 40, 12],
+			'text-allow-overlap': true
+		},
+		paint: { 'text-color': '#2a1200' }
 	});
 }
 
 export function setSightingsVisible(map: Map, visible: boolean): void {
-	for (const id of [HALO, LAYER]) {
+	for (const id of ALL) {
 		if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
 	}
 }
 
-/** Soft pulse on the halo; skipped for reduced motion. Returns a stop function. */
+/**
+ * Sonar-like ripples: two rings grow out of every hotspot and fade, half a beat apart, and
+ * the halo breathes. Skipped for reduced motion. Returns a stop function.
+ */
 export function pulse(map: Map): () => void {
 	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+	const PERIOD = 2600;
 	let raf = 0;
 	const tick = (t: number) => {
-		if (map.getLayer(HALO)) {
-			map.setPaintProperty(HALO, 'circle-opacity', 0.16 + 0.1 * Math.sin(t / 900));
+		if (map.getLayer(RIPPLE[0])) {
+			RIPPLE.forEach((id, k) => {
+				const f = (((t / PERIOD + k / 2) % 1) + 1) % 1; // 0..1
+				map.setPaintProperty(id, 'circle-stroke-opacity', 0.8 * (1 - f) * (1 - f));
+				map.setPaintProperty(id, 'circle-radius', [
+					'*',
+					RADIUS as unknown as number,
+					1 + 2.2 * f
+				] as unknown as number);
+			});
+			map.setPaintProperty(HALO, 'circle-opacity', 0.18 + 0.08 * Math.sin(t / 900));
 		}
 		raf = requestAnimationFrame(tick);
 	};
@@ -95,29 +142,8 @@ export function pulse(map: Map): () => void {
 	return () => cancelAnimationFrame(raf);
 }
 
-/** Tap a cell to see how many migrant species were seen and the most reported ones. */
-export function enablePopup(map: Map): void {
-	map.on('click', LAYER, (e) => {
-		const f = e.features?.[0];
-		if (!f) return;
-		const { species, top } = f.properties as CellProps;
-		const root = document.createElement('div');
-		const h = document.createElement('strong');
-		h.textContent = `${species} migrant species`;
-		root.append(h);
-		if (top) {
-			const p = document.createElement('p');
-			p.textContent = `Most reported (eBird codes): ${top.split(',').join(', ')}`;
-			root.append(p);
-		}
-		const note = document.createElement('p');
-		note.textContent = 'Approximate area, last 7 days.';
-		root.append(note);
-		new maplibregl.Popup({ closeButton: true, className: 'sight-popup' })
-			.setLngLat((f.geometry as { coordinates: [number, number] }).coordinates)
-			.setDOMContent(root)
-			.addTo(map);
-	});
+/** A pointer over hotspots; tapping anywhere opens the place card (see +page.svelte). */
+export function enablePointer(map: Map): void {
 	map.on('mouseenter', LAYER, () => (map.getCanvas().style.cursor = 'pointer'));
 	map.on('mouseleave', LAYER, () => (map.getCanvas().style.cursor = ''));
 }

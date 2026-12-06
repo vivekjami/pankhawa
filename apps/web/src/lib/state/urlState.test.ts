@@ -5,7 +5,12 @@ const q = (s: string) => parseUrlState(new URLSearchParams(s));
 
 describe('urlState', () => {
 	it('defaults when empty', () => {
-		expect(q('')).toEqual({ view: undefined, t: undefined, lvl: 'sfc', layers: ['wind', 'birds'] });
+		expect(q('')).toEqual({
+			view: undefined,
+			t: undefined,
+			lvl: 'sfc',
+			layers: ['wind', 'birds', 'outlook']
+		});
 	});
 	it('round-trips', () => {
 		const s = {
@@ -27,6 +32,6 @@ describe('urlState', () => {
 		expect(q('lat=10&lon=20').view).toBeUndefined();
 	});
 	it('omits defaults when serializing', () => {
-		expect(serializeUrlState({ lvl: 'sfc', layers: ['wind', 'birds'] })).toBe('');
+		expect(serializeUrlState({ lvl: 'sfc', layers: ['wind', 'birds', 'outlook'] })).toBe('');
 	});
 });
