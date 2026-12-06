@@ -3,7 +3,7 @@
 **Wings on the wind.** A free, open-source, ad-free web app that shows how wind drives bird migration across India and the Central Asian Flyway. It shows tonight's conditions, the past 30 days replayed, and a three-night migration outlook on one animated night-sky map.
 
 > Status: **pre-alpha** (planning complete, build starting December 2026).
-> Docs: [Architecture](./ARCHITECTURE.md) · [Implementation plan](./IMPLEMENTATION_PLAN.md)
+> Docs: [Architecture](./ARCHITECTURE.md) · [Implementation plan](./IMPLEMENTATION_PLAN.md) · [Deploying](./docs/deploy.md)
 
 ---
 
@@ -37,7 +37,7 @@ The Hindi word *pankha* (fan) comes from *pankh*, because a bird's wing beating 
 
 ## How it works (one paragraph)
 
-A small Oracle Cloud server (the "factory") downloads open weather forecasts (ECMWF, NOAA GFS), eBird sightings and public animal tracks on a schedule. It turns them into small static files: wind images, outlook grids and track files. These are uploaded to Cloudflare R2. The website, hosted on Cloudflare Pages (the "shop window"), downloads those files and draws everything in your browser with WebGL. No server does any work per visitor, so the site costs the same whether 10 or 100,000 people use it. Full design: [ARCHITECTURE.md](./ARCHITECTURE.md).
+A small Oracle Cloud server (the "factory") downloads open weather forecasts (ECMWF, NOAA GFS), eBird sightings and public animal tracks on a schedule. It turns them into small static files: wind images, outlook grids and track files. These are uploaded to Cloudflare R2. The website, hosted on Vercel or Cloudflare Pages (the "shop window"), downloads those files and draws everything in your browser with WebGL. No server does any work per visitor, so the site costs the same whether 10 or 100,000 people use it. Full design: [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ```mermaid
 flowchart LR
