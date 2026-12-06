@@ -13,12 +13,12 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Iterator
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from pankhawa.ingest import http as http_mod
 from pankhawa.ingest.http import Http, NotFound
 
 log = logging.getLogger("pankhawa.ecmwf")
@@ -151,16 +151,11 @@ def fetch_step(run: Run, step: int, dest: Path, http: Http, mirrors: Mirrors | N
     raise ConnectionError(f"{run.run_id} step {step}: all mirrors failed ({last})")
 
 
-def merge_ranges(entries: list[dict[str, Any]]) -> list[tuple[int, int]]:
-    """Inclusive byte ranges, with messages that sit next to each other in one request."""
-    ranges: list[list[int]] = []
-    for e in sorted(entries, key=lambda e: e["_offset"]):
-        start, end = int(e["_offset"]), int(e["_offset"]) + int(e["_length"])
-        if ranges and ranges[-1][1] == start:
-            ranges[-1][1] = end
-        else:
-            ranges.append([start, end])
-    return [(a, b - 1) for a, b in ranges]
+def merge_ranges(entries: list[dict[str, Any]]) -> list[tuple[int, int | None]]:
+    """Inclusive byte ranges for the index entries, adjacent messages joined."""
+    return http_mod.merge_ranges(
+        [(int(e["_offset"]), int(e["_offset"]) + int(e["_length"]) - 1) for e in entries]
+    )
 
 
 def _fetch_step_from(
@@ -177,9 +172,7 @@ def _fetch_step_from(
     tmp = dest.with_suffix(".part")
     try:
         # Each request costs ~1.4 s of latency regardless of size, so run a few at once.
-        with ThreadPoolExecutor(max_workers=min(workers, len(ranges))) as pool:
-            chunks = list(pool.map(lambda r: http.get(url, r), ranges))  # keeps offset order
-        tmp.write_bytes(b"".join(chunks))
+        tmp.write_bytes(http_mod.download_ranges(http, url, ranges, workers))
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
