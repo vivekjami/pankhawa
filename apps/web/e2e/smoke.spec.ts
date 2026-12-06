@@ -73,9 +73,32 @@ test('opens offline after one visit (PWA)', async ({ page, context }) => {
 	// the first visit installs the worker; the second one fills the caches through it
 	await page.reload();
 	await expect(page.getByLabel('Forecast time')).toBeVisible();
-	// let the first manifest and wind frames land in the cache
 	await page.waitForTimeout(3000);
+
+	const failed: string[] = [];
+	const errors: string[] = [];
+	page.on('requestfailed', (r) => failed.push(r.url().replace(/^https?:\/\/[^/]+/, '')));
+	page.on('pageerror', (e) => errors.push(e.message.slice(0, 160)));
 	await context.setOffline(true);
 	await page.reload();
-	await expect(page.getByLabel('Forecast time')).toBeVisible({ timeout: 20_000 });
+	try {
+		await expect(page.getByLabel('Forecast time')).toBeVisible({ timeout: 20_000 });
+	} catch (e) {
+		const info = await page.evaluate(async () => ({
+			text: document.body.innerText.slice(0, 200),
+			caches: await Promise.all(
+				(await caches.keys()).map(
+					async (k) => `${k}:${(await (await caches.open(k)).keys()).length}`
+				)
+			),
+			manifest: await fetch('/sample/v1/manifest.json').then(
+				(r) => r.status,
+				(err) => String(err)
+			)
+		}));
+		throw new Error(
+			`offline: ${JSON.stringify(info)} failed=${JSON.stringify(failed.slice(0, 8))} errors=${JSON.stringify(errors)}`,
+			{ cause: e }
+		);
+	}
 });
