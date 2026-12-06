@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/wind-meta.schema.json",
+  "title": "WindMeta",
+  "description": "ARCHITECTURE §8.4. /v1/wind/{run}/meta.json: grid geometry and per-frame value ranges needed to decode the wind PNGs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run", "model", "grids", "frames"],
+  "properties": {
+    "run": { "type": "string", "pattern": "^[a-z]+-\\d{8}T\\d{2}Z$" },
+    "model": { "type": "string" },
+    "encoding": {
+      "description": "Defaults to rg8. Becomes rg16 only if spike S1 shows banding (§9.1).",
+      "enum": ["rg8", "rg16"]
+    },
+    "grids": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r25", "g1"],
+      "properties": {
+        "r25": { "$ref": "#/$defs/grid" },
+        "g1": { "$ref": "#/$defs/grid" }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "propertyNames": { "pattern": "^\\d{8}T\\d{2}Z$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sfc", "p850", "p700"],
+        "properties": {
+          "sfc": { "$ref": "#/$defs/range" },
+          "p850": { "$ref": "#/$defs/range" },
+          "p700": { "$ref": "#/$defs/range" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["west", "south", "east", "north", "width", "height"],
+      "properties": {
+        "west": { "type": "number" },
+        "south": { "type": "number" },
+        "east": { "type": "number" },
+        "north": { "type": "number" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uMin", "uMax", "vMin", "vMax"],
+      "properties": {
+        "uMin": { "type": "number" },
+        "uMax": { "type": "number" },
+        "vMin": { "type": "number" },
+        "vMax": { "type": "number" }
+      }
+    }
+  }
+}

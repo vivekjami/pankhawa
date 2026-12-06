@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/reasons-tile.schema.json",
+  "title": "ReasonsTile",
+  "description": "ARCHITECTURE §8.5. /v1/outlook/{run}/reasons/{lat0}_{lon0}.json, one per 5 degree tile. r = reason keys from reason_templates.json, s = SHAP contributions (same length as r), c = confidence band.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run", "tile", "cells"],
+  "properties": {
+    "run": { "type": "string", "pattern": "^[a-z]+-\\d{8}T\\d{2}Z$" },
+    "tile": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "cells": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[+-]\\d{2}\\.\\d{2}[+-]\\d{3}\\.\\d{2}$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "n1": { "$ref": "#/$defs/night" },
+          "n2": { "$ref": "#/$defs/night" },
+          "n3": { "$ref": "#/$defs/night" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "night": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r", "s", "c"],
+      "properties": {
+        "r": { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+        "s": { "type": "array", "items": { "type": "number" }, "maxItems": 3 },
+        "c": { "enum": ["low", "medium", "high"] }
+      }
+    }
+  }
+}

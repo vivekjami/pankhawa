@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/manifest.schema.json",
+  "title": "Manifest",
+  "description": "ARCHITECTURE §8.3. /v1/manifest.json, written last by every publishing job.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "generatedAt", "attribution", "wind", "stale"],
+  "properties": {
+    "schema": { "const": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "attribution": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "wind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["levels", "latestRun", "frames"],
+      "properties": {
+        "levels": {
+          "type": "array",
+          "items": { "enum": ["sfc", "p850", "p700"] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "latestRun": { "$ref": "#/$defs/runId" },
+        "frames": {
+          "description": "Every frame the scrubber can show, oldest first.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["valid", "run", "step"],
+            "properties": {
+              "valid": { "$ref": "#/$defs/validTime" },
+              "run": { "$ref": "#/$defs/runId" },
+              "step": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "outlook": {
+      "description": "Absent in Phase 1, before the outlook exists.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "latestRun", "modelVersion", "nights"],
+      "properties": {
+        "status": { "enum": ["beta", "experimental"] },
+        "latestRun": { "$ref": "#/$defs/runId" },
+        "modelVersion": { "type": "string", "pattern": "^outlook-v\\d+\\.\\d+\\.\\d+$" },
+        "nights": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/date" },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "sightings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latest", "days"],
+      "properties": {
+        "latest": { "$ref": "#/$defs/date" },
+        "days": { "type": "array", "items": { "$ref": "#/$defs/date" } }
+      }
+    },
+    "stale": { "type": "boolean" }
+  },
+  "$defs": {
+    "runId": { "type": "string", "pattern": "^[a-z]+-\\d{8}T\\d{2}Z$" },
+    "validTime": { "type": "string", "pattern": "^\\d{8}T\\d{2}Z$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

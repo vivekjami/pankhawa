@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/species-index.schema.json",
+  "title": "SpeciesIndex",
+  "description": "PROPOSED (ARCHITECTURE §12.3 describes the per-species files but not the index). /v1/species/index.json: the species lens picker.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["species"],
+  "properties": {
+    "species": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "sciName", "names"],
+        "properties": {
+          "code": { "type": "string", "description": "eBird species code" },
+          "sciName": { "type": "string" },
+          "names": {
+            "type": "object",
+            "required": ["en"],
+            "additionalProperties": { "type": "string" }
+          },
+          "fronts": { "type": "boolean", "description": "Whether species/{code}/fronts.json exists" }
+        }
+      }
+    }
+  }
+}

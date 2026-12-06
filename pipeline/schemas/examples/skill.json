@@ -1,0 +1,15 @@
+{
+  "season": "2027-autumn",
+  "generatedAt": "2027-12-15T06:00:00Z",
+  "modelVersion": "outlook-v1.2.0",
+  "scores": {
+    "n1": {
+      "model": {"spearman": 0.42, "bigNightAuc": 0.74, "weightedMae": 0.31},
+      "climA": {"spearman": 0.30, "bigNightAuc": 0.66, "weightedMae": 0.36},
+      "persistence": {"spearman": 0.25, "bigNightAuc": 0.61, "weightedMae": 0.40}
+    }
+  },
+  "biggestMisses": [
+    {"night": "2027-10-04", "cell": "+19.50+073.75", "predicted": -0.4, "observed": 1.6}
+  ]
+}

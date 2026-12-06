@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/skill.schema.json",
+  "title": "Skill",
+  "description": "PROPOSED (ARCHITECTURE §10.4/§10.8 name the metrics and the 'biggest misses' list). /v1/skill/{season}.json and /v1/skill/index.json (index = the `seasons` form).",
+  "oneOf": [
+    {
+      "title": "SkillSeason",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["season", "generatedAt", "modelVersion", "scores"],
+      "properties": {
+        "season": { "type": "string", "pattern": "^\\d{4}-(spring|autumn)$" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "modelVersion": { "type": "string", "pattern": "^outlook-v\\d+\\.\\d+\\.\\d+$" },
+        "scores": {
+          "description": "Keyed by forecast night n1..n3.",
+          "type": "object",
+          "propertyNames": { "pattern": "^n[123]$" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["model", "climA", "persistence"],
+            "properties": {
+              "model": { "$ref": "#/$defs/metrics" },
+              "climA": { "$ref": "#/$defs/metrics" },
+              "persistence": { "$ref": "#/$defs/metrics" }
+            }
+          }
+        },
+        "biggestMisses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["night", "cell", "predicted", "observed"],
+            "properties": {
+              "night": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "cell": { "type": "string", "pattern": "^[+-]\\d{2}\\.\\d{2}[+-]\\d{3}\\.\\d{2}$" },
+              "predicted": { "type": "number" },
+              "observed": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "SkillIndex",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seasons"],
+      "properties": {
+        "seasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["season", "updatedAt"],
+            "properties": {
+              "season": { "type": "string", "pattern": "^\\d{4}-(spring|autumn)$" },
+              "updatedAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spearman", "bigNightAuc", "weightedMae"],
+      "properties": {
+        "spearman": { "type": "number", "minimum": -1, "maximum": 1 },
+        "bigNightAuc": { "type": "number", "minimum": 0, "maximum": 1 },
+        "weightedMae": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

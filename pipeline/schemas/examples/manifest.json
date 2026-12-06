@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-03T08:12:44Z",
+  "attribution": ["ECMWF (CC BY 4.0)", "eBird, Cornell Lab of Ornithology", "Movebank and contributing researchers", "© OpenStreetMap contributors"],
+  "wind": {
+    "levels": ["sfc", "p850", "p700"],
+    "latestRun": "ifs-20261203T00Z",
+    "frames": [
+      {"valid": "20261103T00Z", "run": "ifs-20261103T00Z", "step": 0},
+      {"valid": "20261206T00Z", "run": "ifs-20261203T00Z", "step": 72}
+    ]
+  },
+  "outlook": {
+    "status": "beta",
+    "latestRun": "ifs-20261203T00Z",
+    "modelVersion": "outlook-v1.2.0",
+    "nights": ["2026-12-03", "2026-12-04", "2026-12-05"]
+  },
+  "sightings": {"latest": "2026-12-03", "days": ["2026-11-27", "2026-12-03"]},
+  "stale": false
+}

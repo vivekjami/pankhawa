@@ -1,0 +1,15 @@
+{
+  "run": "ifs-20261203T00Z",
+  "model": "ECMWF IFS HRES (open data)",
+  "grids": {
+    "r25": {"west": 40, "south": 0, "east": 110, "north": 55, "width": 281, "height": 221},
+    "g1": {"west": -180, "south": -90, "east": 179, "north": 90, "width": 360, "height": 181}
+  },
+  "frames": {
+    "20261203T15Z": {
+      "p850": {"uMin": -24.1, "uMax": 31.7, "vMin": -19.8, "vMax": 22.4},
+      "p700": {"uMin": -20.3, "uMax": 42.0, "vMin": -18.0, "vMax": 19.9},
+      "sfc":  {"uMin": -12.5, "uMax": 14.8, "vMin": -13.1, "vMax": 11.0}
+    }
+  }
+}

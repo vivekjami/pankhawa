@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/sightings.schema.json",
+  "title": "Sightings",
+  "description": "ARCHITECTURE §8.6. /v1/sightings/{date}.json. Privacy: `species` counts every migrant species in the cell, but sensitive or EN/CR species must never appear in `top`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["date", "windowDays", "grid", "cells"],
+  "properties": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "windowDays": { "type": "integer", "minimum": 1 },
+    "grid": { "const": "S05" },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "species", "top"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[+-]\\d{2}\\.\\d{2}[+-]\\d{3}\\.\\d{2}$" },
+          "species": { "type": "integer", "minimum": 0 },
+          "top": { "type": "array", "items": { "type": "string" }, "maxItems": 3 }
+        }
+      }
+    }
+  }
+}

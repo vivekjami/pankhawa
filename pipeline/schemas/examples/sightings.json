@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-03",
+  "windowDays": 7,
+  "grid": "S05",
+  "cells": [
+    {"id": "+19.50+073.50", "species": 14, "top": ["barhea", "demcra", "rosste"]}
+  ]
+}

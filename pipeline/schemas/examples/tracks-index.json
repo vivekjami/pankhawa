@@ -1,0 +1,16 @@
+{
+  "tracks": [
+    {
+      "study": "example-study",
+      "individual": "bird7",
+      "species": "amufal1",
+      "start": "2026-10-20T00:00:00Z",
+      "end": "2026-11-20T00:00:00Z",
+      "distanceKm": 5600,
+      "display": "coarse",
+      "credit": "Example Study team via Movebank (CC BY 4.0)",
+      "file": "example-study/bird7.fgb",
+      "thumbnail": "example-study/bird7.png"
+    }
+  ]
+}
