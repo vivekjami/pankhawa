@@ -109,6 +109,13 @@ class State:
         ).fetchone()
         return _run(row) if row else None
 
+    def runs_ok(self, job: str) -> list[Run]:
+        """All successful runs of ``job``, oldest first."""
+        rows = self._db.execute(
+            "SELECT * FROM runs WHERE job = ? AND status = 'ok' ORDER BY finished, run_id", (job,)
+        ).fetchall()
+        return [_run(r) for r in rows]
+
     def ok_run_for_input(self, job: str, input_key: str) -> Run | None:
         """The successful run of ``job`` that processed ``input_key`` (idempotency check)."""
         row = self._db.execute(
