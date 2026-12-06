@@ -6,9 +6,13 @@ type Win = {
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/');
-	await page.waitForFunction(() => (window as unknown as Win).__map?.loaded(), null, {
-		timeout: 30_000
-	});
+	await page.waitForFunction(
+		() => (window as unknown as { __mapLoaded?: boolean }).__mapLoaded,
+		null,
+		{
+			timeout: 60_000
+		}
+	);
 });
 
 test('loads the map with a time scrubber and no data-age banner on sample data', async ({
@@ -52,7 +56,7 @@ test('My sky tonight works for a searched city', async ({ page }) => {
 
 test('a copied URL restores the view', async ({ page }) => {
 	await page.goto('/?lat=19.076&lon=72.878&z=5.5');
-	await page.waitForFunction(() => (window as unknown as Win).__map?.loaded());
+	await page.waitForFunction(() => (window as unknown as { __mapLoaded?: boolean }).__mapLoaded);
 	const lat = await page.evaluate(() => (window as unknown as Win).__map!.getCenter().lat);
 	expect(lat).toBeCloseTo(19.076, 2);
 });

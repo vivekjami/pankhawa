@@ -12,7 +12,10 @@
 
 	onMount(() => {
 		const map = createMap({ container, dataBase: DATA_BASE, view, animate });
-		map.once('load', () => onready?.(map));
+		map.once('load', () => {
+			(window as unknown as { __mapLoaded?: boolean }).__mapLoaded = true; // for e2e tests
+			onready?.(map);
+		});
 		(window as unknown as { __map?: Map }).__map = map; // for tests and debugging
 		return () => map.remove();
 	});
