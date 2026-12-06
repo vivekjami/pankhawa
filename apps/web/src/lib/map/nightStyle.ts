@@ -24,6 +24,20 @@ export const TOKENS = {
 const LAND_LIT = '#131d30'; // urban areas
 const BORDER = '#2a3a57'; // country borders need to be visible
 const RIVER = '#10263a'; // faint, deep blue: not the cyan reserved for air
+const COAST_COLOUR = '#263754'; // coastlines: faintly lit, brighter than terrain lines
+
+/** Faint coastline: the edge of every water polygon, lit just above the land. */
+const COAST: LayerSpecification = {
+	id: 'water_coast',
+	type: 'line',
+	source: 'protomaps',
+	'source-layer': 'water',
+	paint: {
+		'line-color': COAST_COLOUR,
+		'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.4, 6, 0.9, 10, 1.4],
+		'line-opacity': 0.9
+	}
+};
 
 function buildFlavor(): Flavor {
 	const f: Record<string, unknown> = { ...DARK };
@@ -65,11 +79,14 @@ export function nightStyle({ dataBase, lang = 'en' }: NightStyleOptions): StyleS
 	const kept: LayerSpecification[] = all
 		.filter((l) => !DROP.test(l.id) || KEEP_ROADS.has(l.id))
 		.map((l) => tune(l));
+	const at = kept.findIndex((l) => l.id === 'water');
+	if (at >= 0) kept.splice(at + 1, 0, COAST);
 	return {
 		version: 8,
 		name: 'Pankhawa night',
-		glyphs: `${base}/tiles/fonts/{fontstack}/{range}.pbf`,
-		sprite: `${base}/tiles/sprites/night`,
+		// MapLibre requires an absolute sprite URL (relative `/sample` is resolved to the page origin)
+		glyphs: `${absolute(base)}/tiles/fonts/{fontstack}/{range}.pbf`,
+		sprite: `${absolute(base)}/tiles/sprites/night`,
 		sources: {
 			protomaps: {
 				type: 'vector',

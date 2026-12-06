@@ -24,6 +24,17 @@ describe('nightStyle', () => {
 		});
 	});
 
+	it('uses absolute sprite and glyph URLs even for a relative data base', () => {
+		const s = nightStyle({ dataBase: '/sample' });
+		expect(s.sprite).toMatch(/^https?:\/\/.+\/sample\/tiles\/sprites\/night$/);
+		expect(s.glyphs).toMatch(/^https?:\/\/.+\/sample\/tiles\/fonts\//);
+	});
+
+	it('draws a faint coastline above the water fill', () => {
+		const ids = style.layers.map((l) => l.id);
+		expect(ids.indexOf('water_coast')).toBe(ids.indexOf('water') + 1);
+	});
+
 	it('has a background in the night token and only protomaps layers', () => {
 		const bg = style.layers.find((l) => l.type === 'background');
 		expect(bg && 'paint' in bg && bg.paint?.['background-color']).toBe(TOKENS.night);
