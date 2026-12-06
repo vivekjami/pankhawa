@@ -20,7 +20,7 @@
 
 <div
 	bind:this={container}
-	class="map opening"
+	class="map"
 	role="application"
 	aria-label="Map of South Asia"
 ></div>
