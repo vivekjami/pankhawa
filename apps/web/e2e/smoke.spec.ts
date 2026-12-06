@@ -46,12 +46,28 @@ test('shows and hides sightings', async ({ page }) => {
 	await expect(birds).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('My sky tonight works for a searched city', async ({ page }) => {
-	await page.getByRole('button', { name: 'My sky tonight' }).click();
-	await page.getByPlaceholder(/Pune/).fill('Pune');
+test('searching a city opens its place card with wind, sunset and birds', async ({ page }) => {
+	await page.getByLabel('Search a place').fill('Pune');
 	await page.locator('.matches button').first().click();
 	await expect(page.getByText('Sunset')).toBeVisible();
-	await expect(page.getByText(/km\/h from the/)).toBeVisible();
+	await expect(page.getByText(/km\/h from the/).first()).toBeVisible({ timeout: 15_000 });
+	await page.getByRole('button', { name: 'Close details' }).click();
+	await expect(page.getByText('Sunset')).toHaveCount(0);
+});
+
+test('shows the migration outlook and the wind colour field', async ({ page }) => {
+	await page.waitForFunction(() => {
+		const m = (window as unknown as Win).__map;
+		return !!m?.getLayer('outlook') && !!m?.getLayer('wind-heat');
+	});
+	const outlook = page.getByRole('button', { name: /Outlook/ });
+	await expect(outlook).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('tapping the map opens a place card', async ({ page }) => {
+	await page.mouse.click(640, 400);
+	await expect(page.getByRole('article')).toBeVisible();
+	await expect(page.getByText('Birds nearby')).toBeVisible();
 });
 
 test('a copied URL restores the view', async ({ page }) => {

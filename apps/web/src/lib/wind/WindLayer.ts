@@ -9,9 +9,11 @@ import { TAIL_COLORS, TAIL_COLORS_CB, tail, tailBucket, type Heading } from './t
 import { Particles, TIER_COUNTS, speedColor, type Tier } from './particles';
 
 const BUCKETS = 8;
-const FADE = 0.93; // trail memory per frame
-const TIME_SCALE = 5400; // simulated seconds per real second: 10 m/s ~ 54 km/s... then scaled by zoom
+const FADE = 0.955; // trail memory per frame: longer trails read as flowing streaks
+const TIME_SCALE = 6000; // simulated seconds per real second, then scaled by zoom
 const MIN_FPS = 30;
+/** Line width by speed bucket: calm air is a hairline, a jet is a bold streak. */
+const WIDTHS = Array.from({ length: BUCKETS }, (_, i) => 0.7 + (i / (BUCKETS - 1)) * 1.6);
 
 export class WindLayer {
 	private canvas: HTMLCanvasElement;
@@ -25,7 +27,7 @@ export class WindLayer {
 	private wind: BlendedWind | null = null;
 	private reduced: boolean;
 	private colors = Array.from({ length: BUCKETS }, (_, i) =>
-		speedColor(((i + 0.5) / BUCKETS) * 25)
+		speedColor(((i + 0.5) / BUCKETS) * 25, 0.45 + (0.55 * i) / (BUCKETS - 1))
 	);
 	private heading: Heading | null = null;
 	private colorBlind = false;
@@ -43,7 +45,9 @@ export class WindLayer {
 			inset: '0',
 			width: '100%',
 			height: '100%',
-			pointerEvents: 'none'
+			pointerEvents: 'none',
+			// a soft glow around every streak; cheap because the GPU composites it
+			filter: tier === 'low' ? '' : 'drop-shadow(0 0 2px rgba(92, 225, 230, 0.55))'
 		});
 		map.getContainer().appendChild(this.canvas);
 		this.ctx = this.canvas.getContext('2d')!;
@@ -55,14 +59,46 @@ export class WindLayer {
 		this.resize();
 		map.on('resize', () => this.resize());
 		map.on('move', () => this.clear());
-		map.on('moveend', () => this.reduced && this.drawStatic());
+		map.on('moveend', () => {
+			this.fitToView();
+			if (this.reduced) this.drawStatic();
+		});
+		this.fitToView();
 		this.raf = requestAnimationFrame(this.frame);
 	}
 
-	setWind(w: BlendedWind): void {
+	/** New wind. Trails are kept, so playback and scrubbing look continuous. */
+	setWind(w: BlendedWind, fresh = false): void {
 		this.wind = w;
-		this.clear();
+		if (fresh) {
+			this.clear();
+			this.scatter();
+		}
 		if (this.reduced) this.drawStatic();
+	}
+
+	/** Particles are born only where you are looking, so every one of them is seen. */
+	private fitToView(): void {
+		const b = this.map.getBounds();
+		let w = b.getWest();
+		let e = b.getEast();
+		if (e - w >= 360 || this.map.getZoom() < 2) {
+			w = -180;
+			e = 180;
+		}
+		const s = Math.max(-85, b.getSouth());
+		const n = Math.min(85, b.getNorth());
+		this.particles.bounds = [w, s, e, n];
+		this.scatter();
+	}
+
+	private scatter(): void {
+		const p = this.particles;
+		for (let i = 0; i < p.count; i++) {
+			p.respawn(i);
+			p.age[i] = Math.floor(Math.random() * p.maxAge);
+		}
+		this.prevX.fill(NaN);
 	}
 
 	/** Colour by tailwind along `h`, or by speed when null. */
@@ -126,7 +162,8 @@ export class WindLayer {
 		const h = this.canvas.clientHeight;
 		// fade old trails
 		ctx.globalCompositeOperation = 'destination-out';
-		ctx.fillStyle = `rgba(0,0,0,${1 - FADE})`;
+		// time-based, so trails are the same length at 30 fps and at 120 fps
+		ctx.fillStyle = `rgba(0,0,0,${(1 - Math.pow(FADE, dt * 60)).toFixed(4)})`;
 		ctx.fillRect(0, 0, w, h);
 		ctx.globalCompositeOperation = 'source-over';
 
@@ -154,12 +191,15 @@ export class WindLayer {
 			this.prevX[i] = pt.x;
 			this.prevY[i] = pt.y;
 		}
-		ctx.lineWidth = 1.1;
 		ctx.lineCap = 'round';
+		// additive blending: where streaks bunch up (jets, convergence) they glow brighter
+		ctx.globalCompositeOperation = 'lighter';
 		for (let b = 0; b < BUCKETS; b++) {
+			ctx.lineWidth = this.heading ? 1.3 : WIDTHS[b];
 			ctx.strokeStyle = this.colorOf(b);
 			ctx.stroke(paths[b]);
 		}
+		ctx.globalCompositeOperation = 'source-over';
 	};
 
 	/** Reduced motion: a still picture of streamlines. */
@@ -221,7 +261,7 @@ export class WindLayer {
 	setTier(t: Tier): void {
 		this.tier = t;
 		const n = TIER_COUNTS[t];
-		this.particles = new Particles(n);
+		this.particles = new Particles(n, Math.random, this.particles.bounds);
 		this.prevX = new Float32Array(n).fill(NaN);
 		this.prevY = new Float32Array(n).fill(NaN);
 		this.onTierChange?.(t);

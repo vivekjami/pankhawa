@@ -37,9 +37,15 @@ jobs:
       - name: e2e - shows and hides sightings
         if: always()
         run: pnpm exec playwright test --reporter=github -g "shows and hides sightings"
-      - name: e2e - My sky tonight
+      - name: e2e - place search
         if: always()
-        run: pnpm exec playwright test --reporter=github -g "My sky tonight"
+        run: pnpm exec playwright test --reporter=github -g "searching a city"
+      - name: e2e - outlook and wind colours
+        if: always()
+        run: pnpm exec playwright test --reporter=github -g "migration outlook"
+      - name: e2e - tap for a place card
+        if: always()
+        run: pnpm exec playwright test --reporter=github -g "tapping the map"
       - name: e2e - a copied URL
         if: always()
         run: pnpm exec playwright test --reporter=github -g "a copied URL"

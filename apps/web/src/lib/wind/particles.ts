@@ -1,7 +1,8 @@
 /** Particle state and stepping (pure, no DOM). Positions are lon/lat degrees. */
 import type { BlendedWind } from './field';
 
-export const TIER_COUNTS = { desktop: 65536, mobile: 16384, low: 4096 } as const;
+/** Particles live only in the current view (see WindLayer.fitToView), so fewer are needed. */
+export const TIER_COUNTS = { desktop: 14000, mobile: 7000, low: 3000 } as const;
 export type Tier = keyof typeof TIER_COUNTS;
 
 /** Metres per degree of latitude. */
@@ -81,10 +82,10 @@ export function pickTier(env: {
 }
 
 /** Speed (m/s) to colour: #5CE1E6 (slow) to #E8FDFF (fast), saturating at 25 m/s. */
-export function speedColor(speed: number): string {
+export function speedColor(speed: number, alpha = 1): string {
 	const t = Math.min(1, speed / 25);
 	const a = [0x5c, 0xe1, 0xe6];
 	const b = [0xe8, 0xfd, 0xff];
 	const c = a.map((v, k) => Math.round(v + (b[k] - v) * t));
-	return `rgb(${c[0]},${c[1]},${c[2]})`;
+	return alpha >= 1 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
 }

@@ -14,8 +14,51 @@
 	--text-2: #8a96ad;
 	--glass: rgba(255, 255, 255, 0.08); /* panel fill, with backdrop-filter: blur(16px) */
 	--radius: 12px;
+	--radius-lg: 18px;
+	/* floating panels: dark glass so the map glows through but text stays readable */
+	--panel: rgba(9, 14, 26, 0.72);
+	--panel-solid: rgba(9, 14, 26, 0.94);
+	--panel-line: rgba(255, 255, 255, 0.09);
+	--shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--font-ui:
 		'Inter Variable', 'Inter', 'Noto Sans', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari',
 		system-ui, sans-serif;
 	--font-display: 'Space Grotesk Variable', 'Space Grotesk', var(--font-ui);
+}
+
+/* shared panel look */
+.panel {
+	background: var(--panel);
+	border: 1px solid var(--panel-line);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(18px) saturate(140%);
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+	color: var(--text);
+}
+.eyebrow {
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-2);
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		transition-duration: 1ms !important;
+	}
 }

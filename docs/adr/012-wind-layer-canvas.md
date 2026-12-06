@@ -25,3 +25,14 @@ segments into a 2D canvas laid over the map. Trails come from fading the canvas 
   WebGL custom layer on Mercator only, with a static wind texture on the globe (option b in A§11.5).
 - The sandbox the code was written in has no GPU, so only correctness (screenshots, unit tests)
   was checked here.
+
+## Update, 2026-12-06: view-bound particles and a colour field
+- Particles are now born only inside the current view (re-scattered on `moveend`), so every one is
+  on screen. Tiers drop to 14,000 / 7,000 / 3,000, which gives the same on-screen density as before
+  at a fraction of the `project()` cost, and makes the 50 / 30 fps targets far more likely.
+- Streaks are drawn with additive blending, a width that grows with speed and a soft CSS glow; the
+  fade is time-based so trails have the same length at any frame rate.
+- Under the particles, a wind colour field (speed, or tailwind/headwind in tailwind mode) is drawn
+  from the same blended sampler into a MapLibre canvas source. Rows are resampled to even
+  Mercator spacing so the field sits correctly on the globe. It is redrawn at most every 180 ms.
+- Still not measured on real phones.

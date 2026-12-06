@@ -2,7 +2,7 @@ import type { Layer } from './urlState';
 
 /** Which map layers are on (mirrors the `layers` URL parameter). */
 class LayerState {
-	on = $state<Layer[]>(['wind', 'birds']);
+	on = $state<Layer[]>(['wind', 'birds', 'outlook']);
 	/** Colour wind by tailwind for migrants instead of by speed. */
 	tailwind = $state(false);
 	colorBlind = $state(false);
