@@ -159,7 +159,7 @@ gantt
 
 | ID | Task | Details | Depends on | Est. | Done when |
 | --- | --- | --- | --- | --- | --- |
-| [ ] P1-PIPE-01 | State ledger | `state.py`: SQLite tables `runs(job, run_id, status, started, finished, info_json)` and `published(path, sha256, uploaded_at)` | P0-SETUP-09 | 0.5 | Unit tests cover start/finish/fail and idempotency checks |
+| [x] P1-PIPE-01 | State ledger | `state.py`: SQLite tables `runs(job, run_id, status, started, finished, info_json)` and `published(path, sha256, uploaded_at)` | P0-SETUP-09 | 0.5 | Unit tests cover start/finish/fail and idempotency checks |
 | [ ] P1-PIPE-02 | R2 publisher | `publish/r2.py`: boto3 S3 client to R2; upload with the cache headers from A§8.2; immutable-first, manifest-last ordering; `--dry-run` writes only to `publish/` | 01 | 1 | Integration test uploads to a `test/` prefix and reads back headers |
 | [ ] P1-PIPE-03 | Manifest builder | `publish/manifest.py` builds `manifest.json` from `state.db` and validates it against the schema before upload | 02, P1-CONTRACT-02 | 1 | Invalid manifest is never uploaded (test) |
 | [ ] P1-PIPE-04 | Job runner | Decorator that applies the A§7.4 contract: run ID, work dir, lock file, healthcheck ping, run report, clean-up | 01, 02 | 1 | A dummy job shows up in `state.db`, R2 `runs/` and healthchecks |
