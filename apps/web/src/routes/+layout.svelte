@@ -5,6 +5,7 @@
 	import '$lib/tokens.css';
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
+	import { dev } from '$app/environment';
 	import { manifestState } from '$lib/state/manifest.svelte';
 	import StaleBanner from '$lib/ui/StaleBanner.svelte';
 	import TopBar from '$lib/ui/TopBar.svelte';
@@ -12,6 +13,10 @@
 	let { children }: { children: Snippet } = $props();
 
 	onMount(() => {
+		// offline support: caches the app shell, the latest manifest and recent wind frames
+		if (!dev && 'serviceWorker' in navigator) {
+			navigator.serviceWorker.register('/sw.js').catch((e) => console.warn('no offline mode', e));
+		}
 		manifestState.load();
 		// re-check now and then so a long-open tab notices stale data
 		const id = setInterval(() => manifestState.load(), 5 * 60 * 1000);

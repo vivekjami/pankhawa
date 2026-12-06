@@ -1,7 +1,8 @@
-import { sveltekit } from '@sveltejs/kit/vite';
 import { fileURLToPath } from 'node:url';
 import sirv from 'sirv';
 import type { Plugin } from 'vite';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { LegacySvelteKitPWA } from '@vite-pwa/sveltekit/legacy';
 import { defineConfig } from 'vitest/config';
 
 /**
@@ -25,6 +26,48 @@ function sampleData(): Plugin {
 }
 
 export default defineConfig({
-	plugins: [sveltekit(), sampleData()],
+	plugins: [
+		sveltekit(),
+		LegacySvelteKitPWA({
+			registerType: 'autoUpdate',
+			maximumFileSizeToCacheInBytes: 3_000_000,
+			manifest: {
+				name: 'Pankhawa',
+				short_name: 'Pankhawa',
+				description: 'Wind and bird migration across India and the Central Asian Flyway',
+				theme_color: '#070b14',
+				background_color: '#070b14',
+				display: 'standalone',
+				start_url: '/',
+				icons: [
+					{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+					{ src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+				]
+			},
+			workbox: {
+				skipWaiting: true,
+				clientsClaim: true,
+				globPatterns: ['client/**/*.{js,css,html,woff2,png}'],
+				runtimeCaching: [
+					{
+						// the latest manifest: fresh when online, last copy when offline
+						urlPattern: /\/v1\/manifest\.json$/,
+						handler: 'NetworkFirst',
+						options: { cacheName: 'manifest', networkTimeoutSeconds: 4 }
+					},
+					{
+						// wind frames and sightings never change once published
+						urlPattern: /\/v1\/(wind|sightings)\//,
+						handler: 'CacheFirst',
+						options: {
+							cacheName: 'frames',
+							expiration: { maxEntries: 24, maxAgeSeconds: 7 * 24 * 3600 }
+						}
+					}
+				]
+			}
+		}),
+		sampleData()
+	],
 	test: { include: ['src/**/*.test.ts'] }
 });

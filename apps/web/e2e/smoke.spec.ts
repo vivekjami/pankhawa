@@ -63,3 +63,15 @@ test('about and data pages load', async ({ page }) => {
 	await page.goto('/about');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
+
+test('opens offline after one visit (PWA)', async ({ page, context }) => {
+	await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+	// the first visit installs the worker; the second one fills the caches through it
+	await page.reload();
+	await expect(page.getByLabel('Forecast time')).toBeVisible();
+	// let the first manifest and wind frames land in the cache
+	await page.waitForTimeout(3000);
+	await context.setOffline(true);
+	await page.reload();
+	await expect(page.getByLabel('Forecast time')).toBeVisible({ timeout: 20_000 });
+});
