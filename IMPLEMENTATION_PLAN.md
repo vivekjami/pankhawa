@@ -185,7 +185,7 @@ gantt
 | [ ] P1-MAP-02 | Night style | `infra/tiles/night-style.json` from the Protomaps dark flavour, recoloured to A§11.7 tokens; rivers and wetlands faintly lit; city labels in the user's language | 01 | 1.5 | Visual review on desktop and phone; looks calm with no layers on |
 | [ ] P1-MAP-03 | App shell | Routes from A§11.2; `TopBar`, `Legend`, `DataCredits`, `StaleBanner`; tokens.css; fonts (Inter, Space Grotesk, Noto) self-hosted | P0-SETUP-07 | 1.5 | Lighthouse accessibility ≥ 95 on the shell |
 | [ ] P1-MAP-04 | Map bootstrap | `createMap.ts`: MapLibre v5, globe projection, PMTiles protocol, opening animation (fade in from black) | 01–03 | 1 | Globe loads and zooms to South Asia in under 3 s on the test phone |
-| [ ] P1-MAP-05 | URL state | Sync `lat, lon, z, t, lvl, layers` with the URL (A§11.4) | 04 | 0.5 | Reloading a copied URL restores the exact view |
+| [x] P1-MAP-05 | URL state | Sync `lat, lon, z, t, lvl, layers` with the URL (A§11.4) | 04 | 0.5 | Reloading a copied URL restores the exact view |
 | [ ] P1-MAP-06 | PWA | `@vite-pwa/sveltekit`; cache app shell, latest manifest and frames (≤ 5 MB) | 04 | 0.5 | Installs on Android; opens offline with the last data |
 
 ### 6.5 Wind layer and scrubber
