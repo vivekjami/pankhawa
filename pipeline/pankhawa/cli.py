@@ -1,16 +1,45 @@
 """`pankhawa <job>` entry point."""
 
+from __future__ import annotations
+
+import json
+import logging
+from datetime import UTC, datetime
+from typing import Any
+
 import typer
 
 from pankhawa import __version__
-from pankhawa.config import get_settings
+from pankhawa.config import Settings, get_settings
+from pankhawa.jobs import JobContext, run_job
+from pankhawa.publish import retention as retention_mod
+from pankhawa.publish.r2 import R2Publisher, S3Client, make_client
+from pankhawa.state import State
 
 app = typer.Typer(help="Pankhawa pipeline jobs.", no_args_is_help=True)
+
+DryRun = typer.Option(False, "--dry-run", help="Process but upload and delete nothing.")
 
 
 @app.callback()
 def main() -> None:
     """Pankhawa pipeline jobs."""
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+    )
+
+
+def r2_client(settings: Settings) -> S3Client | None:
+    if not (settings.r2_account_id and settings.r2_access_key_id and settings.r2_secret_access_key):
+        return None
+    return make_client(
+        settings.r2_account_id, settings.r2_access_key_id, settings.r2_secret_access_key
+    )
+
+
+def open_state(settings: Settings) -> State:
+    settings.state_db.parent.mkdir(parents=True, exist_ok=True)
+    return State(settings.state_db)
 
 
 @app.command()
@@ -18,6 +47,49 @@ def hello() -> None:
     """Check that the install and config work."""
     settings = get_settings()
     typer.echo(f"pankhawa {__version__} · base_dir={settings.base_dir}")
+
+
+@app.command()
+def retention(dry_run: bool = DryRun) -> None:
+    """Delete expired files from R2 and the VM (ARCHITECTURE §7.5)."""
+    settings = get_settings()
+    state = open_state(settings)
+    client = r2_client(settings)
+
+    def job(ctx: JobContext) -> dict[str, Any]:
+        now = datetime.now(UTC)
+        protected: frozenset[str] = frozenset()
+        manifest = settings.publish_root / "v1" / "manifest.json"
+        if manifest.exists():
+            m = json.loads(manifest.read_text())
+            protected = frozenset(
+                f"v1/wind/{f['run']}/{g}/{lv}/{f['valid']}.png"
+                for f in m["wind"]["frames"]
+                for g in ("r25", "g1")
+                for lv in m["wind"]["levels"]
+            )
+        r2_doomed: list[str] = []
+        if client is not None:
+            r2_doomed = retention_mod.plan_r2(
+                retention_mod.list_r2_keys(client, settings.r2_bucket), now, protected
+            )
+        local_doomed = retention_mod.plan_local(settings.base_dir_path, now)
+        for k in r2_doomed:
+            typer.echo(f"r2 delete {k}")
+        for p in local_doomed:
+            typer.echo(f"local delete {p}")
+        if not dry_run:
+            if client is not None:
+                retention_mod.delete_r2(client, settings.r2_bucket, r2_doomed, state)
+            retention_mod.delete_local(local_doomed)
+        return {"r2Deleted": len(r2_doomed), "localDeleted": len(local_doomed), "dryRun": dry_run}
+
+    publisher = (
+        R2Publisher(client, settings.r2_bucket, state, settings.publish_root, dry_run)
+        if client
+        else None
+    )
+    run_job("retention", job, settings, state, publisher, dry_run=dry_run, updates_manifest=False)
 
 
 if __name__ == "__main__":

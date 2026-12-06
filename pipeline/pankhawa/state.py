@@ -73,7 +73,12 @@ class State:
     def start_run(self, job: str, run_id: str | None = None) -> str:
         """Record a started run and return its id (``{job}-{YYYYMMDDTHHMMSSZ}`` by default)."""
         t = self._now()
-        run_id = run_id or f"{job}-{t.astimezone(UTC):%Y%m%dT%H%M%SZ}"
+        if run_id is None:
+            base = f"{job}-{t.astimezone(UTC):%Y%m%dT%H%M%SZ}"
+            run_id, n = base, 1
+            while self.get_run(run_id) is not None:  # two runs inside one second
+                n += 1
+                run_id = f"{base}-{n}"
         with self._db:
             self._db.execute(
                 "INSERT INTO runs (run_id, job, status, started) VALUES (?, ?, 'started', ?)",

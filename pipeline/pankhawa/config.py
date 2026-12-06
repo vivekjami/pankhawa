@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     healthcheck_url_doctor: str = ""
 
     @property
+    def base_dir_path(self) -> Path:
+        return Path(self.base_dir)
+
+    @property
     def work_root(self) -> Path:
         return Path(self.base_dir) / "work"
 
