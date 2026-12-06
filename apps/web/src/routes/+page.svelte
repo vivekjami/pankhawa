@@ -11,7 +11,13 @@
 	import { timeState } from '$lib/state/time.svelte';
 	import { layerState } from '$lib/state/layers.svelte';
 	import LayerToggles from '$lib/ui/LayerToggles.svelte';
-	import { loadSightings, setSightingsVisible, showSightings } from '$lib/sightings/sightings';
+	import {
+		enablePopup,
+		loadSightings,
+		pulse,
+		setSightingsVisible,
+		showSightings
+	} from '$lib/sightings/sightings';
 	import { formatValid } from '$lib/wind/time';
 	import SkyPanel from '$lib/ui/SkyPanel.svelte';
 	import TimeScrubber from '$lib/ui/TimeScrubber.svelte';
@@ -21,6 +27,7 @@
 
 	let controller = $state<WindController | null>(null);
 	let mapRef = $state<Map | null>(null);
+	let popupOn = false;
 	let windLayer = $state<WindLayer | null>(null);
 
 	// Read once: a copied URL restores the exact view (A§11.4).
@@ -78,6 +85,11 @@
 		loadSightings(DATA_BASE, latest)
 			.then((d) => {
 				showSightings(map, d);
+				if (!popupOn) {
+					popupOn = true;
+					enablePopup(map);
+					pulse(map);
+				}
 				setSightingsVisible(map, layerState.has('birds'));
 			})
 			.catch((e) => console.warn('sightings failed', e));
