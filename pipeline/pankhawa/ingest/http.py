@@ -11,13 +11,14 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from typing import Protocol
 
 log = logging.getLogger("pankhawa.http")
 
 
 class Http(Protocol):
-    def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes: ...
+    def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes: ...
     def exists(self, url: str) -> bool: ...
 
 
@@ -63,10 +64,11 @@ class UrllibHttp:
                 self.sleep(delay)
         raise ConnectionError(f"giving up on {url}: {last}") from last
 
-    def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+    def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
         headers = {}
         if byte_range is not None:
-            headers["Range"] = f"bytes={byte_range[0]}-{byte_range[1]}"
+            end = "" if byte_range[1] is None else byte_range[1]
+            headers["Range"] = f"bytes={byte_range[0]}-{end}"
         return self._request(url, "GET", headers)
 
     def exists(self, url: str) -> bool:
@@ -75,3 +77,22 @@ class UrllibHttp:
         except NotFound:
             return False
         return True
+
+
+def merge_ranges(spans: list[tuple[int, int | None]]) -> list[tuple[int, int | None]]:
+    """Join byte spans that touch. A span is (start, end_inclusive); end None means "to EOF"."""
+    out: list[tuple[int, int | None]] = []
+    for start, end in sorted(spans, key=lambda s: s[0]):
+        if out and out[-1][1] is not None and out[-1][1] + 1 == start:
+            out[-1] = (out[-1][0], end)
+        else:
+            out.append((start, end))
+    return out
+
+
+def download_ranges(
+    http: Http, url: str, ranges: list[tuple[int, int | None]], workers: int = 6
+) -> bytes:
+    """Fetch ranges in parallel (each request costs ~1.4 s of latency) and join in order."""
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(ranges)))) as pool:
+        return b"".join(pool.map(lambda r: http.get(url, r), ranges))

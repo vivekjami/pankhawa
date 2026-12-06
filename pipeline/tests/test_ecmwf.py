@@ -40,17 +40,17 @@ class FakeHttp:
     def __init__(self, ready: set[str] | None = None, drop: str | None = None) -> None:
         self.ready = ready  # None: everything exists
         self.drop = drop
-        self.calls: list[tuple[str, tuple[int, int] | None]] = []
+        self.calls: list[tuple[str, tuple[int, int | None] | None]] = []
 
     def exists(self, url: str) -> bool:
         return self.ready is None or url in self.ready
 
-    def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+    def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
         self.calls.append((url, byte_range))
         if url.endswith(".index"):
             step = int(url.split("-")[-3].removesuffix("h"))
             return index_text(step, self.drop).encode()
-        assert byte_range is not None
+        assert byte_range is not None and byte_range[1] is not None
         return b"G" * (byte_range[1] - byte_range[0] + 1)
 
 
@@ -111,7 +111,7 @@ def test_merge_ranges_joins_only_adjacent_messages() -> None:
 
 def test_parallel_download_keeps_offset_order(tmp_path: Path) -> None:
     class Tagged(FakeHttp):
-        def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+        def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
             if byte_range is None:
                 return super().get(url, byte_range)
             self.calls.append((url, byte_range))
@@ -119,7 +119,7 @@ def test_parallel_download_keeps_offset_order(tmp_path: Path) -> None:
 
     # index with gaps so ranges stay separate: offsets 0, 20, 40, ...
     class Gappy(Tagged):
-        def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+        def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
             if url.endswith(".index"):
                 text = index_text(0)
                 rows = [json.loads(line) for line in text.splitlines()]
@@ -145,7 +145,7 @@ def test_fetch_is_idempotent(tmp_path: Path) -> None:
 class OneMirrorDown(FakeHttp):
     """Requests to the aws mirror always fail; google works."""
 
-    def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+    def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
         if "amazonaws" in url:
             raise ConnectionError("503 SlowDown")
         return super().get(url, byte_range)
@@ -169,7 +169,7 @@ def test_fails_over_to_second_mirror_and_demotes_the_bad_one(tmp_path: Path) -> 
 
 def test_all_mirrors_down_is_an_error(tmp_path: Path) -> None:
     class AllDown(FakeHttp):
-        def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+        def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
             raise ConnectionError("down")
 
     with pytest.raises(ConnectionError, match="all mirrors failed"):
@@ -184,7 +184,7 @@ def test_urls_differ_per_mirror() -> None:
 
 def test_resume_after_partial_failure(tmp_path: Path) -> None:
     class Flaky(FakeHttp):
-        def get(self, url: str, byte_range: tuple[int, int] | None = None) -> bytes:
+        def get(self, url: str, byte_range: tuple[int, int | None] | None = None) -> bytes:
             if "-12h-" in url:
                 raise ConnectionError("boom")
             return super().get(url, byte_range)
