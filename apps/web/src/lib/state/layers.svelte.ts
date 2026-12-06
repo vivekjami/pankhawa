@@ -1,0 +1,13 @@
+import type { Layer } from './urlState';
+
+/** Which map layers are on (mirrors the `layers` URL parameter). */
+class LayerState {
+	on = $state<Layer[]>(['wind', 'birds']);
+	has(l: Layer): boolean {
+		return this.on.includes(l);
+	}
+	toggle(l: Layer): void {
+		this.on = this.has(l) ? this.on.filter((x) => x !== l) : [...this.on, l];
+	}
+}
+export const layerState = new LayerState();
