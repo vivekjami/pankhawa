@@ -12,7 +12,8 @@
 		"format": "prettier --write .",
 		"test": "vitest run --passWithNoTests",
 		"gen:types": "tsx scripts/gen-types.ts",
-		"gen:types:check": "tsx scripts/gen-types.ts --check"
+		"gen:types:check": "tsx scripts/gen-types.ts --check",
+		"test:e2e": "playwright test"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

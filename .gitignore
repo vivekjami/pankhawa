@@ -76,3 +76,5 @@ node_modules/
 apps/web/build/
 .vite/
 *.tsbuildinfo
+apps/web/test-results/
+apps/web/playwright-report/
