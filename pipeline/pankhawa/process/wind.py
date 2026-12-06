@@ -8,8 +8,12 @@ Input fields are global 0.25 degree arrays as published by NOAA GFS / ECMWF open
 from __future__ import annotations
 
 import io
+import json
 import math
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
@@ -98,3 +102,70 @@ def _scale(a: Array, lo: float, hi: float) -> npt.NDArray[np.uint8]:
 def _check_global(field: Array) -> None:
     if field.shape != (GLOBAL_ROWS, GLOBAL_COLS):
         raise ValueError(f"expected {(GLOBAL_ROWS, GLOBAL_COLS)}, got {field.shape}")
+
+
+# ---- per-frame processing (A§9.1 steps 2-7) ---------------------------------------------
+
+OUTPUT_LEVELS = ("sfc", "p850", "p700")  # p925 is a model feature only (A§5.3)
+
+
+def stamp(t: datetime) -> str:
+    return t.astimezone(UTC).strftime("%Y%m%dT%HZ")
+
+
+def frame_key(run_id: str, grid: str, level: str, valid: datetime) -> str:
+    return f"v1/wind/{run_id}/{grid}/{level}/{stamp(valid)}.png"
+
+
+def process_frame(
+    fields: dict[str, tuple[Array, Array]], run_id: str, valid: datetime, publish_dir: Path
+) -> tuple[dict[str, dict[str, float]], list[Path]]:
+    """Cut R25, subsample G1, encode and write PNGs under ``publish_dir``.
+
+    Returns (per-level value ranges for meta.json, written files). Both grids of a level share
+    one range, because ``meta.json`` stores a single range per level and frame.
+    """
+    ranges: dict[str, dict[str, float]] = {}
+    written: list[Path] = []
+    for level in OUTPUT_LEVELS:
+        u, v = fields[level]
+        r25 = (cut_r25(u), cut_r25(v))
+        g1 = (to_g1(u), to_g1(v))
+        rng = value_range(
+            np.concatenate([r25[0].ravel(), g1[0].ravel()]),
+            np.concatenate([r25[1].ravel(), g1[1].ravel()]),
+        )
+        for grid, (uu, vv) in (("r25", r25), ("g1", g1)):
+            png, _ = encode(uu, vv, rng)
+            path = publish_dir / frame_key(run_id, grid, level, valid)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(png)
+            written.append(path)
+        ranges[level] = rng.as_meta()
+    return ranges, written
+
+
+def build_meta(run_id: str, model: str, frames: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "run": run_id,
+        "model": model,
+        "grids": {
+            "r25": {"west": 40, "south": 0, "east": 110, "north": 55, "width": 281, "height": 221},
+            "g1": {
+                "west": -180,
+                "south": -90,
+                "east": 179,
+                "north": 90,
+                "width": 360,
+                "height": 181,
+            },
+        },
+        "frames": frames,
+    }
+
+
+def write_meta(meta: dict[str, Any], publish_dir: Path) -> Path:
+    path = publish_dir / "v1" / "wind" / str(meta["run"]) / "meta.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    return path
