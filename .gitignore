@@ -69,3 +69,10 @@ node_modules/
 *~
 .DS_Store
 Thumbs.db
+
+# --- Node / web ---
+node_modules/
+.svelte-kit/
+apps/web/build/
+.vite/
+*.tsbuildinfo

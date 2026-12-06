@@ -1,0 +1,19 @@
+/* Design tokens, ARCHITECTURE §11.7.
+   Rules: cyan only for air, amber only for birds, green/red only in tailwind mode. */
+:root {
+	--night: #070b14; /* ocean, background */
+	--land: #0f1726;
+	--terrain-line: #1e2a40; /* coasts, borders, rivers */
+	--wind-slow: #5ce1e6;
+	--wind-fast: #e8fdff;
+	--bird-light: #ffb347;
+	--bird-heavy: #ff6b2c;
+	--tail: #4ade80;
+	--head: #f87171;
+	--text: #e6ecf5;
+	--text-2: #8a96ad;
+	--glass: rgba(255, 255, 255, 0.08); /* panel fill, with backdrop-filter: blur(16px) */
+	--radius: 12px;
+	--font-ui: 'Inter', 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+	--font-display: 'Space Grotesk', var(--font-ui);
+}
