@@ -13,6 +13,7 @@
 	import LayerToggles from '$lib/ui/LayerToggles.svelte';
 	import { loadSightings, setSightingsVisible, showSightings } from '$lib/sightings/sightings';
 	import { formatValid } from '$lib/wind/time';
+	import SkyPanel from '$lib/ui/SkyPanel.svelte';
 	import TimeScrubber from '$lib/ui/TimeScrubber.svelte';
 	import { WindLayer } from '$lib/wind/WindLayer';
 	import { WindController } from '$lib/wind/controller';
@@ -113,6 +114,7 @@
 <div class="stage">
 	<MapView view={initial.view} onready={start} />
 	<LayerToggles />
+	<SkyPanel onpick={(lat, lon) => mapRef?.flyTo({ center: [lon, lat], zoom: 6 })} />
 	<TimeScrubber />
 	<Legend />
 </div>
