@@ -1,0 +1,121 @@
+{
+ "schema": 1,
+ "generatedAt": "2026-12-06T04:45:00Z",
+ "attribution": [
+  "NOAA GFS (open data)",
+  "eBird, Cornell Lab of Ornithology (sample sightings are synthetic)",
+  "\u00a9 OpenStreetMap contributors"
+ ],
+ "wind": {
+  "levels": [
+   "sfc",
+   "p850",
+   "p700"
+  ],
+  "latestRun": "gfs-20261206T00Z",
+  "frames": [
+   {
+    "valid": "20261203T00Z",
+    "run": "gfs-20261203T00Z",
+    "step": 0
+   },
+   {
+    "valid": "20261203T06Z",
+    "run": "gfs-20261203T06Z",
+    "step": 0
+   },
+   {
+    "valid": "20261203T12Z",
+    "run": "gfs-20261203T12Z",
+    "step": 0
+   },
+   {
+    "valid": "20261203T18Z",
+    "run": "gfs-20261203T18Z",
+    "step": 0
+   },
+   {
+    "valid": "20261204T00Z",
+    "run": "gfs-20261204T00Z",
+    "step": 0
+   },
+   {
+    "valid": "20261204T06Z",
+    "run": "gfs-20261204T06Z",
+    "step": 0
+   },
+   {
+    "valid": "20261204T12Z",
+    "run": "gfs-20261204T12Z",
+    "step": 0
+   },
+   {
+    "valid": "20261204T18Z",
+    "run": "gfs-20261204T18Z",
+    "step": 0
+   },
+   {
+    "valid": "20261205T00Z",
+    "run": "gfs-20261205T00Z",
+    "step": 0
+   },
+   {
+    "valid": "20261205T06Z",
+    "run": "gfs-20261205T06Z",
+    "step": 0
+   },
+   {
+    "valid": "20261205T12Z",
+    "run": "gfs-20261205T12Z",
+    "step": 0
+   },
+   {
+    "valid": "20261205T18Z",
+    "run": "gfs-20261205T18Z",
+    "step": 0
+   },
+   {
+    "valid": "20261206T00Z",
+    "run": "gfs-20261206T00Z",
+    "step": 0
+   },
+   {
+    "valid": "20261206T06Z",
+    "run": "gfs-20261206T00Z",
+    "step": 6
+   },
+   {
+    "valid": "20261206T12Z",
+    "run": "gfs-20261206T00Z",
+    "step": 12
+   },
+   {
+    "valid": "20261206T18Z",
+    "run": "gfs-20261206T00Z",
+    "step": 18
+   },
+   {
+    "valid": "20261207T00Z",
+    "run": "gfs-20261206T00Z",
+    "step": 24
+   }
+  ]
+ },
+ "outlook": {
+  "status": "beta",
+  "latestRun": "gfs-20261206T00Z",
+  "modelVersion": "outlook-v0.0.0",
+  "nights": [
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08"
+  ]
+ },
+ "sightings": {
+  "latest": "2026-12-05",
+  "days": [
+   "2026-12-05"
+  ]
+ },
+ "stale": false
+}
