@@ -1,0 +1,425 @@
+{
+ "description": "Shared fixtures for grids.py and grids.ts (ARCHITECTURE \u00a75.1). Row 0 = north, col 0 = west. Ties snap south/east.",
+ "grids": {
+  "G1": {
+   "rows": 181,
+   "cols": 360
+  },
+  "R25": {
+   "rows": 221,
+   "cols": 281
+  },
+  "O25": {
+   "rows": 161,
+   "cols": 181
+  },
+  "S05": {
+   "rows": 111,
+   "cols": 141
+  }
+ },
+ "points": [
+  {
+   "grid": "G1",
+   "lat": 90,
+   "lon": -180,
+   "row": 0,
+   "col": 0,
+   "cellId": "+90.00-180.00"
+  },
+  {
+   "grid": "G1",
+   "lat": 90,
+   "lon": 179,
+   "row": 0,
+   "col": 359,
+   "cellId": "+90.00+179.00"
+  },
+  {
+   "grid": "G1",
+   "lat": -90,
+   "lon": -180,
+   "row": 180,
+   "col": 0,
+   "cellId": "-90.00-180.00"
+  },
+  {
+   "grid": "G1",
+   "lat": -90,
+   "lon": 179,
+   "row": 180,
+   "col": 359,
+   "cellId": "-90.00+179.00"
+  },
+  {
+   "grid": "G1",
+   "lat": 0,
+   "lon": 0,
+   "row": 90,
+   "col": 180,
+   "cellId": "+00.00+000.00"
+  },
+  {
+   "grid": "G1",
+   "lat": 19.5,
+   "lon": 73.4,
+   "row": 71,
+   "col": 253,
+   "cellId": "+19.00+073.00"
+  },
+  {
+   "grid": "G1",
+   "lat": -33.6,
+   "lon": 151.2,
+   "row": 124,
+   "col": 331,
+   "cellId": "-34.00+151.00"
+  },
+  {
+   "grid": "G1",
+   "lat": 89.6,
+   "lon": 179.4,
+   "row": 0,
+   "col": 359,
+   "cellId": "+90.00+179.00"
+  },
+  {
+   "grid": "G1",
+   "lat": 91,
+   "lon": 0,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "G1",
+   "lat": 0,
+   "lon": 180.6,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "R25",
+   "lat": 55,
+   "lon": 40,
+   "row": 0,
+   "col": 0,
+   "cellId": "+55.00+040.00"
+  },
+  {
+   "grid": "R25",
+   "lat": 55,
+   "lon": 110,
+   "row": 0,
+   "col": 280,
+   "cellId": "+55.00+110.00"
+  },
+  {
+   "grid": "R25",
+   "lat": 0,
+   "lon": 40,
+   "row": 220,
+   "col": 0,
+   "cellId": "+00.00+040.00"
+  },
+  {
+   "grid": "R25",
+   "lat": 0,
+   "lon": 110,
+   "row": 220,
+   "col": 280,
+   "cellId": "+00.00+110.00"
+  },
+  {
+   "grid": "R25",
+   "lat": 19.5,
+   "lon": 73.75,
+   "row": 142,
+   "col": 135,
+   "cellId": "+19.50+073.75"
+  },
+  {
+   "grid": "R25",
+   "lat": 19.625,
+   "lon": 73.875,
+   "row": 142,
+   "col": 136,
+   "cellId": "+19.50+074.00"
+  },
+  {
+   "grid": "R25",
+   "lat": 28.61,
+   "lon": 77.21,
+   "row": 106,
+   "col": 149,
+   "cellId": "+28.50+077.25"
+  },
+  {
+   "grid": "R25",
+   "lat": 18.52,
+   "lon": 73.86,
+   "row": 146,
+   "col": 135,
+   "cellId": "+18.50+073.75"
+  },
+  {
+   "grid": "R25",
+   "lat": 56,
+   "lon": 70,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "R25",
+   "lat": 20,
+   "lon": 39.8,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "O25",
+   "lat": 45,
+   "lon": 55,
+   "row": 0,
+   "col": 0,
+   "cellId": "+45.00+055.00"
+  },
+  {
+   "grid": "O25",
+   "lat": 45,
+   "lon": 100,
+   "row": 0,
+   "col": 180,
+   "cellId": "+45.00+100.00"
+  },
+  {
+   "grid": "O25",
+   "lat": 5,
+   "lon": 55,
+   "row": 160,
+   "col": 0,
+   "cellId": "+05.00+055.00"
+  },
+  {
+   "grid": "O25",
+   "lat": 5,
+   "lon": 100,
+   "row": 160,
+   "col": 180,
+   "cellId": "+05.00+100.00"
+  },
+  {
+   "grid": "O25",
+   "lat": 19.5,
+   "lon": 73.75,
+   "row": 102,
+   "col": 75,
+   "cellId": "+19.50+073.75"
+  },
+  {
+   "grid": "O25",
+   "lat": 19.625,
+   "lon": 73.875,
+   "row": 102,
+   "col": 76,
+   "cellId": "+19.50+074.00"
+  },
+  {
+   "grid": "O25",
+   "lat": 26.9,
+   "lon": 75.8,
+   "row": 72,
+   "col": 83,
+   "cellId": "+27.00+075.75"
+  },
+  {
+   "grid": "O25",
+   "lat": 11.1,
+   "lon": 79.9,
+   "row": 136,
+   "col": 100,
+   "cellId": "+11.00+080.00"
+  },
+  {
+   "grid": "O25",
+   "lat": 4.8,
+   "lon": 70,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "O25",
+   "lat": 30,
+   "lon": 101,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "S05",
+   "lat": 55,
+   "lon": 40,
+   "row": 0,
+   "col": 0,
+   "cellId": "+55.00+040.00"
+  },
+  {
+   "grid": "S05",
+   "lat": 55,
+   "lon": 110,
+   "row": 0,
+   "col": 140,
+   "cellId": "+55.00+110.00"
+  },
+  {
+   "grid": "S05",
+   "lat": 0,
+   "lon": 40,
+   "row": 110,
+   "col": 0,
+   "cellId": "+00.00+040.00"
+  },
+  {
+   "grid": "S05",
+   "lat": 0,
+   "lon": 110,
+   "row": 110,
+   "col": 140,
+   "cellId": "+00.00+110.00"
+  },
+  {
+   "grid": "S05",
+   "lat": 19.5,
+   "lon": 73.5,
+   "row": 71,
+   "col": 67,
+   "cellId": "+19.50+073.50"
+  },
+  {
+   "grid": "S05",
+   "lat": 19.75,
+   "lon": 73.75,
+   "row": 71,
+   "col": 68,
+   "cellId": "+19.50+074.00"
+  },
+  {
+   "grid": "S05",
+   "lat": 28.61,
+   "lon": 77.21,
+   "row": 53,
+   "col": 74,
+   "cellId": "+28.50+077.00"
+  },
+  {
+   "grid": "S05",
+   "lat": 13.08,
+   "lon": 80.27,
+   "row": 84,
+   "col": 81,
+   "cellId": "+13.00+080.50"
+  },
+  {
+   "grid": "S05",
+   "lat": 0,
+   "lon": 111,
+   "row": null,
+   "col": null,
+   "cellId": null
+  },
+  {
+   "grid": "S05",
+   "lat": -1,
+   "lon": 70,
+   "row": null,
+   "col": null,
+   "cellId": null
+  }
+ ],
+ "b1Blocks": [
+  {
+   "row": 0,
+   "col": 0,
+   "block": [
+    0,
+    0
+   ]
+  },
+  {
+   "row": 3,
+   "col": 3,
+   "block": [
+    0,
+    0
+   ]
+  },
+  {
+   "row": 4,
+   "col": 4,
+   "block": [
+    1,
+    1
+   ]
+  },
+  {
+   "row": 79,
+   "col": 90,
+   "block": [
+    19,
+    22
+   ]
+  },
+  {
+   "row": 80,
+   "col": 91,
+   "block": [
+    20,
+    22
+   ]
+  },
+  {
+   "row": 156,
+   "col": 176,
+   "block": [
+    39,
+    44
+   ]
+  },
+  {
+   "row": 159,
+   "col": 179,
+   "block": [
+    39,
+    44
+   ]
+  },
+  {
+   "row": 160,
+   "col": 180,
+   "block": [
+    39,
+    44
+   ]
+  },
+  {
+   "row": 160,
+   "col": 0,
+   "block": [
+    39,
+    0
+   ]
+  },
+  {
+   "row": 0,
+   "col": 180,
+   "block": [
+    0,
+    44
+   ]
+  }
+ ]
+}
