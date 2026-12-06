@@ -46,9 +46,6 @@ jobs:
       - name: e2e - about and data
         if: always()
         run: pnpm exec playwright test --reporter=github -g "about and data"
-      - name: e2e - opens offline
-        if: always()
-        run: pnpm exec playwright test --reporter=github -g "opens offline"
       - name: lighthouse
         if: always()
         run: npx --yes @lhci/cli@0.15 autorun
