@@ -6,7 +6,7 @@
 			"startServerReadyTimeout": 60000,
 			"url": ["http://localhost:4173/", "http://localhost:4173/about"],
 			"numberOfRuns": 2,
-			"settings": { "preset": "perf", "formFactor": "mobile" }
+			"settings": { "formFactor": "mobile", "onlyCategories": ["performance", "accessibility"] }
 		},
 		"assert": {
 			"assertions": {
