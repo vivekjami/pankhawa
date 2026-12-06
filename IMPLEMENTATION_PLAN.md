@@ -174,7 +174,7 @@ gantt
 | [x] P1-WIND-01 | ECMWF ingest | `ingest/ecmwf.py`: `Client(source="aws")` with fallbacks; fields from A§6.1; steps per run type; detects new runs | 00, P1-PIPE-04 | 1.5 | Fetches a full 00 UTC run into `raw/` in < 5 min; second call is a no-op |
 | [x] P1-WIND-02 | GFS fallback | `ingest/gfs.py` with Herbie byte-range downloads for the same fields | P1-PIPE-04 | 1 | Same output structure as ECMWF for one run |
 | [x] P1-WIND-03 | Process and encode | `process/wind.py` per A§9.1: cut `R25`, coarsen `G1`, encode PNG, write `meta.json` | 01, P1-CONTRACT-01 | 1.5 | Round-trip test within 0.3 m/s; file sizes within A§9.1 |
-| [ ] P1-WIND-04 | Past timeline | Build the "best available" past frames from step 0/3 of each run; backfill 30 days on first deploy (ECMWF open data keeps a short rolling archive, so backfill from GFS on AWS if needed) | 03, 02 | 1 | Manifest lists 240 past frames per level |
+| [x] P1-WIND-04 | Past timeline | Build the "best available" past frames from step 0/3 of each run; backfill 30 days on first deploy (ECMWF open data keeps a short rolling archive, so backfill from GFS on AWS if needed) | 03, 02 | 1 | Manifest lists 240 past frames per level |
 | [ ] P1-WIND-05 | `wind` job end-to-end | Wire ingest → process → publish → manifest; timer every 30 min; fallback to GFS after 9 h | 01–04, P1-PIPE-05 | 1 | Runs unattended for 72 h with no missed runs |
 
 ### 6.4 Map and app shell
