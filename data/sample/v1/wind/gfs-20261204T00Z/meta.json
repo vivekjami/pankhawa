@@ -1,0 +1,44 @@
+{
+ "run": "gfs-20261204T00Z",
+ "model": "NOAA GFS 0.25 deg (open data)",
+ "grids": {
+  "r25": {
+   "west": 40,
+   "south": 0,
+   "east": 110,
+   "north": 55,
+   "width": 281,
+   "height": 221
+  },
+  "g1": {
+   "west": -180,
+   "south": -90,
+   "east": 179,
+   "north": 90,
+   "width": 360,
+   "height": 181
+  }
+ },
+ "frames": {
+  "20261204T00Z": {
+   "sfc": {
+    "uMin": -20.8,
+    "uMax": 23.6,
+    "vMin": -25.5,
+    "vMax": 24.1
+   },
+   "p850": {
+    "uMin": -33.0,
+    "uMax": 37.9,
+    "vMin": -39.8,
+    "vMax": 40.5
+   },
+   "p700": {
+    "uMin": -30.1,
+    "uMax": 47.1,
+    "vMin": -37.4,
+    "vMax": 39.0
+   }
+  }
+ }
+}

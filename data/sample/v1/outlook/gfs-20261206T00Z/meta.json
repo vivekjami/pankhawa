@@ -1,0 +1,44 @@
+{
+ "run": "gfs-20261206T00Z",
+ "modelVersion": "outlook-v0.0.0",
+ "generatedAt": "2026-12-06T04:40:00Z",
+ "grid": {
+  "name": "O25",
+  "west": 55,
+  "south": 5,
+  "east": 100,
+  "north": 45,
+  "width": 181,
+  "height": 161
+ },
+ "nights": [
+  {
+   "n": 1,
+   "night": "2026-12-06",
+   "file": "night1.png"
+  },
+  {
+   "n": 2,
+   "night": "2026-12-07",
+   "file": "night2.png"
+  },
+  {
+   "n": 3,
+   "night": "2026-12-08",
+   "file": "night3.png"
+  }
+ ],
+ "encoding": {
+  "intensityRange": [
+   -2,
+   2
+  ],
+  "noData": 255,
+  "ratings": [
+   "Low",
+   "Normal",
+   "Good",
+   "Big"
+  ]
+ }
+}

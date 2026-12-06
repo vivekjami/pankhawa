@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-05",
+ "windowDays": 7,
+ "grid": "S05",
+ "cells": [
+  {
+   "id": "+27.00+077.50",
+   "species": 31,
+   "top": [
+    "barhea",
+    "demcra",
+    "rosste"
+   ]
+  },
+  {
+   "id": "+19.50+085.50",
+   "species": 44,
+   "top": [
+    "ruff",
+    "comsan",
+    "gargan"
+   ]
+  },
+  {
+   "id": "+23.50+069.50",
+   "species": 52,
+   "top": [
+    "demcra",
+    "grefla2",
+    "norpin"
+   ]
+  },
+  {
+   "id": "+22.50+072.00",
+   "species": 38,
+   "top": [
+    "gargan",
+    "norpin",
+    "ruff"
+   ]
+  },
+  {
+   "id": "+19.50+073.50",
+   "species": 14,
+   "top": [
+    "barhea",
+    "demcra",
+    "rosste"
+   ]
+  },
+  {
+   "id": "+26.00+093.50",
+   "species": 9,
+   "top": [
+    "amufal1"
+   ]
+  },
+  {
+   "id": "+13.00+080.00",
+   "species": 17,
+   "top": [
+    "comsan",
+    "ruff"
+   ]
+  },
+  {
+   "id": "+11.00+079.50",
+   "species": 22,
+   "top": [
+    "grefla2",
+    "comsan",
+    "ruff"
+   ]
+  }
+ ]
+}
