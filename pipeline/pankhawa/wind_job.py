@@ -8,6 +8,7 @@ job runner can upload it and the manifest builder can list it.
 from __future__ import annotations
 
 import logging
+import shutil
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -157,6 +158,7 @@ def backfill_job(
                     continue
                 ctx.upload_now()  # files first, ledger row second
                 _record(ctx, info)
+                shutil.rmtree(raw_dir / run.run_id, ignore_errors=True)  # bound disk use
                 all_frames += info["frames"]
                 done += 1
                 break
