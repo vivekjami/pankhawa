@@ -10,6 +10,8 @@ class ManifestState {
 	error = $state<string | null>(null);
 	now = $state(Date.now());
 
+	isSample = IS_SAMPLE;
+
 	stale = $derived(!IS_SAMPLE && this.manifest !== null && isStale(this.manifest, this.now));
 	age = $derived(this.manifest ? ageHours(this.manifest, this.now) : 0);
 

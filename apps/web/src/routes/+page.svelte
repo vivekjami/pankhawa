@@ -20,6 +20,7 @@
 	} from '$lib/sightings/sightings';
 	import { formatValid } from '$lib/wind/time';
 	import SkyPanel from '$lib/ui/SkyPanel.svelte';
+	import { defaultHeading } from '$lib/wind/tailwind';
 	import TimeScrubber from '$lib/ui/TimeScrubber.svelte';
 	import { WindLayer } from '$lib/wind/WindLayer';
 	import { WindController } from '$lib/wind/controller';
@@ -78,6 +79,11 @@
 	});
 	layerState.on = initial.layers;
 	$effect(() => windLayer?.setVisible(layerState.has('wind')));
+	$effect(() => {
+		const month = timeState.ms ? new Date(timeState.ms).getUTCMonth() + 1 : 0;
+		const h = layerState.tailwind && month ? defaultHeading(month) : null;
+		windLayer?.setTailwind(h, layerState.colorBlind);
+	});
 	$effect(() => {
 		const map = mapRef;
 		const latest = manifestState.manifest?.sightings?.latest;

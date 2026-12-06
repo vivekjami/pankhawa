@@ -195,9 +195,9 @@ gantt
 | [x] P1-WLAYER-00 | Spike S1 | Particles on the MapLibre v5 globe vs Mercator fallback; 8-bit banding check; decide and record ADR | P1-MAP-04 | 3 | ADR merged; A§11.5 updated |
 | [ ] P1-WLAYER-01 | Particle engine | WebGL2 ping-pong particle textures, trail framebuffer with fade, additive blending (A§11.5) | 00 | 3 | 65k particles at ≥ 50 fps on a laptop |
 | [ ] P1-WLAYER-02 | Frame blending | Two wind textures + blend factor from the time state | 01, P1-CONTRACT-04 | 1 | Scrubbing shows no jumps between frames |
-| [ ] P1-WLAYER-03 | Levels and colour | Height switch (ground / 1,500 m / 3,000 m); speed ramp; tailwind mode using default `seasons.json` (A§9.3) | 02 | 1 | All three levels and both colour modes work; legend updates |
+| [x] P1-WLAYER-03 | Levels and colour | Height switch (ground / 1,500 m / 3,000 m); speed ramp; tailwind mode using default `seasons.json` (A§9.3) | 02 | 1 | All three levels and both colour modes work; legend updates |
 | [ ] P1-WLAYER-04 | Device tiers | Frame-time probe, particle count tiers, runtime downgrade; `prefers-reduced-motion` streamlines | 01 | 1 | ≥ 30 fps on the test phone; reduced-motion shows static lines |
-| [ ] P1-WLAYER-05 | Time scrubber | `TimeScrubber`: frames from the manifest, play/pause, keyboard arrows, "Now" marker, dashed forecast section | 02, P1-PIPE-03 | 1.5 | Matches the mock-up in the PRD; usable with keyboard only |
+| [x] P1-WLAYER-05 | Time scrubber | `TimeScrubber`: frames from the manifest, play/pause, keyboard arrows, "Now" marker, dashed forecast section | 02, P1-PIPE-03 | 1.5 | Matches the mock-up in the PRD; usable with keyboard only |
 
 ### 6.6 Sightings and My sky tonight
 

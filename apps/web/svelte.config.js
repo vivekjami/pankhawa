@@ -17,6 +17,7 @@ const config = {
 			mode: 'hash',
 			directives: {
 				'default-src': ['self'],
+				'script-src': ['self', 'https://static.cloudflareinsights.com'],
 				'img-src': ['self', 'data:', 'blob:', DATA_ORIGIN],
 				'connect-src': ['self', DATA_ORIGIN, 'https://cloudflareinsights.com'],
 				'worker-src': ['self', 'blob:'],
