@@ -11,6 +11,7 @@ dependencies = [
   "pillow>=13.0.0",
   "eccodes>=2.50.1",
   "eccodeslib>=2.50.0.34",
+  "boto3>=1.44.19",
 ]
 
 [project.scripts]
@@ -23,6 +24,7 @@ dev = [
     "mypy>=1.11",
     "jsonschema>=4.26.0",
     "types-jsonschema>=4.26.0.20261006",
+    "boto3-stubs>=1.44.19",
 ]
 
 [build-system]
