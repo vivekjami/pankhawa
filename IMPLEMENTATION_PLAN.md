@@ -170,7 +170,7 @@ gantt
 
 | ID | Task | Details | Depends on | Est. | Done when |
 | --- | --- | --- | --- | --- | --- |
-| [ ] P1-WIND-00 | Spike S2 | Confirm open-data parameters and per-run publication delay; record in A§6.1 and an ADR | P0-SETUP-05 | 1 | ADR merged |
+| [x] P1-WIND-00 | Spike S2 | Confirm open-data parameters and per-run publication delay; record in A§6.1 and an ADR | P0-SETUP-05 | 1 | ADR merged |
 | [ ] P1-WIND-01 | ECMWF ingest | `ingest/ecmwf.py`: `Client(source="aws")` with fallbacks; fields from A§6.1; steps per run type; detects new runs | 00, P1-PIPE-04 | 1.5 | Fetches a full 00 UTC run into `raw/` in < 5 min; second call is a no-op |
 | [ ] P1-WIND-02 | GFS fallback | `ingest/gfs.py` with Herbie byte-range downloads for the same fields | P1-PIPE-04 | 1 | Same output structure as ECMWF for one run |
 | [ ] P1-WIND-03 | Process and encode | `process/wind.py` per A§9.1: cut `R25`, coarsen `G1`, encode PNG, write `meta.json` | 01, P1-CONTRACT-01 | 1.5 | Round-trip test within 0.3 m/s; file sizes within A§9.1 |
