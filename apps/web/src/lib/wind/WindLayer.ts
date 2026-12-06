@@ -10,7 +10,8 @@ import { Particles, TIER_COUNTS, speedColor, type Tier } from './particles';
 
 const BUCKETS = 8;
 const FADE = 0.955; // trail memory per frame: longer trails read as flowing streaks
-const TIME_SCALE = 6000; // simulated seconds per real second, then scaled by zoom
+/** On-screen drift: pixels per second for each m/s of wind, the same at every zoom. */
+const PX_PER_MS = 3;
 const MIN_FPS = 30;
 /** Line width by speed bucket: calm air is a hairline, a jet is a bold streak. */
 const WIDTHS = Array.from({ length: BUCKETS }, (_, i) => 0.7 + (i / (BUCKETS - 1)) * 1.6);
@@ -75,6 +76,16 @@ export class WindLayer {
 			this.scatter();
 		}
 		if (this.reduced) this.drawStatic();
+	}
+
+	/**
+	 * Simulated seconds per real second, so a wind of 1 m/s moves PX_PER_MS pixels a second
+	 * on screen: metres per pixel at the map centre (512 px tiles) times the pixel speed.
+	 */
+	private timeScale(): number {
+		const lat = this.map.getCenter().lat;
+		const mPerPx = (78271.517 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, this.map.getZoom());
+		return PX_PER_MS * mPerPx;
 	}
 
 	/** Particles are born only where you are looking, so every one of them is seen. */
@@ -167,8 +178,8 @@ export class WindLayer {
 		ctx.fillRect(0, 0, w, h);
 		ctx.globalCompositeOperation = 'source-over';
 
-		// slower drift when zoomed in, so motion looks the same on screen at every zoom
-		p.step(this.wind, dt, TIME_SCALE / Math.pow(2, Math.max(0, map.getZoom() - 3)));
+		// same on-screen speed at every zoom
+		p.step(this.wind, dt, this.timeScale());
 
 		const c = map.getCenter();
 		const globe = map.getProjection()?.type === 'globe';
@@ -215,7 +226,7 @@ export class WindLayer {
 		);
 		const c = map.getCenter();
 		const globe = map.getProjection()?.type === 'globe';
-		const zoomScale = TIME_SCALE / Math.pow(2, Math.max(0, map.getZoom() - 3));
+		const zoomScale = this.timeScale();
 		const w = this.canvas.clientWidth;
 		const h = this.canvas.clientHeight;
 		const paths = Array.from({ length: BUCKETS }, () => new Path2D());
@@ -223,7 +234,7 @@ export class WindLayer {
 		const py = new Float32Array(seeds.count);
 		px.fill(NaN);
 		for (let s = 0; s < 14; s++) {
-			seeds.step(this.wind, 1 / 30, zoomScale);
+			seeds.step(this.wind, 1 / 5, zoomScale);
 			for (let i = 0; i < seeds.count; i++) {
 				if (globe && !this.visible(seeds.lon[i], seeds.lat[i], c.lng, c.lat)) {
 					px[i] = NaN;

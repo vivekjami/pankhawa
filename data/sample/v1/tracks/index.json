@@ -1,1 +1,37 @@
-{"tracks": []}
+{
+ "tracks": [
+  {
+   "study": "sample",
+   "individual": "sample-falcon-1",
+   "species": "amufal1",
+   "start": "2026-11-18T06:00:00.000Z",
+   "end": "2026-12-05T18:00:00.000Z",
+   "distanceKm": 7417,
+   "display": "coarse",
+   "credit": "Synthetic sample track, not real data",
+   "file": "sample/sample-falcon-1.fgb"
+  },
+  {
+   "study": "sample",
+   "individual": "sample-goose-1",
+   "species": "barhea",
+   "start": "2026-10-20T00:00:00.000Z",
+   "end": "2026-12-05T12:00:00.000Z",
+   "distanceKm": 3963,
+   "display": "coarse",
+   "credit": "Synthetic sample track, not real data",
+   "file": "sample/sample-goose-1.fgb"
+  },
+  {
+   "study": "sample",
+   "individual": "sample-crane-1",
+   "species": "demcra",
+   "start": "2026-09-25T00:00:00.000Z",
+   "end": "2026-12-05T12:00:00.000Z",
+   "distanceKm": 2903,
+   "display": "coarse",
+   "credit": "Synthetic sample track, not real data",
+   "file": "sample/sample-crane-1.fgb"
+  }
+ ]
+}

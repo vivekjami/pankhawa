@@ -6,6 +6,9 @@
 	import { cssGradient, SPEED_STOPS, TAIL_STOPS, TAIL_STOPS_CB } from '$lib/wind/heat';
 	import { defaultHeading } from '$lib/wind/tailwind';
 	import { nightFor, OUTLOOK_STOPS } from '$lib/outlook/outlook';
+	import type { Track } from '$lib/tracks/tracks';
+
+	let { tracks = [], onselect }: { tracks?: Track[]; onselect?: (t: Track) => void } = $props();
 
 	/** Cyan always means air, amber always means birds (A§11.7). */
 	let open = $state(true);
@@ -75,6 +78,18 @@
 						<span class="name">Sighting hotspots</span>
 						<span class="dim small">Bigger = more migrant species, last 7 days</span>
 					</span>
+				</div>
+			{/if}
+			{#if layerState.has('tracks') && tracks.length}
+				<div class="item">
+					<span class="name">Tagged birds</span>
+					<span class="trackkey" aria-hidden="true"><i></i><b></b></span>
+					<span class="dim small">Route brightens toward today; the dot replays the journey.</span>
+					<ul class="tracklist">
+						{#each tracks as t (t.info.individual)}
+							<li><button onclick={() => onselect?.(t)}>{t.name}</button></li>
+						{/each}
+					</ul>
 				</div>
 			{/if}
 			<p class="hint">Tap anywhere on the map for details.</p>
@@ -181,6 +196,54 @@
 		width: 0.85rem;
 		height: 0.85rem;
 		background: var(--bird-heavy);
+	}
+	.trackkey {
+		position: relative;
+		display: block;
+		height: 0.7rem;
+	}
+	.trackkey i {
+		position: absolute;
+		left: 0;
+		right: 0.5rem;
+		top: 0.28rem;
+		height: 0.15rem;
+		border-radius: 999px;
+		background: linear-gradient(90deg, rgba(255, 179, 71, 0.05), rgba(255, 200, 120, 0.9));
+	}
+	.trackkey b {
+		position: absolute;
+		right: 0;
+		top: 0;
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 50%;
+		background: #fff4e0;
+		box-shadow:
+			0 0 0 2px #ff8a3d,
+			0 0 10px #ff9b3d;
+	}
+	.tracklist {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		margin: 0.2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.tracklist button {
+		min-height: 1.9rem;
+		padding: 0 0.6rem;
+		border: 1px solid rgba(255, 179, 71, 0.3);
+		border-radius: 999px;
+		background: rgba(255, 179, 71, 0.08);
+		color: #ffd29a;
+		font: inherit;
+		font-size: 0.74rem;
+		cursor: pointer;
+	}
+	.tracklist button:hover {
+		background: rgba(255, 179, 71, 0.18);
 	}
 	.hint {
 		margin: 0;
