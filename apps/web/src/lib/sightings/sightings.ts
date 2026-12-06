@@ -1,5 +1,5 @@
 /** Sightings overlay (P1-SIGHT-03): S05 cells as amber circles. Cell centres only, never exact points. */
-import type { Map, GeoJSONSource } from 'maplibre-gl';
+import maplibregl, { type Map, type GeoJSONSource } from 'maplibre-gl';
 import { parseCellId } from '$lib/data/grids';
 import type { Sightings } from '$lib/data/types';
 
@@ -79,4 +79,45 @@ export function setSightingsVisible(map: Map, visible: boolean): void {
 	for (const id of [HALO, LAYER]) {
 		if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
 	}
+}
+
+/** Soft pulse on the halo; skipped for reduced motion. Returns a stop function. */
+export function pulse(map: Map): () => void {
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+	let raf = 0;
+	const tick = (t: number) => {
+		if (map.getLayer(HALO)) {
+			map.setPaintProperty(HALO, 'circle-opacity', 0.16 + 0.1 * Math.sin(t / 900));
+		}
+		raf = requestAnimationFrame(tick);
+	};
+	raf = requestAnimationFrame(tick);
+	return () => cancelAnimationFrame(raf);
+}
+
+/** Tap a cell to see how many migrant species were seen and the most reported ones. */
+export function enablePopup(map: Map): void {
+	map.on('click', LAYER, (e) => {
+		const f = e.features?.[0];
+		if (!f) return;
+		const { species, top } = f.properties as CellProps;
+		const root = document.createElement('div');
+		const h = document.createElement('strong');
+		h.textContent = `${species} migrant species`;
+		root.append(h);
+		if (top) {
+			const p = document.createElement('p');
+			p.textContent = `Most reported (eBird codes): ${top.split(',').join(', ')}`;
+			root.append(p);
+		}
+		const note = document.createElement('p');
+		note.textContent = 'Approximate area, last 7 days.';
+		root.append(note);
+		new maplibregl.Popup({ closeButton: true, className: 'sight-popup' })
+			.setLngLat((f.geometry as { coordinates: [number, number] }).coordinates)
+			.setDOMContent(root)
+			.addTo(map);
+	});
+	map.on('mouseenter', LAYER, () => (map.getCanvas().style.cursor = 'pointer'));
+	map.on('mouseleave', LAYER, () => (map.getCanvas().style.cursor = ''));
 }

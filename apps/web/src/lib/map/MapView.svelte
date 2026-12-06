@@ -44,6 +44,19 @@
 		background-color: transparent;
 		filter: invert(0.6);
 	}
+	.map :global(.sight-popup .maplibregl-popup-content) {
+		background: rgba(7, 11, 20, 0.95);
+		color: var(--text);
+		border-radius: var(--radius);
+		font-size: 0.85rem;
+	}
+	.map :global(.sight-popup .maplibregl-popup-tip) {
+		border-top-color: rgba(7, 11, 20, 0.95);
+	}
+	.map :global(.sight-popup p) {
+		margin: 0.3rem 0 0;
+		color: var(--text-2);
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.map {
 			transition: none;
