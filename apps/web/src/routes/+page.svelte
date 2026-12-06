@@ -4,6 +4,7 @@
 	import { parseUrlState, serializeUrlState } from '$lib/state/urlState';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
+	import { browser } from '$app/environment';
 	import type { Map } from 'maplibre-gl';
 	import { DATA_BASE } from '$lib/config';
 	import { manifestState } from '$lib/state/manifest.svelte';
@@ -16,7 +17,7 @@
 	let controller = $state<WindController | null>(null);
 
 	// Read once: a copied URL restores the exact view (A§11.4).
-	const initial = parseUrlState(new URLSearchParams(page.url.search));
+	const initial = parseUrlState(new URLSearchParams(browser ? page.url.search : ''));
 
 	function start(map: Map) {
 		sync(map);
