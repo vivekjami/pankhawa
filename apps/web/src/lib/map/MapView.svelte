@@ -18,12 +18,7 @@
 	});
 </script>
 
-<div
-	bind:this={container}
-	class="map"
-	role="application"
-	aria-label="Map of South Asia"
-></div>
+<div bind:this={container} class="map" role="application" aria-label="Map of South Asia"></div>
 
 <style>
 	.map {
@@ -32,7 +27,7 @@
 		background: var(--night);
 		transition: opacity 1.2s ease-out;
 	}
-	.map.opening {
+	.map:global(.opening) {
 		opacity: 0;
 	}
 	/* MapLibre's attribution control, recoloured to the night palette */
