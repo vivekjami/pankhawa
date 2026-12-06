@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 import logging
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, cast
 
 import typer
 
 from pankhawa import __version__
 from pankhawa.config import Settings, get_settings
-from pankhawa.jobs import JobContext, run_job
+from pankhawa.jobs import JobContext, Pinger, run_job
 from pankhawa.publish import retention as retention_mod
 from pankhawa.publish.r2 import R2Publisher, S3Client, make_client
 from pankhawa.state import State
@@ -90,6 +90,35 @@ def retention(dry_run: bool = DryRun) -> None:
         else None
     )
     run_job("retention", job, settings, state, publisher, dry_run=dry_run, updates_manifest=False)
+
+
+@app.command()
+def doctor() -> None:
+    """Check disk, timers, job freshness and R2 (P1-OPS-02). Exits 1 on any warning."""
+    from pankhawa import doctor as doc
+
+    settings = get_settings()
+    state = open_state(settings)
+    client = r2_client(settings)
+    base = settings.base_dir_path
+    findings = [
+        doc.check_disk(base if base.exists() else base.parent),
+        *doc.check_jobs(state, datetime.now(UTC)),
+        doc.check_stuck(state),
+        *doc.check_timers(),
+        doc.check_r2(
+            None
+            if client is None
+            else (lambda: cast(Any, client).head_bucket(Bucket=settings.r2_bucket))
+        ),
+    ]
+    for f in findings:
+        typer.echo(f.line())
+    bad = [f for f in findings if not f.ok]
+    pinger = Pinger(settings)
+    pinger.ping("doctor", "/fail" if bad else "")
+    if bad:
+        raise typer.Exit(1)
 
 
 if __name__ == "__main__":
