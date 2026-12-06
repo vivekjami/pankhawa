@@ -88,19 +88,31 @@
 	$effect(() => controller?.setTime(timeState.ms));
 	$effect(() => controller?.setLevel(timeState.level));
 
-	function sync(map: Map) {
-		map.on('moveend', () => {
-			const c = map.getCenter();
-			const q = serializeUrlState({
-				view: { lat: c.lat, lon: c.lng, zoom: map.getZoom() },
-				t: timeState.ms ? formatValid(timeState.ms) : initial.t,
-				lvl: timeState.level as Level,
-				layers: layerState.on
-			});
-			// eslint-disable-next-line svelte/no-navigation-without-resolve -- same-page query update
-			replaceState(q ? `?${q}` : page.url.pathname, {});
+	function writeUrl(map: Map) {
+		const c = map.getCenter();
+		const q = serializeUrlState({
+			view: { lat: c.lat, lon: c.lng, zoom: map.getZoom() },
+			t: timeState.ms ? formatValid(timeState.ms) : initial.t,
+			lvl: timeState.level as Level,
+			layers: layerState.on
 		});
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- same-page query update
+		replaceState(q ? `?${q}` : page.url.pathname, {});
 	}
+
+	function sync(map: Map) {
+		map.on('moveend', () => writeUrl(map));
+	}
+
+	// time, level and layers also change the URL, without waiting for the map to move
+	let urlTimer: ReturnType<typeof setTimeout> | undefined;
+	$effect(() => {
+		void [timeState.ms, timeState.level, layerState.on];
+		const map = mapRef;
+		if (!map) return;
+		clearTimeout(urlTimer);
+		urlTimer = setTimeout(() => writeUrl(map), 300);
+	});
 </script>
 
 <svelte:head>
