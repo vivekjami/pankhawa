@@ -25,5 +25,30 @@ jobs:
       - run: pnpm build
       - run: pnpm size
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - run: npx --yes @lhci/cli@0.15 autorun
+      - name: e2e - loads the map
+        if: always()
+        run: pnpm exec playwright test -g "loads the map"
+      - name: e2e - changes the wind level
+        if: always()
+        run: pnpm exec playwright test -g "changes the wind level"
+      - name: e2e - scrubbing moves
+        if: always()
+        run: pnpm exec playwright test -g "scrubbing moves"
+      - name: e2e - shows and hides sightings
+        if: always()
+        run: pnpm exec playwright test -g "shows and hides sightings"
+      - name: e2e - My sky tonight
+        if: always()
+        run: pnpm exec playwright test -g "My sky tonight"
+      - name: e2e - a copied URL
+        if: always()
+        run: pnpm exec playwright test -g "a copied URL"
+      - name: e2e - about and data
+        if: always()
+        run: pnpm exec playwright test -g "about and data"
+      - name: e2e - opens offline
+        if: always()
+        run: pnpm exec playwright test -g "opens offline"
+      - name: lighthouse
+        if: always()
+        run: npx --yes @lhci/cli@0.15 autorun
