@@ -31,6 +31,12 @@
 		if (timeState.playing) timeState.pause();
 		else timeState.play(min, max);
 	}
+	/** Where "now" sits on the track, 0-1 (sample data is a fixed snapshot: the latest frame). */
+	const nowFrac = $derived.by(() => {
+		if (max <= min) return 1;
+		const now = manifestState.isSample ? max : Date.now();
+		return Math.min(1, Math.max(0, (now - min) / (max - min)));
+	});
 	const levels = [
 		{ id: 'sfc', label: 'Surface' },
 		{ id: 'p850', label: '1.5 km' },
@@ -57,16 +63,20 @@
 				{/each}
 			</div>
 		</div>
-		<input
-			type="range"
-			{min}
-			{max}
-			step={3_600_000}
-			value={timeState.ms}
-			oninput={onInput}
-			aria-label="Forecast time"
-			aria-valuetext={formatValid(timeState.ms)}
-		/>
+		<div class="track">
+			<span class="forecast" style:left="{nowFrac * 100}%" aria-hidden="true"></span>
+			<span class="now" style:left="{nowFrac * 100}%" aria-hidden="true">Now</span>
+			<input
+				type="range"
+				{min}
+				{max}
+				step={3_600_000}
+				value={timeState.ms}
+				oninput={onInput}
+				aria-label="Forecast time"
+				aria-valuetext={formatValid(timeState.ms)}
+			/>
+		</div>
 	</section>
 {/if}
 
@@ -116,6 +126,26 @@
 	.levels button.on {
 		border-color: var(--air, #5ce1e6);
 		color: var(--air, #5ce1e6);
+	}
+	.track {
+		position: relative;
+		padding-top: 1rem;
+	}
+	.now {
+		position: absolute;
+		top: 0;
+		transform: translateX(-50%);
+		font-size: 0.7rem;
+		color: var(--bird-light);
+	}
+	/* the forecast part of the track is dashed, the past is solid */
+	.forecast {
+		position: absolute;
+		right: 0;
+		bottom: 0.35rem;
+		height: 0;
+		border-top: 2px dashed var(--text-2);
+		pointer-events: none;
 	}
 	input[type='range'] {
 		width: 100%;

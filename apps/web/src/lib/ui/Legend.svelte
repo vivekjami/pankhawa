@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { layerState } from '$lib/state/layers.svelte';
 	/** Cyan always means air, amber always means birds (A§11.7). */
 </script>
 
@@ -7,6 +8,15 @@
 		<span class="swatch wind" aria-hidden="true"></span>
 		<span>Wind <span class="dim">slow → fast</span></span>
 	</div>
+	{#if layerState.tailwind}
+		<div class="row">
+			<span class="swatch tailw" aria-hidden="true"></span>
+			<span>
+				{layerState.colorBlind ? 'Blue helps, orange hinders' : 'Green helps, red hinders'}
+				<span class="dim">migrating birds (±3 m/s)</span>
+			</span>
+		</div>
+	{/if}
 	<div class="row">
 		<span class="swatch bird" aria-hidden="true"></span>
 		<span>Recent bird sightings</span>
@@ -53,5 +63,8 @@
 		border-radius: 50%;
 		background: var(--bird-light);
 		box-shadow: 0 0 0.5rem var(--bird-heavy);
+	}
+	.swatch.tailw {
+		background: linear-gradient(90deg, #f87171, #c8d3e6, #4ade80);
 	}
 </style>

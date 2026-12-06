@@ -12,6 +12,8 @@ export class Particles {
 	readonly lat: Float32Array;
 	readonly age: Float32Array;
 	readonly speed: Float32Array;
+	readonly u: Float32Array;
+	readonly v: Float32Array;
 
 	constructor(
 		readonly count: number,
@@ -24,6 +26,8 @@ export class Particles {
 		this.lat = new Float32Array(count);
 		this.age = new Float32Array(count);
 		this.speed = new Float32Array(count);
+		this.u = new Float32Array(count);
+		this.v = new Float32Array(count);
 		for (let i = 0; i < count; i++) {
 			this.respawn(i);
 			this.age[i] = Math.floor(this.rand() * maxAge); // desynchronise
@@ -55,6 +59,8 @@ export class Particles {
 			this.lon[i] += (uv[0] * dt) / (M_PER_DEG * cos);
 			this.lat[i] += (uv[1] * dt) / M_PER_DEG;
 			this.speed[i] = Math.hypot(uv[0], uv[1]);
+			this.u[i] = uv[0];
+			this.v[i] = uv[1];
 			if (this.lon[i] > 180) this.lon[i] -= 360;
 			else if (this.lon[i] < -180) this.lon[i] += 360;
 			if (this.lat[i] > 85 || this.lat[i] < -85) this.respawn(i);

@@ -3,6 +3,9 @@ import type { Layer } from './urlState';
 /** Which map layers are on (mirrors the `layers` URL parameter). */
 class LayerState {
 	on = $state<Layer[]>(['wind', 'birds']);
+	/** Colour wind by tailwind for migrants instead of by speed. */
+	tailwind = $state(false);
+	colorBlind = $state(false);
 	has(l: Layer): boolean {
 		return this.on.includes(l);
 	}

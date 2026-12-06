@@ -1,11 +1,16 @@
 <script lang="ts">
 	import { layerState } from '$lib/state/layers.svelte';
+	import { timeState } from '$lib/state/time.svelte';
+	import { defaultHeading } from '$lib/wind/tailwind';
 	import type { Layer } from '$lib/state/urlState';
 
 	const items: { id: Layer; label: string }[] = [
 		{ id: 'wind', label: 'Wind' },
 		{ id: 'birds', label: 'Birds' }
 	];
+
+	const month = $derived(timeState.ms ? new Date(timeState.ms).getUTCMonth() + 1 : 0);
+	const canTail = $derived(month > 0 && defaultHeading(month) !== null);
 </script>
 
 <div class="toggles" role="group" aria-label="Map layers">
@@ -19,6 +24,28 @@
 			{it.label}
 		</button>
 	{/each}
+	<button
+		class="tail"
+		class:on={layerState.tailwind && canTail}
+		aria-pressed={layerState.tailwind && canTail}
+		disabled={!canTail}
+		title={canTail
+			? 'Colour wind by help or hindrance for migrating birds'
+			: 'Little migration this month'}
+		onclick={() => (layerState.tailwind = !layerState.tailwind)}
+	>
+		Tailwind
+	</button>
+	{#if layerState.tailwind && canTail}
+		<button
+			class="cb"
+			class:on={layerState.colorBlind}
+			aria-pressed={layerState.colorBlind}
+			onclick={() => (layerState.colorBlind = !layerState.colorBlind)}
+		>
+			Blue / orange
+		</button>
+	{/if}
 </div>
 
 <style>
@@ -44,6 +71,15 @@
 	button.on.wind {
 		color: var(--wind-slow);
 		border-color: var(--wind-slow);
+	}
+	button.on.tail,
+	button.on.cb {
+		color: var(--tail);
+		border-color: var(--tail);
+	}
+	button:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
 	}
 	button.on.birds {
 		color: var(--bird-light);

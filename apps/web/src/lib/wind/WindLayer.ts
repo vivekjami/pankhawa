@@ -5,6 +5,7 @@
  */
 import type { Map } from 'maplibre-gl';
 import { BlendedWind } from './field';
+import { TAIL_COLORS, TAIL_COLORS_CB, tail, tailBucket, type Heading } from './tailwind';
 import { Particles, TIER_COUNTS, speedColor, type Tier } from './particles';
 
 const BUCKETS = 8;
@@ -26,6 +27,8 @@ export class WindLayer {
 	private colors = Array.from({ length: BUCKETS }, (_, i) =>
 		speedColor(((i + 0.5) / BUCKETS) * 25)
 	);
+	private heading: Heading | null = null;
+	private colorBlind = false;
 	onTierChange?: (t: Tier) => void;
 
 	constructor(
@@ -60,6 +63,23 @@ export class WindLayer {
 		this.wind = w;
 		this.clear();
 		if (this.reduced) this.drawStatic();
+	}
+
+	/** Colour by tailwind along `h`, or by speed when null. */
+	setTailwind(h: Heading | null, colorBlind = false): void {
+		this.heading = h;
+		this.colorBlind = colorBlind;
+		this.clear();
+	}
+
+	private bucketOf(p: Particles, i: number): number {
+		if (this.heading) return tailBucket(tail(p.u[i], p.v[i], this.heading));
+		return Math.min(BUCKETS - 1, Math.floor((p.speed[i] / 25) * BUCKETS));
+	}
+
+	private colorOf(b: number): string {
+		if (!this.heading) return this.colors[b];
+		return (this.colorBlind ? TAIL_COLORS_CB : TAIL_COLORS)[b];
 	}
 
 	setVisible(v: boolean): void {
@@ -127,7 +147,7 @@ export class WindLayer {
 			}
 			const pt = map.project([p.lon[i], p.lat[i]]);
 			if (pt.x >= 0 && pt.x <= w && pt.y >= 0 && pt.y <= h && !Number.isNaN(this.prevX[i])) {
-				const b = Math.min(BUCKETS - 1, Math.floor((p.speed[i] / 25) * BUCKETS));
+				const b = this.bucketOf(p, i);
 				paths[b].moveTo(this.prevX[i], this.prevY[i]);
 				paths[b].lineTo(pt.x, pt.y);
 			}
@@ -137,7 +157,7 @@ export class WindLayer {
 		ctx.lineWidth = 1.1;
 		ctx.lineCap = 'round';
 		for (let b = 0; b < BUCKETS; b++) {
-			ctx.strokeStyle = this.colors[b];
+			ctx.strokeStyle = this.colorOf(b);
 			ctx.stroke(paths[b]);
 		}
 	};
@@ -171,7 +191,7 @@ export class WindLayer {
 				}
 				const pt = map.project([seeds.lon[i], seeds.lat[i]]);
 				if (!Number.isNaN(px[i]) && pt.x >= 0 && pt.x <= w && pt.y >= 0 && pt.y <= h) {
-					const b = Math.min(BUCKETS - 1, Math.floor((seeds.speed[i] / 25) * BUCKETS));
+					const b = this.bucketOf(seeds, i);
 					paths[b].moveTo(px[i], py[i]);
 					paths[b].lineTo(pt.x, pt.y);
 				}
@@ -182,7 +202,7 @@ export class WindLayer {
 		ctx.lineWidth = 1;
 		ctx.globalAlpha = 0.6;
 		for (let b = 0; b < BUCKETS; b++) {
-			ctx.strokeStyle = this.colors[b];
+			ctx.strokeStyle = this.colorOf(b);
 			ctx.stroke(paths[b]);
 		}
 		ctx.globalAlpha = 1;

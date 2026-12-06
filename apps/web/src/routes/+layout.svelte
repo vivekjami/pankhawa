@@ -6,6 +6,7 @@
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
 	import { dev } from '$app/environment';
+	import { env } from '$env/dynamic/public';
 	import { manifestState } from '$lib/state/manifest.svelte';
 	import StaleBanner from '$lib/ui/StaleBanner.svelte';
 	import TopBar from '$lib/ui/TopBar.svelte';
@@ -23,6 +24,17 @@
 		return () => clearInterval(id);
 	});
 </script>
+
+<svelte:head>
+	{#if env.PUBLIC_CF_ANALYTICS_TOKEN}
+		<!-- Cloudflare Web Analytics: cookie-free, no personal data (ARCHITECTURE §13) -->
+		<script
+			defer
+			src="https://static.cloudflareinsights.com/beacon.min.js"
+			data-cf-beacon={JSON.stringify({ token: env.PUBLIC_CF_ANALYTICS_TOKEN })}
+		></script>
+	{/if}
+</svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>
 <TopBar />
