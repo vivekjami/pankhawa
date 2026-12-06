@@ -90,12 +90,17 @@ class Mirrors:
             self.urls.append(url)
 
 
+# Shared by default, so a mirror that failed stays demoted for the rest of the process
+# (a backfill touches 120 runs; retrying a throttled mirror each time would cost minutes).
+DEFAULT_MIRRORS = Mirrors()
+
+
 def is_ready(run: Run, http: Http, mirrors: Mirrors | None = None) -> bool:
     """A run is complete once the index of its LAST needed step exists (runs appear at once).
 
     Any mirror that has it counts: the mirrors are fed from the same source.
     """
-    mirrors = mirrors or Mirrors()
+    mirrors = mirrors or DEFAULT_MIRRORS
     for base in list(mirrors.urls):
         try:
             if http.exists(run.url(run.steps[-1], "index", base)):
@@ -106,7 +111,7 @@ def is_ready(run: Run, http: Http, mirrors: Mirrors | None = None) -> bool:
 
 
 def latest_ready_run(now: datetime, http: Http, mirrors: Mirrors | None = None) -> Run | None:
-    mirrors = mirrors or Mirrors()
+    mirrors = mirrors or DEFAULT_MIRRORS
     for run in candidate_runs(now):
         if is_ready(run, http, mirrors):
             return run
@@ -139,7 +144,7 @@ def fetch_step(run: Run, step: int, dest: Path, http: Http, mirrors: Mirrors | N
     """
     if dest.exists():
         return dest  # idempotent: finished earlier
-    mirrors = mirrors or Mirrors()
+    mirrors = mirrors or DEFAULT_MIRRORS
     last: Exception | None = None
     for base in list(mirrors.urls):
         try:
@@ -181,19 +186,24 @@ def _fetch_step_from(
 
 
 def fetch(
-    run: Run, raw_dir: Path, http: Http, dry_run: bool = False, mirrors: Mirrors | None = None
+    run: Run,
+    raw_dir: Path,
+    http: Http,
+    dry_run: bool = False,
+    mirrors: Mirrors | None = None,
+    steps: list[int] | None = None,
 ) -> list[Path]:
     """Fetch every needed step of ``run`` into ``raw_dir/{run_id}/stepNNN.grib2``.
 
     Safe to call again: finished step files are kept. ``dry_run`` only checks the run is ready.
     """
-    mirrors = mirrors or Mirrors()
+    mirrors = mirrors or DEFAULT_MIRRORS
     if not is_ready(run, http, mirrors):
         raise RuntimeError(f"{run.run_id} is not published yet")
     if dry_run:
         return []
     paths = []
-    for step in run.steps:
+    for step in steps if steps is not None else run.steps:
         paths.append(
             fetch_step(run, step, raw_dir / run.run_id / f"step{step:03d}.grib2", http, mirrors)
         )
