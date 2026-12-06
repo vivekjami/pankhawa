@@ -1,0 +1,27 @@
+# ADR-012: Wind particles on a 2D canvas overlay (spike S1)
+
+Status: accepted (provisional until measured on a real phone)
+
+## Context
+A§11.5 wanted WebGL2 ping-pong particles and left the globe open: MapLibre v5's globe gives custom
+layers its own projection data, and advecting in a shader against it is the riskiest part of the
+front end (spike S1).
+
+## Decision
+Advect particles on the CPU in lon/lat, project each with `map.project()`, and draw short
+segments into a 2D canvas laid over the map. Trails come from fading the canvas each frame.
+
+- Works the same on the globe and on Mercator, because the projection is MapLibre's own.
+- Back-of-globe particles are culled with a great-circle test against the map centre.
+- Tiers: 65,536 / 16,384 / 4,096 particles, picked from device hints and lowered at run time if the
+  frame rate stays under 30 fps for about 2 s.
+- Two frames are blended by `t` in the sampler, so scrubbing is smooth.
+- `prefers-reduced-motion`: a still picture of streamlines, redrawn when the view stops moving.
+- 8-bit banding: not visible in the particle motion at 0.1 m/s rounding; `rg16` stays the fallback.
+
+## Consequences
+- Not yet measured: 50 fps at 65k on a laptop and 30 fps at 16k on a mid-range Android. The CPU
+  cost of 65k `project()` calls per frame is the open question. If it misses, the fallback is the
+  WebGL custom layer on Mercator only, with a static wind texture on the globe (option b in A§11.5).
+- The sandbox the code was written in has no GPU, so only correctness (screenshots, unit tests)
+  was checked here.

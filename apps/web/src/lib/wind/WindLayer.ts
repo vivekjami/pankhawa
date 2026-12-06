@@ -1,0 +1,209 @@
+/**
+ * Particle wind layer (ARCHITECTURE §11.5). Spike S1 decision: a 2D canvas overlay that
+ * advects particles on the CPU and projects them with map.project(), so it works unchanged
+ * on the globe and on Mercator. See docs/adr/012-wind-layer-canvas.md.
+ */
+import type { Map } from 'maplibre-gl';
+import { BlendedWind } from './field';
+import { Particles, TIER_COUNTS, speedColor, type Tier } from './particles';
+
+const BUCKETS = 8;
+const FADE = 0.93; // trail memory per frame
+const TIME_SCALE = 5400; // simulated seconds per real second: 10 m/s ~ 54 km/s... then scaled by zoom
+const MIN_FPS = 30;
+
+export class WindLayer {
+	private canvas: HTMLCanvasElement;
+	private ctx: CanvasRenderingContext2D;
+	private particles: Particles;
+	private prevX: Float32Array;
+	private prevY: Float32Array;
+	private raf = 0;
+	private last = 0;
+	private slow = 0;
+	private wind: BlendedWind | null = null;
+	private reduced: boolean;
+	private colors = Array.from({ length: BUCKETS }, (_, i) =>
+		speedColor(((i + 0.5) / BUCKETS) * 25)
+	);
+	onTierChange?: (t: Tier) => void;
+
+	constructor(
+		private map: Map,
+		public tier: Tier
+	) {
+		this.canvas = document.createElement('canvas');
+		this.canvas.className = 'wind-canvas';
+		this.canvas.setAttribute('aria-hidden', 'true');
+		Object.assign(this.canvas.style, {
+			position: 'absolute',
+			inset: '0',
+			width: '100%',
+			height: '100%',
+			pointerEvents: 'none'
+		});
+		map.getContainer().appendChild(this.canvas);
+		this.ctx = this.canvas.getContext('2d')!;
+		this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const n = TIER_COUNTS[tier];
+		this.particles = new Particles(n);
+		this.prevX = new Float32Array(n).fill(NaN);
+		this.prevY = new Float32Array(n).fill(NaN);
+		this.resize();
+		map.on('resize', () => this.resize());
+		map.on('move', () => this.clear());
+		map.on('moveend', () => this.reduced && this.drawStatic());
+		this.raf = requestAnimationFrame(this.frame);
+	}
+
+	setWind(w: BlendedWind): void {
+		this.wind = w;
+		this.clear();
+		if (this.reduced) this.drawStatic();
+	}
+
+	setVisible(v: boolean): void {
+		this.canvas.style.display = v ? '' : 'none';
+	}
+
+	destroy(): void {
+		cancelAnimationFrame(this.raf);
+		this.canvas.remove();
+	}
+
+	private resize(): void {
+		const dpr = Math.min(devicePixelRatio || 1, 2);
+		const { clientWidth: w, clientHeight: h } = this.map.getContainer();
+		this.canvas.width = w * dpr;
+		this.canvas.height = h * dpr;
+		this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		this.clear();
+	}
+
+	private clear(): void {
+		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+		this.prevX.fill(NaN);
+	}
+
+	/** Is this lon/lat on the visible hemisphere? (Only matters on the globe.) */
+	private visible(lon: number, lat: number, cLon: number, cLat: number): boolean {
+		const r = Math.PI / 180;
+		const d =
+			Math.sin(lat * r) * Math.sin(cLat * r) +
+			Math.cos(lat * r) * Math.cos(cLat * r) * Math.cos((lon - cLon) * r);
+		return d > 0.05;
+	}
+
+	private frame = (now: number): void => {
+		this.raf = requestAnimationFrame(this.frame);
+		const dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 1 / 60;
+		this.last = now;
+		this.watchFps(dt);
+		if (!this.wind || this.reduced || this.canvas.style.display === 'none') return;
+
+		const { ctx, particles: p, map } = this;
+		const w = this.canvas.clientWidth;
+		const h = this.canvas.clientHeight;
+		// fade old trails
+		ctx.globalCompositeOperation = 'destination-out';
+		ctx.fillStyle = `rgba(0,0,0,${1 - FADE})`;
+		ctx.fillRect(0, 0, w, h);
+		ctx.globalCompositeOperation = 'source-over';
+
+		// slower drift when zoomed in, so motion looks the same on screen at every zoom
+		p.step(this.wind, dt, TIME_SCALE / Math.pow(2, Math.max(0, map.getZoom() - 3)));
+
+		const c = map.getCenter();
+		const globe = map.getProjection()?.type === 'globe';
+		const paths = Array.from({ length: BUCKETS }, () => new Path2D());
+		for (let i = 0; i < p.count; i++) {
+			if (p.age[i] === 0) {
+				this.prevX[i] = NaN;
+				continue;
+			}
+			if (globe && !this.visible(p.lon[i], p.lat[i], c.lng, c.lat)) {
+				this.prevX[i] = NaN;
+				continue;
+			}
+			const pt = map.project([p.lon[i], p.lat[i]]);
+			if (pt.x >= 0 && pt.x <= w && pt.y >= 0 && pt.y <= h && !Number.isNaN(this.prevX[i])) {
+				const b = Math.min(BUCKETS - 1, Math.floor((p.speed[i] / 25) * BUCKETS));
+				paths[b].moveTo(this.prevX[i], this.prevY[i]);
+				paths[b].lineTo(pt.x, pt.y);
+			}
+			this.prevX[i] = pt.x;
+			this.prevY[i] = pt.y;
+		}
+		ctx.lineWidth = 1.1;
+		ctx.lineCap = 'round';
+		for (let b = 0; b < BUCKETS; b++) {
+			ctx.strokeStyle = this.colors[b];
+			ctx.stroke(paths[b]);
+		}
+	};
+
+	/** Reduced motion: a still picture of streamlines. */
+	private drawStatic(): void {
+		if (!this.wind) return;
+		const { ctx, map } = this;
+		this.clear();
+		const seeds = new Particles(
+			Math.min(3000, this.particles.count),
+			Math.random,
+			[-180, -85, 180, 85],
+			1e9
+		);
+		const c = map.getCenter();
+		const globe = map.getProjection()?.type === 'globe';
+		const zoomScale = TIME_SCALE / Math.pow(2, Math.max(0, map.getZoom() - 3));
+		const w = this.canvas.clientWidth;
+		const h = this.canvas.clientHeight;
+		const paths = Array.from({ length: BUCKETS }, () => new Path2D());
+		const px = new Float32Array(seeds.count);
+		const py = new Float32Array(seeds.count);
+		px.fill(NaN);
+		for (let s = 0; s < 14; s++) {
+			seeds.step(this.wind, 1 / 30, zoomScale);
+			for (let i = 0; i < seeds.count; i++) {
+				if (globe && !this.visible(seeds.lon[i], seeds.lat[i], c.lng, c.lat)) {
+					px[i] = NaN;
+					continue;
+				}
+				const pt = map.project([seeds.lon[i], seeds.lat[i]]);
+				if (!Number.isNaN(px[i]) && pt.x >= 0 && pt.x <= w && pt.y >= 0 && pt.y <= h) {
+					const b = Math.min(BUCKETS - 1, Math.floor((seeds.speed[i] / 25) * BUCKETS));
+					paths[b].moveTo(px[i], py[i]);
+					paths[b].lineTo(pt.x, pt.y);
+				}
+				px[i] = pt.x;
+				py[i] = pt.y;
+			}
+		}
+		ctx.lineWidth = 1;
+		ctx.globalAlpha = 0.6;
+		for (let b = 0; b < BUCKETS; b++) {
+			ctx.strokeStyle = this.colors[b];
+			ctx.stroke(paths[b]);
+		}
+		ctx.globalAlpha = 1;
+	}
+
+	/** Drop a tier if the frame rate stays under MIN_FPS for ~2 s. */
+	private watchFps(dt: number): void {
+		if (dt > 1 / MIN_FPS) this.slow += dt;
+		else this.slow = Math.max(0, this.slow - dt);
+		if (this.slow > 2 && this.tier !== 'low') {
+			this.slow = 0;
+			this.setTier(this.tier === 'desktop' ? 'mobile' : 'low');
+		}
+	}
+
+	setTier(t: Tier): void {
+		this.tier = t;
+		const n = TIER_COUNTS[t];
+		this.particles = new Particles(n);
+		this.prevX = new Float32Array(n).fill(NaN);
+		this.prevY = new Float32Array(n).fill(NaN);
+		this.onTierChange?.(t);
+	}
+}
