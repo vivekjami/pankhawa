@@ -150,7 +150,7 @@ gantt
 
 | ID | Task | Details | Depends on | Est. | Done when |
 | --- | --- | --- | --- | --- | --- |
-| [ ] P1-CONTRACT-01 | Grid module + fixtures | `grids.py` and `grids.ts` implementing A§5.1 (`G1`, `R25`, `O25`, `B1`, `S05`), cell IDs, north-west row order; shared fixtures file | P0-SETUP-10 | 1 | Both test suites pass on the same 50 fixture points |
+| [x] P1-CONTRACT-01 | Grid module + fixtures | `grids.py` and `grids.ts` implementing A§5.1 (`G1`, `R25`, `O25`, `B1`, `S05`), cell IDs, north-west row order; shared fixtures file | P0-SETUP-10 | 1 | Both test suites pass on the same 50 fixture points |
 | [x] P1-CONTRACT-02 | JSON Schemas | `pipeline/schemas/`: `manifest`, `wind-meta`, `outlook-meta`, `reasons-tile`, `sightings`, `tracks-index`, `species-index`, `skill` exactly as A§8 | 01 | 1 | Schemas validate the A§8 examples |
 | [ ] P1-CONTRACT-03 | Generated TS types | `pnpm gen:types` builds `apps/web/src/lib/data/types.ts` from the schemas (`json-schema-to-typescript`) | 02 | 0.25 | Types compile; CI fails if they're stale |
 | [ ] P1-CONTRACT-04 | Sample data tree | `data/sample/v1/…` with 3 days of real wind frames (produced by hand with a notebook for now), a fake outlook run, a sightings file; `data/sample/tiles/` with a tiny PMTiles extract | 02 | 1.5 | Schemas validate every sample JSON; web dev server reads it via `PUBLIC_DATA_BASE=/sample` |
