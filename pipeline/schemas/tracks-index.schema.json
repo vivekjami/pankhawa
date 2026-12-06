@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/tracks-index.schema.json",
+  "title": "TracksIndex",
+  "description": "PROPOSED (ARCHITECTURE §12.2 lists species, dates, distance, credit line and thumbnail path). /v1/tracks/index.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tracks"],
+  "properties": {
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["study", "individual", "species", "start", "end", "distanceKm", "display", "credit", "file"],
+        "properties": {
+          "study": { "type": "string" },
+          "individual": { "type": "string" },
+          "species": { "type": "string", "description": "eBird species code" },
+          "start": { "type": "string", "format": "date-time" },
+          "end": { "type": "string", "format": "date-time" },
+          "distanceKm": { "type": "number", "minimum": 0 },
+          "display": { "enum": ["exact", "coarse"] },
+          "credit": { "type": "string" },
+          "file": { "type": "string", "description": "Path relative to /v1/tracks/, e.g. 1234/bird7.fgb" },
+          "thumbnail": { "type": "string" }
+        }
+      }
+    }
+  }
+}

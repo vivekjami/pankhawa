@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pankhawa.org/schemas/v1/outlook-meta.schema.json",
+  "title": "OutlookMeta",
+  "description": "PROPOSED (ARCHITECTURE §8.1 lists the file, §8.5 gives the PNG channel layout, but no JSON example exists). /v1/outlook/{run}/meta.json: everything needed to decode night{N}.png.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run", "modelVersion", "generatedAt", "grid", "nights"],
+  "properties": {
+    "run": { "type": "string", "pattern": "^[a-z]+-\\d{8}T\\d{2}Z$" },
+    "modelVersion": { "type": "string", "pattern": "^outlook-v\\d+\\.\\d+\\.\\d+$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "west", "south", "east", "north", "width", "height"],
+      "properties": {
+        "name": { "const": "O25" },
+        "west": { "type": "number" },
+        "south": { "type": "number" },
+        "east": { "type": "number" },
+        "north": { "type": "number" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "nights": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "night", "file"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "night": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "file": { "type": "string", "pattern": "^night[123]\\.png$" }
+        }
+      }
+    },
+    "encoding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intensityRange": {
+          "description": "Predicted arrival index mapped linearly onto R 0-250.",
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "noData": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "ratings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
