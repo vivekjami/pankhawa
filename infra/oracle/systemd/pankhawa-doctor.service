@@ -1,0 +1,17 @@
+[Unit]
+Description=Pankhawa doctor job: disk, timers and job freshness checks
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pankhawa
+Group=pankhawa
+WorkingDirectory=/srv/pankhawa/app/pipeline
+EnvironmentFile=/etc/pankhawa/env
+ExecStart=/usr/local/bin/uv run --frozen pankhawa doctor
+# One runaway job must not lock up the 2 OCPU / 12 GB VM (ARCHITECTURE §7.2)
+MemoryMax=10G
+CPUQuota=190%
+Nice=5
+TimeoutStartSec=10min
