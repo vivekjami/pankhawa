@@ -97,6 +97,20 @@ class State:
         if cur.rowcount != 1:
             raise ValueError(f"run {run_id!r} is not in the 'started' state")
 
+    def demote_run(self, run_id: str, error: str) -> None:
+        """Turn an 'ok' run into 'failed' (its output turned out unusable after the fact)."""
+        with self._db:
+            row = self._db.execute(
+                "SELECT info_json FROM runs WHERE run_id = ?", (run_id,)
+            ).fetchone()
+            if row is None:
+                raise ValueError(f"unknown run {run_id!r}")
+            info = {**json.loads(row["info_json"]), "error": error}
+            self._db.execute(
+                "UPDATE runs SET status = 'failed', info_json = ? WHERE run_id = ?",
+                (json.dumps(info, sort_keys=True), run_id),
+            )
+
     def get_run(self, run_id: str) -> Run | None:
         row = self._db.execute("SELECT * FROM runs WHERE run_id = ?", (run_id,)).fetchone()
         return _run(row) if row else None
