@@ -1,0 +1,3542 @@
+[
+{
+"id": 1279403,
+"name": "Abohar",
+"lat": 30.145,
+"lon": 74.196,
+"kind": "city",
+"hi": "अबोहर"
+},
+{
+"id": 1279335,
+"name": "Adoni",
+"lat": 15.628,
+"lon": 77.275,
+"kind": "city"
+},
+{
+"id": 1279290,
+"name": "Agartala",
+"lat": 23.836,
+"lon": 91.279,
+"kind": "city",
+"hi": "अगरतला"
+},
+{
+"id": 1279259,
+"name": "Agra",
+"lat": 27.183,
+"lon": 78.017,
+"kind": "city",
+"hi": "आगरा"
+},
+{
+"id": 1279228,
+"name": "Ahilyanagar",
+"lat": 19.095,
+"lon": 74.738,
+"kind": "city",
+"hi": "अहिल्यानगर"
+},
+{
+"id": 1279233,
+"name": "Ahmedabad",
+"lat": 23.026,
+"lon": 72.587,
+"kind": "city",
+"hi": "अहमदाबाद"
+},
+{
+"id": 1279186,
+"name": "Aizawl",
+"lat": 23.729,
+"lon": 92.718,
+"kind": "city",
+"hi": "ऐजोल"
+},
+{
+"id": 1279159,
+"name": "Ajmer",
+"lat": 26.452,
+"lon": 74.639,
+"kind": "city",
+"hi": "अजमेर"
+},
+{
+"id": 1279105,
+"name": "Akola",
+"lat": 20.71,
+"lon": 76.998,
+"kind": "city",
+"hi": "अकोला"
+},
+{
+"id": 1279064,
+"name": "Alandur",
+"lat": 13.002,
+"lon": 80.206,
+"kind": "city"
+},
+{
+"id": 1278985,
+"name": "Alappuzha",
+"lat": 9.49,
+"lon": 76.326,
+"kind": "city"
+},
+{
+"id": 1278946,
+"name": "Alwar",
+"lat": 27.562,
+"lon": 76.625,
+"kind": "city",
+"hi": "अलवर"
+},
+{
+"id": 1279017,
+"name": "Alīgarh",
+"lat": 27.881,
+"lon": 78.075,
+"kind": "city",
+"hi": "अलीगढ़"
+},
+{
+"id": 1278903,
+"name": "Ambarnath",
+"lat": 19.2,
+"lon": 73.167,
+"kind": "city"
+},
+{
+"id": 1278840,
+"name": "Ambattur",
+"lat": 13.098,
+"lon": 80.162,
+"kind": "city"
+},
+{
+"id": 1278827,
+"name": "Ambikāpur",
+"lat": 23.119,
+"lon": 83.195,
+"kind": "city"
+},
+{
+"id": 1278860,
+"name": "Ambāla",
+"lat": 30.361,
+"lon": 76.798,
+"kind": "city"
+},
+{
+"id": 1278718,
+"name": "Amravati",
+"lat": 20.933,
+"lon": 77.75,
+"kind": "city",
+"hi": "अमरावती"
+},
+{
+"id": 1278710,
+"name": "Amritsar",
+"lat": 31.622,
+"lon": 74.875,
+"kind": "city",
+"hi": "अमृतसर"
+},
+{
+"id": 1278708,
+"name": "Amroha",
+"lat": 28.903,
+"lon": 78.47,
+"kind": "city"
+},
+{
+"id": 1278685,
+"name": "Anand",
+"lat": 22.553,
+"lon": 72.955,
+"kind": "city",
+"hi": "आणंद"
+},
+{
+"id": 1278672,
+"name": "Anantapur",
+"lat": 14.678,
+"lon": 77.608,
+"kind": "city",
+"hi": "अनंतपूर"
+},
+{
+"id": 1278667,
+"name": "Anantnag",
+"lat": 33.731,
+"lon": 75.154,
+"kind": "city",
+"hi": "अनंतनाग"
+},
+{
+"id": 1278483,
+"name": "Arrah",
+"lat": 25.556,
+"lon": 84.663,
+"kind": "city",
+"hi": "आरा"
+},
+{
+"id": 1278149,
+"name": "Aurangabad",
+"lat": 19.878,
+"lon": 75.342,
+"kind": "city",
+"hi": "औरंगाबाद"
+},
+{
+"id": 1278130,
+"name": "Avadi",
+"lat": 13.115,
+"lon": 80.11,
+"kind": "city"
+},
+{
+"id": 1277976,
+"name": "Badlapur",
+"lat": 19.155,
+"lon": 73.266,
+"kind": "city",
+"hi": "बदलापूर"
+},
+{
+"id": 1277835,
+"name": "Bahadurgarh",
+"lat": 28.693,
+"lon": 76.936,
+"kind": "city",
+"hi": "बहादुरगढ"
+},
+{
+"id": 1277820,
+"name": "Baharampur",
+"lat": 24.105,
+"lon": 88.252,
+"kind": "city",
+"hi": "बहरमपुर"
+},
+{
+"id": 1277799,
+"name": "Bahraigh",
+"lat": 27.574,
+"lon": 81.595,
+"kind": "city"
+},
+{
+"id": 1277599,
+"name": "Balasore",
+"lat": 21.493,
+"lon": 86.933,
+"kind": "city",
+"hi": "बालेश्वर"
+},
+{
+"id": 1276509,
+"name": "Ballari",
+"lat": 15.142,
+"lon": 76.924,
+"kind": "city",
+"hi": "बळ्ळारी"
+},
+{
+"id": 1277082,
+"name": "Baranagar",
+"lat": 22.641,
+"lon": 88.377,
+"kind": "city",
+"hi": "बारानगर"
+},
+{
+"id": 1277029,
+"name": "Barddhamān",
+"lat": 23.256,
+"lon": 87.857,
+"kind": "city"
+},
+{
+"id": 1277013,
+"name": "Bareilly",
+"lat": 28.367,
+"lon": 79.432,
+"kind": "city",
+"hi": "बरेली"
+},
+{
+"id": 1276759,
+"name": "Basirhat City",
+"lat": 22.661,
+"lon": 88.855,
+"kind": "city"
+},
+{
+"id": 1276070,
+"name": "Bathinda",
+"lat": 30.207,
+"lon": 74.939,
+"kind": "city",
+"hi": "बठिंडा"
+},
+{
+"id": 1276720,
+"name": "Batāla",
+"lat": 31.809,
+"lon": 75.203,
+"kind": "city"
+},
+{
+"id": 1275539,
+"name": "Beed",
+"lat": 18.989,
+"lon": 75.756,
+"kind": "city",
+"hi": "बीड"
+},
+{
+"id": 1276609,
+"name": "Begusarai",
+"lat": 25.419,
+"lon": 86.134,
+"kind": "city",
+"hi": "बेगुसराई"
+},
+{
+"id": 1276533,
+"name": "Belagavi",
+"lat": 15.852,
+"lon": 74.504,
+"kind": "city",
+"hi": "बेलगाँव"
+},
+{
+"id": 1277333,
+"name": "Bengaluru",
+"lat": 12.972,
+"lon": 77.594,
+"kind": "city",
+"hi": "बेंगलुरु"
+},
+{
+"id": 1276393,
+"name": "Bettiah",
+"lat": 26.802,
+"lon": 84.503,
+"kind": "city",
+"hi": "बेतिया"
+},
+{
+"id": 1276634,
+"name": "Beāwar",
+"lat": 26.101,
+"lon": 74.32,
+"kind": "city"
+},
+{
+"id": 1276325,
+"name": "Bhadrak",
+"lat": 21.054,
+"lon": 86.516,
+"kind": "city",
+"hi": "भद्रक"
+},
+{
+"id": 1276320,
+"name": "Bhadreswar",
+"lat": 22.824,
+"lon": 88.338,
+"kind": "city"
+},
+{
+"id": 1276321,
+"name": "Bhadrāvati",
+"lat": 13.848,
+"lon": 75.705,
+"kind": "city"
+},
+{
+"id": 1276128,
+"name": "Bharatpur",
+"lat": 27.217,
+"lon": 77.49,
+"kind": "city",
+"hi": "भरतपुर"
+},
+{
+"id": 1276100,
+"name": "Bharūch",
+"lat": 21.695,
+"lon": 72.981,
+"kind": "city"
+},
+{
+"id": 1276032,
+"name": "Bhavnagar",
+"lat": 21.763,
+"lon": 72.153,
+"kind": "city",
+"hi": "भावनगर"
+},
+{
+"id": 1276014,
+"name": "Bhayandar",
+"lat": 19.302,
+"lon": 72.851,
+"kind": "city",
+"hi": "भाईंदर"
+},
+{
+"id": 1275984,
+"name": "Bhetia",
+"lat": 22.793,
+"lon": 86.141,
+"kind": "city"
+},
+{
+"id": 1275971,
+"name": "Bhilai",
+"lat": 21.209,
+"lon": 81.428,
+"kind": "city",
+"hi": "भिलाई"
+},
+{
+"id": 1275960,
+"name": "Bhilwara",
+"lat": 25.347,
+"lon": 74.641,
+"kind": "city"
+},
+{
+"id": 1275947,
+"name": "Bhimavaram",
+"lat": 16.541,
+"lon": 81.523,
+"kind": "city"
+},
+{
+"id": 1275926,
+"name": "Bhind",
+"lat": 26.567,
+"lon": 78.787,
+"kind": "city",
+"hi": "भिंड"
+},
+{
+"id": -3,
+"name": "Bhitarkanika",
+"lat": 20.72,
+"lon": 86.87,
+"kind": "hotspot"
+},
+{
+"id": 1275901,
+"name": "Bhiwandi",
+"lat": 19.3,
+"lon": 73.059,
+"kind": "city",
+"hi": "भिवंडी"
+},
+{
+"id": 1275899,
+"name": "Bhiwāni",
+"lat": 28.793,
+"lon": 76.14,
+"kind": "city"
+},
+{
+"id": 1275841,
+"name": "Bhopal",
+"lat": 23.255,
+"lon": 77.403,
+"kind": "city",
+"hi": "भोपाल"
+},
+{
+"id": 1275817,
+"name": "Bhubaneswar",
+"lat": 20.272,
+"lon": 85.834,
+"kind": "city",
+"hi": "भुवनेश्वर"
+},
+{
+"id": 1275812,
+"name": "Bhuj",
+"lat": 23.254,
+"lon": 69.669,
+"kind": "city",
+"hi": "भुज"
+},
+{
+"id": 1275778,
+"name": "Bhusawal",
+"lat": 21.044,
+"lon": 75.785,
+"kind": "city"
+},
+{
+"id": 1276300,
+"name": "Bhāgalpur",
+"lat": 25.244,
+"lon": 86.972,
+"kind": "city"
+},
+{
+"id": 10263167,
+"name": "Bhālswa Jahangirpur",
+"lat": 28.736,
+"lon": 77.167,
+"kind": "city"
+},
+{
+"id": 1276058,
+"name": "Bhātpāra",
+"lat": 22.866,
+"lon": 88.401,
+"kind": "city"
+},
+{
+"id": 1275738,
+"name": "Bidar",
+"lat": 17.908,
+"lon": 77.515,
+"kind": "city",
+"hi": "बीदर"
+},
+{
+"id": 1275716,
+"name": "Bihār Sharīf",
+"lat": 25.201,
+"lon": 85.524,
+"kind": "city"
+},
+{
+"id": 1275665,
+"name": "Bikaner",
+"lat": 28.018,
+"lon": 73.315,
+"kind": "city",
+"hi": "बीकानेर"
+},
+{
+"id": 1275610,
+"name": "Bilimora",
+"lat": 20.77,
+"lon": 72.961,
+"kind": "city"
+},
+{
+"id": 1275637,
+"name": "Bilāspur",
+"lat": 22.08,
+"lon": 82.155,
+"kind": "city"
+},
+{
+"id": 1275362,
+"name": "Bokāro",
+"lat": 23.669,
+"lon": 86.152,
+"kind": "city"
+},
+{
+"id": 1275248,
+"name": "Borivli",
+"lat": 19.235,
+"lon": 72.86,
+"kind": "city",
+"hi": "बोरिवली"
+},
+{
+"id": 1275218,
+"name": "Botad",
+"lat": 22.169,
+"lon": 71.667,
+"kind": "city"
+},
+{
+"id": 1275198,
+"name": "Brahmapur",
+"lat": 19.312,
+"lon": 84.793,
+"kind": "city",
+"hi": "ब्रह्मपुर"
+},
+{
+"id": 1275163,
+"name": "Budaun",
+"lat": 28.038,
+"lon": 79.127,
+"kind": "city",
+"hi": "बुडौन"
+},
+{
+"id": 1275120,
+"name": "Bulandshahr",
+"lat": 28.404,
+"lon": 77.858,
+"kind": "city",
+"hi": "बुलंदशहर"
+},
+{
+"id": 1275068,
+"name": "Burhānpur",
+"lat": 21.309,
+"lon": 76.23,
+"kind": "city"
+},
+{
+"id": 10261509,
+"name": "Burāri",
+"lat": 28.756,
+"lon": 77.199,
+"kind": "city"
+},
+{
+"id": 1277539,
+"name": "Bāli",
+"lat": 22.649,
+"lon": 88.341,
+"kind": "city"
+},
+{
+"id": 1277508,
+"name": "Bālurghāt",
+"lat": 25.221,
+"lon": 88.777,
+"kind": "city"
+},
+{
+"id": 1277397,
+"name": "Bānda",
+"lat": 25.478,
+"lon": 80.335,
+"kind": "city"
+},
+{
+"id": 1277264,
+"name": "Bānkura",
+"lat": 23.232,
+"lon": 87.072,
+"kind": "city"
+},
+{
+"id": 1277100,
+"name": "Bārākpur",
+"lat": 22.766,
+"lon": 88.363,
+"kind": "city"
+},
+{
+"id": 1277065,
+"name": "Bārāsat",
+"lat": 22.722,
+"lon": 88.482,
+"kind": "city"
+},
+{
+"id": 1274784,
+"name": "Chandannagar",
+"lat": 22.862,
+"lon": 88.368,
+"kind": "city",
+"hi": "चंदनगर"
+},
+{
+"id": 1274746,
+"name": "Chandigarh",
+"lat": 30.736,
+"lon": 76.788,
+"kind": "city",
+"hi": "चंडीगढ़"
+},
+{
+"id": 1274553,
+"name": "Chas",
+"lat": 23.636,
+"lon": 86.167,
+"kind": "city",
+"hi": "चस"
+},
+{
+"id": 1264527,
+"name": "Chennai",
+"lat": 13.088,
+"lon": 80.278,
+"kind": "city",
+"hi": "चेन्नई"
+},
+{
+"id": 1274337,
+"name": "Chhatarpur",
+"lat": 24.918,
+"lon": 79.589,
+"kind": "city",
+"hi": "छतरपुर"
+},
+{
+"id": 1274304,
+"name": "Chhindwāra",
+"lat": 22.057,
+"lon": 78.94,
+"kind": "city"
+},
+{
+"id": 1274220,
+"name": "Chikmagalūr",
+"lat": 13.322,
+"lon": 75.774,
+"kind": "city"
+},
+{
+"id": 1274203,
+"name": "Chilika Lake",
+"lat": 19.731,
+"lon": 85.337,
+"kind": "hotspot"
+},
+{
+"id": 1274056,
+"name": "Chitradurga",
+"lat": 14.223,
+"lon": 76.4,
+"kind": "city",
+"hi": "चित्रदुर्ग"
+},
+{
+"id": 1274033,
+"name": "Chittoor",
+"lat": 13.211,
+"lon": 79.096,
+"kind": "city",
+"hi": "चितूर"
+},
+{
+"id": 1274693,
+"name": "Chānda",
+"lat": 19.951,
+"lon": 79.295,
+"kind": "city",
+"hi": "चंद्रपुर"
+},
+{
+"id": 1274353,
+"name": "Chāpra",
+"lat": 25.78,
+"lon": 84.747,
+"kind": "city",
+"hi": "छपरा"
+},
+{
+"id": 1273892,
+"name": "Chūru",
+"lat": 28.304,
+"lon": 74.967,
+"kind": "city"
+},
+{
+"id": 1273865,
+"name": "Coimbatore",
+"lat": 11.006,
+"lon": 76.966,
+"kind": "city",
+"hi": "कोइंबतूर"
+},
+{
+"id": 1273802,
+"name": "Cuddalore",
+"lat": 11.756,
+"lon": 79.767,
+"kind": "city",
+"hi": "कडलूर"
+},
+{
+"id": 1273780,
+"name": "Cuttack",
+"lat": 20.465,
+"lon": 85.879,
+"kind": "city",
+"hi": "कटक"
+},
+{
+"id": 10265162,
+"name": "Dalūpura",
+"lat": 28.606,
+"lon": 77.319,
+"kind": "city"
+},
+{
+"id": 1272243,
+"name": "Dam Dam",
+"lat": 22.633,
+"lon": 88.423,
+"kind": "city"
+},
+{
+"id": 1273587,
+"name": "Damoh",
+"lat": 23.833,
+"lon": 79.442,
+"kind": "city",
+"hi": "दमोह"
+},
+{
+"id": 1273491,
+"name": "Darbhanga",
+"lat": 26.152,
+"lon": 85.897,
+"kind": "city",
+"hi": "दरभंगा"
+},
+{
+"id": 1273368,
+"name": "Davangere",
+"lat": 14.467,
+"lon": 75.927,
+"kind": "city"
+},
+{
+"id": 1273313,
+"name": "Dehradun",
+"lat": 30.324,
+"lon": 78.034,
+"kind": "city",
+"hi": "देहरादुन"
+},
+{
+"id": 1273294,
+"name": "Delhi",
+"lat": 28.652,
+"lon": 77.231,
+"kind": "city",
+"hi": "दिल्ली"
+},
+{
+"id": 1273241,
+"name": "Deoghar",
+"lat": 24.49,
+"lon": 86.699,
+"kind": "city",
+"hi": "देवघर"
+},
+{
+"id": 10263232,
+"name": "Deoli",
+"lat": 28.503,
+"lon": 77.231,
+"kind": "city"
+},
+{
+"id": 1273193,
+"name": "Deoria",
+"lat": 26.502,
+"lon": 83.779,
+"kind": "city",
+"hi": "देवरिया"
+},
+{
+"id": 1273066,
+"name": "Dewas",
+"lat": 22.966,
+"lon": 76.055,
+"kind": "city",
+"hi": "देवस"
+},
+{
+"id": 1272979,
+"name": "Dhanbad",
+"lat": 23.798,
+"lon": 86.43,
+"kind": "city",
+"hi": "धनबाद"
+},
+{
+"id": 1272842,
+"name": "Dharmavaram",
+"lat": 14.414,
+"lon": 77.72,
+"kind": "city"
+},
+{
+"id": 1272805,
+"name": "Dhaulpur",
+"lat": 26.693,
+"lon": 77.88,
+"kind": "city"
+},
+{
+"id": 1272691,
+"name": "Dhule",
+"lat": 20.901,
+"lon": 74.777,
+"kind": "city",
+"hi": "धुले"
+},
+{
+"id": 1272866,
+"name": "Dhārāvi",
+"lat": 19.05,
+"lon": 72.867,
+"kind": "city"
+},
+{
+"id": 1272648,
+"name": "Dibrugarh",
+"lat": 27.48,
+"lon": 94.908,
+"kind": "city",
+"hi": "दिब्रुगढ"
+},
+{
+"id": 1272552,
+"name": "Dimāpur",
+"lat": 25.912,
+"lon": 93.722,
+"kind": "city"
+},
+{
+"id": 1273581,
+"name": "Dinapore",
+"lat": 25.637,
+"lon": 85.048,
+"kind": "city"
+},
+{
+"id": 13156932,
+"name": "Dinapur Nizamat",
+"lat": 25.638,
+"lon": 85.051,
+"kind": "city"
+},
+{
+"id": 1272543,
+"name": "Dindigul",
+"lat": 10.369,
+"lon": 77.98,
+"kind": "city",
+"hi": "दिंडुक्कल"
+},
+{
+"id": 1273687,
+"name": "Dohad",
+"lat": 22.833,
+"lon": 74.26,
+"kind": "city"
+},
+{
+"id": 1272423,
+"name": "Dombivali",
+"lat": 19.217,
+"lon": 73.083,
+"kind": "city",
+"hi": "डोंबिवली"
+},
+{
+"id": 1272181,
+"name": "Durg",
+"lat": 21.191,
+"lon": 81.276,
+"kind": "city",
+"hi": "दुर्ग"
+},
+{
+"id": 1272175,
+"name": "Durgapur",
+"lat": 23.516,
+"lon": 87.308,
+"kind": "city",
+"hi": "दुर्गापुर"
+},
+{
+"id": 1273467,
+"name": "Dārjiling",
+"lat": 27.033,
+"lon": 88.267,
+"kind": "city"
+},
+{
+"id": 1272051,
+"name": "Eluru",
+"lat": 16.713,
+"lon": 81.104,
+"kind": "city",
+"hi": "एलुरु"
+},
+{
+"id": 1272013,
+"name": "Erode",
+"lat": 11.343,
+"lon": 77.727,
+"kind": "city",
+"hi": "इरोड"
+},
+{
+"id": 1271992,
+"name": "Etah",
+"lat": 27.559,
+"lon": 78.657,
+"kind": "city",
+"hi": "एटा"
+},
+{
+"id": 1271987,
+"name": "Etāwah",
+"lat": 26.776,
+"lon": 79.021,
+"kind": "city"
+},
+{
+"id": 1271951,
+"name": "Faridabad",
+"lat": 28.411,
+"lon": 77.313,
+"kind": "city",
+"hi": "फरीदाबाद"
+},
+{
+"id": 1271942,
+"name": "Farrukhābād",
+"lat": 27.391,
+"lon": 79.579,
+"kind": "city"
+},
+{
+"id": 1271912,
+"name": "Fatehpur",
+"lat": 25.928,
+"lon": 80.813,
+"kind": "city"
+},
+{
+"id": 1271976,
+"name": "Fyzābād",
+"lat": 26.775,
+"lon": 82.15,
+"kind": "city"
+},
+{
+"id": 1271885,
+"name": "Fīrozābād",
+"lat": 27.151,
+"lon": 78.398,
+"kind": "city"
+},
+{
+"id": 1271850,
+"name": "Gadag",
+"lat": 15.43,
+"lon": 75.63,
+"kind": "city"
+},
+{
+"id": 8740017,
+"name": "Gadag-Betageri",
+"lat": 15.417,
+"lon": 75.617,
+"kind": "city"
+},
+{
+"id": 7302833,
+"name": "Gajuwaka",
+"lat": 17.7,
+"lon": 83.217,
+"kind": "city",
+"hi": "गजुवका"
+},
+{
+"id": 1271715,
+"name": "Gandhinagar",
+"lat": 23.217,
+"lon": 72.683,
+"kind": "city",
+"hi": "गान्धीनगरम्"
+},
+{
+"id": 1271675,
+"name": "Gangāpur",
+"lat": 26.472,
+"lon": 76.717,
+"kind": "city"
+},
+{
+"id": 1271458,
+"name": "Gauriganj",
+"lat": 26.208,
+"lon": 81.693,
+"kind": "city",
+"hi": "गौरीगंज"
+},
+{
+"id": 1271439,
+"name": "Gaya",
+"lat": 24.797,
+"lon": 85.004,
+"kind": "city"
+},
+{
+"id": 1271308,
+"name": "Ghāziābād",
+"lat": 28.665,
+"lon": 77.439,
+"kind": "city",
+"hi": "गाजियाबाद"
+},
+{
+"id": 1271107,
+"name": "Godhra",
+"lat": 22.775,
+"lon": 73.615,
+"kind": "city",
+"hi": "गोधरा"
+},
+{
+"id": 10265070,
+"name": "Gokalpur",
+"lat": 28.703,
+"lon": 77.29,
+"kind": "city"
+},
+{
+"id": 1270990,
+"name": "Gondiā",
+"lat": 21.46,
+"lon": 80.192,
+"kind": "city",
+"hi": "गोंदिया"
+},
+{
+"id": 1270996,
+"name": "Gondā City",
+"lat": 27.132,
+"lon": 81.953,
+"kind": "city"
+},
+{
+"id": 1270927,
+"name": "Gorakhpur",
+"lat": 26.766,
+"lon": 83.369,
+"kind": "city",
+"hi": "गोरखपुर"
+},
+{
+"id": 6954929,
+"name": "Greater Noida",
+"lat": 28.496,
+"lon": 77.536,
+"kind": "city"
+},
+{
+"id": 1270711,
+"name": "Guna",
+"lat": 24.647,
+"lon": 77.311,
+"kind": "city",
+"hi": "गुणा"
+},
+{
+"id": 11679708,
+"name": "Gundupālaiyam",
+"lat": 11.941,
+"lon": 79.803,
+"kind": "city"
+},
+{
+"id": 1270670,
+"name": "Guntakal",
+"lat": 15.171,
+"lon": 77.362,
+"kind": "city",
+"hi": "गंतलक"
+},
+{
+"id": 1270668,
+"name": "Guntur",
+"lat": 16.3,
+"lon": 80.457,
+"kind": "city",
+"hi": "गुंटुर"
+},
+{
+"id": 1270642,
+"name": "Gurugram",
+"lat": 28.46,
+"lon": 77.026,
+"kind": "city",
+"hi": "गुडगांव"
+},
+{
+"id": 1271476,
+"name": "Guwahati",
+"lat": 26.184,
+"lon": 91.746,
+"kind": "city",
+"hi": "गुवहाटी"
+},
+{
+"id": 1270583,
+"name": "Gwalior",
+"lat": 26.23,
+"lon": 78.173,
+"kind": "city",
+"hi": "ग्वालियर"
+},
+{
+"id": 1270576,
+"name": "Gyānpur",
+"lat": 25.333,
+"lon": 82.466,
+"kind": "city"
+},
+{
+"id": 1271717,
+"name": "Gāndhīdhām",
+"lat": 23.083,
+"lon": 70.133,
+"kind": "city"
+},
+{
+"id": 1344377,
+"name": "Haldia",
+"lat": 22.06,
+"lon": 88.11,
+"kind": "city"
+},
+{
+"id": 1270498,
+"name": "Haldwani",
+"lat": 29.223,
+"lon": 79.529,
+"kind": "city",
+"hi": "हल्द्वानी"
+},
+{
+"id": 1270407,
+"name": "Hanumāngarh",
+"lat": 29.582,
+"lon": 74.329,
+"kind": "city"
+},
+{
+"id": 1270370,
+"name": "Hardoī",
+"lat": 27.395,
+"lon": 80.132,
+"kind": "city"
+},
+{
+"id": 1270351,
+"name": "Haridwar",
+"lat": 29.948,
+"lon": 78.16,
+"kind": "city",
+"hi": "हरिद्वार"
+},
+{
+"id": -4,
+"name": "Harike Wetland",
+"lat": 31.17,
+"lon": 74.97,
+"kind": "hotspot"
+},
+{
+"id": 10263066,
+"name": "Hashtsāl",
+"lat": 28.634,
+"lon": 77.058,
+"kind": "city"
+},
+{
+"id": 1270239,
+"name": "Hassan",
+"lat": 13.007,
+"lon": 76.096,
+"kind": "city",
+"hi": "हसन"
+},
+{
+"id": 1270164,
+"name": "Hazāribāgh",
+"lat": 23.992,
+"lon": 85.362,
+"kind": "city",
+"hi": "हजारीबाग"
+},
+{
+"id": 1270079,
+"name": "Hindupur",
+"lat": 13.828,
+"lon": 77.491,
+"kind": "city"
+},
+{
+"id": 1270022,
+"name": "Hisar",
+"lat": 29.154,
+"lon": 75.723,
+"kind": "city",
+"hi": "हिसार"
+},
+{
+"id": 1269935,
+"name": "Hosapete",
+"lat": 15.27,
+"lon": 76.387,
+"kind": "city",
+"hi": "होसपेटे"
+},
+{
+"id": 1269937,
+"name": "Hoshiārpur",
+"lat": 31.537,
+"lon": 75.913,
+"kind": "city"
+},
+{
+"id": 1269934,
+"name": "Hosūr",
+"lat": 12.736,
+"lon": 77.833,
+"kind": "city"
+},
+{
+"id": 1270396,
+"name": "Howrah",
+"lat": 22.577,
+"lon": 88.319,
+"kind": "city"
+},
+{
+"id": 1269920,
+"name": "Hubballi",
+"lat": 15.348,
+"lon": 75.134,
+"kind": "city"
+},
+{
+"id": 1269910,
+"name": "Hugli",
+"lat": 22.909,
+"lon": 88.397,
+"kind": "city"
+},
+{
+"id": 1269843,
+"name": "Hyderabad",
+"lat": 17.384,
+"lon": 78.456,
+"kind": "city",
+"hi": "हैदराबाद"
+},
+{
+"id": 1270568,
+"name": "Hābra",
+"lat": 22.842,
+"lon": 88.656,
+"kind": "city"
+},
+{
+"id": 1270525,
+"name": "Hājīpur",
+"lat": 25.685,
+"lon": 85.21,
+"kind": "city"
+},
+{
+"id": 1270484,
+"name": "Hālīsahar",
+"lat": 22.932,
+"lon": 88.419,
+"kind": "city"
+},
+{
+"id": 1270393,
+"name": "Hāpur",
+"lat": 28.73,
+"lon": 77.781,
+"kind": "city"
+},
+{
+"id": 1270216,
+"name": "Hāthras",
+"lat": 27.596,
+"lon": 78.052,
+"kind": "city"
+},
+{
+"id": 1269834,
+"name": "Ichalkaranji",
+"lat": 16.691,
+"lon": 74.461,
+"kind": "city",
+"hi": "इचलकरंजी"
+},
+{
+"id": 1269771,
+"name": "Imphal",
+"lat": 24.808,
+"lon": 93.944,
+"kind": "city",
+"hi": "इंफाल"
+},
+{
+"id": 1269743,
+"name": "Indore",
+"lat": 22.718,
+"lon": 75.833,
+"kind": "city",
+"hi": "इंदूर"
+},
+{
+"id": 1269633,
+"name": "Jabalpur",
+"lat": 23.167,
+"lon": 79.95,
+"kind": "city",
+"hi": "जबलपुर"
+},
+{
+"id": 1269578,
+"name": "Jagdalpur",
+"lat": 19.081,
+"lon": 82.021,
+"kind": "city",
+"hi": "जगदलपुर"
+},
+{
+"id": 1269605,
+"name": "Jagādhri",
+"lat": 30.167,
+"lon": 77.304,
+"kind": "city"
+},
+{
+"id": 7284820,
+"name": "Jaigaon",
+"lat": 26.848,
+"lon": 89.376,
+"kind": "city"
+},
+{
+"id": 1269515,
+"name": "Jaipur",
+"lat": 26.92,
+"lon": 75.788,
+"kind": "city",
+"hi": "जयपुर"
+},
+{
+"id": 1268782,
+"name": "Jalandhar",
+"lat": 31.326,
+"lon": 75.579,
+"kind": "city",
+"hi": "जलंधर"
+},
+{
+"id": 1269407,
+"name": "Jalgaon",
+"lat": 21.003,
+"lon": 75.566,
+"kind": "city",
+"hi": "जलगाव"
+},
+{
+"id": 1269321,
+"name": "Jammu",
+"lat": 32.735,
+"lon": 74.862,
+"kind": "city",
+"hi": "जम्मू"
+},
+{
+"id": 1269317,
+"name": "Jamnagar",
+"lat": 22.473,
+"lon": 70.067,
+"kind": "city",
+"hi": "जामनगर"
+},
+{
+"id": 1269300,
+"name": "Jamshedpur",
+"lat": 22.803,
+"lon": 86.185,
+"kind": "city",
+"hi": "जमशेदपुर"
+},
+{
+"id": 1269135,
+"name": "Jaunpur",
+"lat": 25.754,
+"lon": 82.687,
+"kind": "city",
+"hi": "जौनपुर"
+},
+{
+"id": 1269006,
+"name": "Jhānsi",
+"lat": 25.459,
+"lon": 78.58,
+"kind": "city"
+},
+{
+"id": -9,
+"name": "Jim Corbett National Park",
+"lat": 29.53,
+"lon": 78.77,
+"kind": "hotspot"
+},
+{
+"id": 1268865,
+"name": "Jodhpur",
+"lat": 26.268,
+"lon": 73.006,
+"kind": "city",
+"hi": "जोधपुर"
+},
+{
+"id": 1268820,
+"name": "Jorhat",
+"lat": 26.758,
+"lon": 94.203,
+"kind": "city"
+},
+{
+"id": 10581114,
+"name": "Jājmau",
+"lat": 26.43,
+"lon": 80.409,
+"kind": "city",
+"hi": "जाजमऊ"
+},
+{
+"id": 1269395,
+"name": "Jālna",
+"lat": 19.841,
+"lon": 75.886,
+"kind": "city"
+},
+{
+"id": 1269280,
+"name": "Jāmuria",
+"lat": 23.705,
+"lon": 87.079,
+"kind": "city"
+},
+{
+"id": 1268907,
+"name": "Jīnd",
+"lat": 29.316,
+"lon": 76.315,
+"kind": "city"
+},
+{
+"id": 1268773,
+"name": "Jūnāgadh",
+"lat": 21.52,
+"lon": 70.46,
+"kind": "city"
+},
+{
+"id": 1273800,
+"name": "Kadapa",
+"lat": 14.48,
+"lon": 78.823,
+"kind": "city"
+},
+{
+"id": 1268593,
+"name": "Kaithal",
+"lat": 29.802,
+"lon": 76.4,
+"kind": "city",
+"hi": "कैथल"
+},
+{
+"id": 1270752,
+"name": "Kalaburagi",
+"lat": 17.336,
+"lon": 76.838,
+"kind": "city",
+"hi": "गुलबर्ग"
+},
+{
+"id": 12165956,
+"name": "Kallakurichi",
+"lat": 11.734,
+"lon": 78.959,
+"kind": "city"
+},
+{
+"id": 1268338,
+"name": "Kalol",
+"lat": 23.247,
+"lon": 72.495,
+"kind": "city"
+},
+{
+"id": 1268295,
+"name": "Kalyān",
+"lat": 19.244,
+"lon": 73.136,
+"kind": "city"
+},
+{
+"id": 12501153,
+"name": "Kanayannur",
+"lat": 9.967,
+"lon": 76.267,
+"kind": "city"
+},
+{
+"id": 1268159,
+"name": "Kanchipuram",
+"lat": 12.835,
+"lon": 79.7,
+"kind": "city",
+"hi": "काञ्ची"
+},
+{
+"id": 1268015,
+"name": "Kanhangad",
+"lat": 12.308,
+"lon": 75.106,
+"kind": "city"
+},
+{
+"id": 1267995,
+"name": "Kanpur",
+"lat": 26.465,
+"lon": 80.35,
+"kind": "city",
+"hi": "कानपुर"
+},
+{
+"id": 1267708,
+"name": "Karnāl",
+"lat": 29.692,
+"lon": 76.984,
+"kind": "city"
+},
+{
+"id": 1267696,
+"name": "Karol Bāgh",
+"lat": 28.651,
+"lon": 77.191,
+"kind": "city"
+},
+{
+"id": 1267648,
+"name": "Karur",
+"lat": 10.958,
+"lon": 78.081,
+"kind": "city",
+"hi": "करुर"
+},
+{
+"id": 10265057,
+"name": "Karāwalnagar",
+"lat": 28.727,
+"lon": 77.27,
+"kind": "city"
+},
+{
+"id": 1267755,
+"name": "Karīmnagar",
+"lat": 18.439,
+"lon": 79.129,
+"kind": "city"
+},
+{
+"id": 1267480,
+"name": "Katihar",
+"lat": 25.539,
+"lon": 87.57,
+"kind": "city"
+},
+{
+"id": 1267352,
+"name": "Kaziranga",
+"lat": 26.583,
+"lon": 93.417,
+"kind": "hotspot"
+},
+{
+"id": -1,
+"name": "Keoladeo National Park",
+"lat": 27.16,
+"lon": 77.52,
+"kind": "hotspot"
+},
+{
+"id": 1267076,
+"name": "Khammam",
+"lat": 17.248,
+"lon": 80.144,
+"kind": "city",
+"hi": "खम्मम"
+},
+{
+"id": 1267031,
+"name": "Khandwa",
+"lat": 21.824,
+"lon": 76.351,
+"kind": "city",
+"hi": "खंडवा"
+},
+{
+"id": 1267016,
+"name": "Khanna",
+"lat": 30.705,
+"lon": 76.222,
+"kind": "city",
+"hi": "खन्ना"
+},
+{
+"id": 1266976,
+"name": "Kharagpur",
+"lat": 22.34,
+"lon": 87.325,
+"kind": "city",
+"hi": "खरगपुर"
+},
+{
+"id": 1266945,
+"name": "Khardah",
+"lat": 22.719,
+"lon": 88.378,
+"kind": "city"
+},
+{
+"id": 10263153,
+"name": "Kirāri Sulemānnagar",
+"lat": 28.697,
+"lon": 77.065,
+"kind": "city"
+},
+{
+"id": 1266486,
+"name": "Kishangarh",
+"lat": 26.59,
+"lon": 74.854,
+"kind": "city",
+"hi": "किशनगढ़"
+},
+{
+"id": 1273874,
+"name": "Kochi",
+"lat": 9.94,
+"lon": 76.26,
+"kind": "city",
+"hi": "कोच्चि"
+},
+{
+"id": 1266285,
+"name": "Kolhāpur",
+"lat": 16.696,
+"lon": 74.232,
+"kind": "city"
+},
+{
+"id": 1275004,
+"name": "Kolkata",
+"lat": 22.563,
+"lon": 88.363,
+"kind": "city",
+"hi": "कोलकाता"
+},
+{
+"id": 1259091,
+"name": "Kollam",
+"lat": 8.881,
+"lon": 76.585,
+"kind": "city",
+"hi": "कोल्लम"
+},
+{
+"id": 1266265,
+"name": "Kolleru Lake",
+"lat": 16.649,
+"lon": 81.194,
+"kind": "hotspot"
+},
+{
+"id": 1266305,
+"name": "Kolār",
+"lat": 13.138,
+"lon": 78.13,
+"kind": "city"
+},
+{
+"id": 1266122,
+"name": "Korba",
+"lat": 22.346,
+"lon": 82.696,
+"kind": "city"
+},
+{
+"id": 1266049,
+"name": "Kota",
+"lat": 25.183,
+"lon": 75.839,
+"kind": "city",
+"hi": "कोटा"
+},
+{
+"id": 1265873,
+"name": "Kozhikode",
+"lat": 11.248,
+"lon": 75.78,
+"kind": "city",
+"hi": "कोळिकोड"
+},
+{
+"id": 1265859,
+"name": "Krishnanagar",
+"lat": 23.406,
+"lon": 88.491,
+"kind": "city",
+"hi": "कृष्णनगर"
+},
+{
+"id": 1265767,
+"name": "Kukatpally",
+"lat": 17.485,
+"lon": 78.414,
+"kind": "city",
+"hi": "कुकातपल्ले"
+},
+{
+"id": 1265711,
+"name": "Kulti",
+"lat": 23.732,
+"lon": 86.844,
+"kind": "city"
+},
+{
+"id": 8223943,
+"name": "Kumarapalayam",
+"lat": 11.445,
+"lon": 77.711,
+"kind": "city"
+},
+{
+"id": 1265683,
+"name": "Kumbakonam",
+"lat": 10.962,
+"lon": 79.391,
+"kind": "city",
+"hi": "कुंभकोणम"
+},
+{
+"id": 11500546,
+"name": "Kurichchi",
+"lat": 10.961,
+"lon": 76.974,
+"kind": "city"
+},
+{
+"id": 1265491,
+"name": "Kurnool",
+"lat": 15.829,
+"lon": 78.036,
+"kind": "city",
+"hi": "कर्नूल"
+},
+{
+"id": 12032137,
+"name": "Kushinagar",
+"lat": 26.741,
+"lon": 83.887,
+"kind": "city"
+},
+{
+"id": 1268731,
+"name": "Kutch",
+"lat": 23.583,
+"lon": 70.0,
+"kind": "hotspot"
+},
+{
+"id": 1268561,
+"name": "Kākināda",
+"lat": 16.96,
+"lon": 82.238,
+"kind": "city"
+},
+{
+"id": 1268257,
+"name": "Kāmārhāti",
+"lat": 22.671,
+"lon": 88.375,
+"kind": "city"
+},
+{
+"id": 1268715,
+"name": "Kānchrāpāra",
+"lat": 22.96,
+"lon": 88.428,
+"kind": "city"
+},
+{
+"id": 1267885,
+"name": "Kāraikkudi",
+"lat": 10.066,
+"lon": 78.768,
+"kind": "city"
+},
+{
+"id": 1265340,
+"name": "Ladakh Range",
+"lat": 34.0,
+"lon": 78.0,
+"kind": "hotspot"
+},
+{
+"id": 1265242,
+"name": "Lakhīmpur",
+"lat": 27.948,
+"lon": 80.779,
+"kind": "city"
+},
+{
+"id": 7302826,
+"name": "Lal Bahadur Nagar",
+"lat": 17.348,
+"lon": 78.558,
+"kind": "city"
+},
+{
+"id": 1265157,
+"name": "Lalitpur",
+"lat": 24.69,
+"lon": 78.419,
+"kind": "city",
+"hi": "ललितपुर"
+},
+{
+"id": 1265014,
+"name": "Latur",
+"lat": 18.397,
+"lon": 76.568,
+"kind": "city",
+"hi": "लातूर"
+},
+{
+"id": -11,
+"name": "Little Rann of Kutch",
+"lat": 23.35,
+"lon": 71.3,
+"kind": "hotspot"
+},
+{
+"id": -8,
+"name": "Loktak Lake",
+"lat": 24.52,
+"lon": 93.8,
+"kind": "hotspot"
+},
+{
+"id": 1264773,
+"name": "Loni",
+"lat": 28.751,
+"lon": 77.29,
+"kind": "city"
+},
+{
+"id": 1264733,
+"name": "Lucknow",
+"lat": 26.839,
+"lon": 80.923,
+"kind": "city",
+"hi": "लखनऊ"
+},
+{
+"id": 1264728,
+"name": "Ludhiana",
+"lat": 30.912,
+"lon": 75.854,
+"kind": "city",
+"hi": "लुधियाना"
+},
+{
+"id": 1264637,
+"name": "Machilīpatnam",
+"lat": 16.187,
+"lon": 81.139,
+"kind": "city"
+},
+{
+"id": 1264621,
+"name": "Madanapalle",
+"lat": 13.55,
+"lon": 78.503,
+"kind": "city",
+"hi": "मदनपल्ली"
+},
+{
+"id": 1465594,
+"name": "Madhavaram",
+"lat": 13.148,
+"lon": 80.231,
+"kind": "city",
+"hi": "मदावरम"
+},
+{
+"id": 10834495,
+"name": "Madhurampur Dehri",
+"lat": 24.969,
+"lon": 84.196,
+"kind": "city"
+},
+{
+"id": 1264543,
+"name": "Madhyamgram",
+"lat": 22.689,
+"lon": 88.446,
+"kind": "city",
+"hi": "मध्यमग्राम"
+},
+{
+"id": 1264521,
+"name": "Madurai",
+"lat": 9.919,
+"lon": 78.12,
+"kind": "city",
+"hi": "मदुरई"
+},
+{
+"id": 1264407,
+"name": "Mahbūbnagar",
+"lat": 16.744,
+"lon": 77.986,
+"kind": "city"
+},
+{
+"id": 1348843,
+"name": "Maheshtala",
+"lat": 22.509,
+"lon": 88.253,
+"kind": "city"
+},
+{
+"id": 1264389,
+"name": "Mahesāna",
+"lat": 23.599,
+"lon": 72.385,
+"kind": "city"
+},
+{
+"id": 1269723,
+"name": "Malda",
+"lat": 25.004,
+"lon": 88.146,
+"kind": "city"
+},
+{
+"id": 1264115,
+"name": "Malegaon",
+"lat": 20.55,
+"lon": 74.535,
+"kind": "city"
+},
+{
+"id": 7302828,
+"name": "Malkajgiri",
+"lat": 17.448,
+"lon": 78.526,
+"kind": "city",
+"hi": "मलकाजगिरि"
+},
+{
+"id": 10265071,
+"name": "Mandoli",
+"lat": 28.703,
+"lon": 77.31,
+"kind": "city"
+},
+{
+"id": 1263834,
+"name": "Mandsaur",
+"lat": 24.072,
+"lon": 75.07,
+"kind": "city",
+"hi": "मंदसौर"
+},
+{
+"id": 1263814,
+"name": "Mandya",
+"lat": 12.522,
+"lon": 76.897,
+"kind": "city",
+"hi": "मंड्या"
+},
+{
+"id": -7,
+"name": "Mangalajodi",
+"lat": 19.77,
+"lon": 85.28,
+"kind": "hotspot"
+},
+{
+"id": 1263780,
+"name": "Mangaluru",
+"lat": 12.917,
+"lon": 74.856,
+"kind": "city",
+"hi": "मंगळूर"
+},
+{
+"id": 13353441,
+"name": "Mango",
+"lat": 22.828,
+"lon": 86.216,
+"kind": "city"
+},
+{
+"id": 1263364,
+"name": "Mathura",
+"lat": 27.503,
+"lon": 77.672,
+"kind": "city",
+"hi": "मथुरा"
+},
+{
+"id": 1263311,
+"name": "Mau",
+"lat": 25.942,
+"lon": 83.561,
+"kind": "city",
+"hi": "मऊ"
+},
+{
+"id": 1263220,
+"name": "Medinīpur",
+"lat": 22.421,
+"lon": 87.323,
+"kind": "city"
+},
+{
+"id": 1263214,
+"name": "Meerut",
+"lat": 28.98,
+"lon": 77.706,
+"kind": "city",
+"hi": "मीरत"
+},
+{
+"id": 1262995,
+"name": "Mirzāpur",
+"lat": 25.145,
+"lon": 82.565,
+"kind": "city"
+},
+{
+"id": 8440756,
+"name": "Modīnagar",
+"lat": 28.831,
+"lon": 77.573,
+"kind": "city"
+},
+{
+"id": 1262951,
+"name": "Moga",
+"lat": 30.814,
+"lon": 75.169,
+"kind": "city",
+"hi": "मोगा"
+},
+{
+"id": 6992326,
+"name": "Mohali",
+"lat": 30.68,
+"lon": 76.722,
+"kind": "city"
+},
+{
+"id": 1262771,
+"name": "Morena",
+"lat": 26.499,
+"lon": 77.995,
+"kind": "city",
+"hi": "मुरैना"
+},
+{
+"id": 1262775,
+"name": "Morvi",
+"lat": 22.817,
+"lon": 70.838,
+"kind": "city"
+},
+{
+"id": 1262801,
+"name": "Morādābād",
+"lat": 28.839,
+"lon": 78.777,
+"kind": "city"
+},
+{
+"id": 1262710,
+"name": "Mothīhāri",
+"lat": 26.649,
+"lon": 84.917,
+"kind": "city",
+"hi": "मोतिहारी"
+},
+{
+"id": 12165955,
+"name": "Mulugu",
+"lat": 18.191,
+"lon": 79.943,
+"kind": "city"
+},
+{
+"id": 1275339,
+"name": "Mumbai",
+"lat": 19.073,
+"lon": 72.883,
+"kind": "city",
+"hi": "मुंबई"
+},
+{
+"id": 1262482,
+"name": "Munger",
+"lat": 25.375,
+"lon": 86.475,
+"kind": "city"
+},
+{
+"id": 1262395,
+"name": "Murwāra",
+"lat": 23.838,
+"lon": 80.394,
+"kind": "city"
+},
+{
+"id": 10265061,
+"name": "Mustafābād",
+"lat": 28.72,
+"lon": 77.268,
+"kind": "city"
+},
+{
+"id": 1262332,
+"name": "Muzaffarnagar",
+"lat": 29.471,
+"lon": 77.703,
+"kind": "city",
+"hi": "मुझफ्फरनगर"
+},
+{
+"id": 1262330,
+"name": "Muzaffarpur",
+"lat": 26.123,
+"lon": 85.391,
+"kind": "city",
+"hi": "मुजफ्फरपुर"
+},
+{
+"id": 1262321,
+"name": "Mysuru",
+"lat": 12.298,
+"lon": 76.639,
+"kind": "city",
+"hi": "मैसूर"
+},
+{
+"id": 1264111,
+"name": "Māler Kotla",
+"lat": 30.531,
+"lon": 75.879,
+"kind": "city"
+},
+{
+"id": 1262292,
+"name": "Nadiād",
+"lat": 22.694,
+"lon": 72.862,
+"kind": "city"
+},
+{
+"id": 1261163,
+"name": "Nagaon",
+"lat": 26.35,
+"lon": 92.667,
+"kind": "city"
+},
+{
+"id": 1262180,
+"name": "Nagpur",
+"lat": 21.146,
+"lon": 79.085,
+"kind": "city",
+"hi": "नागपुर"
+},
+{
+"id": 1262131,
+"name": "Naihāti",
+"lat": 22.894,
+"lon": 88.415,
+"kind": "city"
+},
+{
+"id": 1262111,
+"name": "Najafgarh",
+"lat": 28.609,
+"lon": 76.98,
+"kind": "city",
+"hi": "नजफगढ़"
+},
+{
+"id": -5,
+"name": "Nal Sarovar",
+"lat": 22.79,
+"lon": 72.04,
+"kind": "hotspot"
+},
+{
+"id": 1262067,
+"name": "Nalgonda",
+"lat": 17.054,
+"lon": 79.267,
+"kind": "city",
+"hi": "नलगोंडा"
+},
+{
+"id": 1261977,
+"name": "Nanded",
+"lat": 19.16,
+"lon": 77.315,
+"kind": "city",
+"hi": "नांदेड"
+},
+{
+"id": 1261927,
+"name": "Nandyāl",
+"lat": 15.478,
+"lon": 78.484,
+"kind": "city"
+},
+{
+"id": 1261809,
+"name": "Narela",
+"lat": 28.853,
+"lon": 77.093,
+"kind": "city"
+},
+{
+"id": 1261731,
+"name": "Nashik",
+"lat": 19.997,
+"lon": 73.791,
+"kind": "city",
+"hi": "नाशिक"
+},
+{
+"id": 6619347,
+"name": "Navi Mumbai",
+"lat": 19.037,
+"lon": 73.016,
+"kind": "city",
+"hi": "नवमुम्बई"
+},
+{
+"id": 1261653,
+"name": "Navsari",
+"lat": 20.942,
+"lon": 72.925,
+"kind": "city"
+},
+{
+"id": 1261529,
+"name": "Nellore",
+"lat": 14.45,
+"lon": 79.987,
+"kind": "city",
+"hi": "नेल्लोर"
+},
+{
+"id": 1261481,
+"name": "New Delhi",
+"lat": 28.621,
+"lon": 77.215,
+"kind": "city"
+},
+{
+"id": 1261473,
+"name": "Neyveli",
+"lat": 11.609,
+"lon": 79.499,
+"kind": "city"
+},
+{
+"id": 8441115,
+"name": "Nimach",
+"lat": 24.459,
+"lon": 74.866,
+"kind": "city"
+},
+{
+"id": 1261258,
+"name": "Nizāmābād",
+"lat": 18.672,
+"lon": 78.099,
+"kind": "city"
+},
+{
+"id": 7279746,
+"name": "Noida",
+"lat": 28.58,
+"lon": 77.33,
+"kind": "city",
+"hi": "नोइडा"
+},
+{
+"id": 1261162,
+"name": "Nowrangapur",
+"lat": 19.231,
+"lon": 82.548,
+"kind": "city"
+},
+{
+"id": 1262204,
+"name": "Nāgercoil",
+"lat": 8.179,
+"lon": 77.432,
+"kind": "city"
+},
+{
+"id": 1261913,
+"name": "Nāngloi Jāt",
+"lat": 28.68,
+"lon": 77.068,
+"kind": "city"
+},
+{
+"id": 1261045,
+"name": "Ongole",
+"lat": 15.504,
+"lon": 80.045,
+"kind": "city",
+"hi": "ओंगोल"
+},
+{
+"id": 1253993,
+"name": "Ooty",
+"lat": 11.413,
+"lon": 76.695,
+"kind": "city",
+"hi": "उदगमंदलम"
+},
+{
+"id": 1261039,
+"name": "Orai",
+"lat": 25.99,
+"lon": 79.453,
+"kind": "city"
+},
+{
+"id": 1260728,
+"name": "Palakkad",
+"lat": 10.773,
+"lon": 76.654,
+"kind": "city",
+"hi": "पलक्कड"
+},
+{
+"id": 1260692,
+"name": "Pallāvaram",
+"lat": 12.968,
+"lon": 80.15,
+"kind": "city"
+},
+{
+"id": 1260637,
+"name": "Palwal",
+"lat": 28.145,
+"lon": 77.325,
+"kind": "city",
+"hi": "पलवल"
+},
+{
+"id": 6690108,
+"name": "Panchkula",
+"lat": 30.695,
+"lon": 76.85,
+"kind": "city",
+"hi": "पंचकुला"
+},
+{
+"id": 1281682,
+"name": "Pangong Tso",
+"lat": 33.716,
+"lon": 79.346,
+"kind": "hotspot"
+},
+{
+"id": 1260476,
+"name": "Panipat",
+"lat": 29.387,
+"lon": 76.968,
+"kind": "city"
+},
+{
+"id": 1260434,
+"name": "Panvel",
+"lat": 18.989,
+"lon": 73.11,
+"kind": "city",
+"hi": "पनवेल"
+},
+{
+"id": 1260341,
+"name": "Parbhani",
+"lat": 19.269,
+"lon": 76.771,
+"kind": "city",
+"hi": "परभणी"
+},
+{
+"id": 1260137,
+"name": "Pathānkot",
+"lat": 32.275,
+"lon": 75.653,
+"kind": "city",
+"hi": "पठाणकोट"
+},
+{
+"id": 1260107,
+"name": "Patiāla",
+"lat": 30.336,
+"lon": 76.392,
+"kind": "city"
+},
+{
+"id": 1260086,
+"name": "Patna",
+"lat": 25.594,
+"lon": 85.136,
+"kind": "city",
+"hi": "पटना"
+},
+{
+"id": 11127930,
+"name": "Phusro",
+"lat": 23.756,
+"lon": 86.005,
+"kind": "city"
+},
+{
+"id": 1259652,
+"name": "Pimpri",
+"lat": 18.623,
+"lon": 73.807,
+"kind": "city",
+"hi": "पिंपरी"
+},
+{
+"id": 7626690,
+"name": "Pimpri-Chinchwad",
+"lat": 18.619,
+"lon": 73.804,
+"kind": "city",
+"hi": "पिंपरी-चिंचवड"
+},
+{
+"id": 7279595,
+"name": "Pithampur",
+"lat": 22.602,
+"lon": 75.696,
+"kind": "city"
+},
+{
+"id": 1275002,
+"name": "Point Calimere",
+"lat": 10.297,
+"lon": 79.876,
+"kind": "hotspot"
+},
+{
+"id": 1259395,
+"name": "Porbandar",
+"lat": 21.642,
+"lon": 69.609,
+"kind": "city",
+"hi": "पोरबंदर"
+},
+{
+"id": 1278994,
+"name": "Prayagraj",
+"lat": 25.445,
+"lon": 81.843,
+"kind": "city",
+"hi": "इलाहाबाद"
+},
+{
+"id": 1259312,
+"name": "Proddatūr",
+"lat": 14.75,
+"lon": 78.548,
+"kind": "city"
+},
+{
+"id": 1259425,
+"name": "Puducherry",
+"lat": 11.934,
+"lon": 79.83,
+"kind": "city",
+"hi": "पॉण्डिचेरी"
+},
+{
+"id": 1259270,
+"name": "Pulicat Lake",
+"lat": 13.579,
+"lon": 80.184,
+"kind": "hotspot"
+},
+{
+"id": 1259229,
+"name": "Pune",
+"lat": 18.52,
+"lon": 73.855,
+"kind": "city",
+"hi": "पुणे"
+},
+{
+"id": 1259239,
+"name": "Punāsa",
+"lat": 22.235,
+"lon": 76.393,
+"kind": "city"
+},
+{
+"id": 1259184,
+"name": "Puri",
+"lat": 19.798,
+"lon": 85.825,
+"kind": "city"
+},
+{
+"id": 1259166,
+"name": "Purnia",
+"lat": 25.779,
+"lon": 87.474,
+"kind": "city",
+"hi": "पुर्णिया"
+},
+{
+"id": 1259163,
+"name": "Puruliya",
+"lat": 23.331,
+"lon": 86.363,
+"kind": "city"
+},
+{
+"id": 1260777,
+"name": "Pālanpur",
+"lat": 24.171,
+"lon": 72.438,
+"kind": "city"
+},
+{
+"id": 1260716,
+"name": "Pāli",
+"lat": 25.773,
+"lon": 73.323,
+"kind": "city"
+},
+{
+"id": 1260482,
+"name": "Pānihāti",
+"lat": 22.691,
+"lon": 88.374,
+"kind": "city"
+},
+{
+"id": 1260173,
+"name": "Pātan",
+"lat": 23.851,
+"lon": 72.13,
+"kind": "city"
+},
+{
+"id": 1259686,
+"name": "Pīlibhīt",
+"lat": 28.631,
+"lon": 79.804,
+"kind": "city"
+},
+{
+"id": 7302845,
+"name": "Quthbullapur",
+"lat": 17.501,
+"lon": 78.458,
+"kind": "city"
+},
+{
+"id": 1259064,
+"name": "Raebareli",
+"lat": 26.231,
+"lon": 81.233,
+"kind": "city",
+"hi": "रायबरेली"
+},
+{
+"id": 1259005,
+"name": "Raigarh",
+"lat": 21.898,
+"lon": 83.397,
+"kind": "city",
+"hi": "रायगढ"
+},
+{
+"id": 1258980,
+"name": "Raipur",
+"lat": 21.233,
+"lon": 81.633,
+"kind": "city",
+"hi": "रायपुर"
+},
+{
+"id": 1258932,
+"name": "Rajamahendravaram",
+"lat": 17.005,
+"lon": 81.778,
+"kind": "city"
+},
+{
+"id": 1258916,
+"name": "Rajapalayam",
+"lat": 9.453,
+"lon": 77.553,
+"kind": "city"
+},
+{
+"id": 1255783,
+"name": "Rajpur Sonarpur",
+"lat": 22.438,
+"lon": 88.432,
+"kind": "city"
+},
+{
+"id": 8347656,
+"name": "Ramagundam",
+"lat": 18.755,
+"lon": 79.474,
+"kind": "city"
+},
+{
+"id": 1258526,
+"name": "Ranchi",
+"lat": 23.343,
+"lon": 85.309,
+"kind": "city",
+"hi": "राँची"
+},
+{
+"id": 11859303,
+"name": "Ranthambhore",
+"lat": 26.093,
+"lon": 76.41,
+"kind": "hotspot"
+},
+{
+"id": 1258393,
+"name": "Rasapūdipalem",
+"lat": 17.733,
+"lon": 83.316,
+"kind": "city"
+},
+{
+"id": 1258342,
+"name": "Ratlām",
+"lat": 23.33,
+"lon": 75.04,
+"kind": "city"
+},
+{
+"id": 13308246,
+"name": "Raurkela Industrial Township",
+"lat": 22.2,
+"lon": 84.862,
+"kind": "city"
+},
+{
+"id": 1258182,
+"name": "Rewa",
+"lat": 24.533,
+"lon": 81.292,
+"kind": "city",
+"hi": "रीवा"
+},
+{
+"id": 1258178,
+"name": "Rewāri",
+"lat": 28.199,
+"lon": 76.618,
+"kind": "city"
+},
+{
+"id": 1258109,
+"name": "Robertsonpet",
+"lat": 12.956,
+"lon": 78.275,
+"kind": "city",
+"hi": "रॉबर्टसनपेट"
+},
+{
+"id": 12069922,
+"name": "Rohini",
+"lat": 28.743,
+"lon": 77.068,
+"kind": "city"
+},
+{
+"id": 1258076,
+"name": "Rohtak",
+"lat": 28.894,
+"lon": 76.589,
+"kind": "city",
+"hi": "रोहतक"
+},
+{
+"id": 1258315,
+"name": "Rourkela",
+"lat": 22.225,
+"lon": 84.864,
+"kind": "city",
+"hi": "रुरकेला"
+},
+{
+"id": 8740322,
+"name": "Rudrapur",
+"lat": 28.98,
+"lon": 79.4,
+"kind": "city",
+"hi": "रुद्रपुर"
+},
+{
+"id": 1259012,
+"name": "Rāichūr",
+"lat": 16.205,
+"lon": 77.356,
+"kind": "city"
+},
+{
+"id": 1259009,
+"name": "Rāiganj",
+"lat": 25.613,
+"lon": 88.124,
+"kind": "city"
+},
+{
+"id": 1258831,
+"name": "Rāj-Nāndgaon",
+"lat": 21.097,
+"lon": 81.029,
+"kind": "city"
+},
+{
+"id": 1258847,
+"name": "Rājkot",
+"lat": 22.292,
+"lon": 70.793,
+"kind": "city"
+},
+{
+"id": 1258662,
+"name": "Rāmgundam",
+"lat": 18.801,
+"lon": 79.452,
+"kind": "city"
+},
+{
+"id": 1258599,
+"name": "Rāmpur",
+"lat": 28.81,
+"lon": 79.027,
+"kind": "city"
+},
+{
+"id": 10524295,
+"name": "Rāniganj",
+"lat": 17.428,
+"lon": 78.494,
+"kind": "city"
+},
+{
+"id": 1258451,
+"name": "Rānipet",
+"lat": 12.925,
+"lon": 79.333,
+"kind": "city"
+},
+{
+"id": 1258470,
+"name": "Rānīganj",
+"lat": 23.616,
+"lon": 87.131,
+"kind": "city"
+},
+{
+"id": 1257804,
+"name": "Saharsa",
+"lat": 25.875,
+"lon": 86.596,
+"kind": "city",
+"hi": "सहरसा"
+},
+{
+"id": 1257806,
+"name": "Sahāranpur",
+"lat": 29.968,
+"lon": 77.545,
+"kind": "city"
+},
+{
+"id": 1257629,
+"name": "Salem",
+"lat": 11.654,
+"lon": 78.155,
+"kind": "city",
+"hi": "सेलम"
+},
+{
+"id": 1257542,
+"name": "Sambalpur",
+"lat": 21.465,
+"lon": 83.976,
+"kind": "city",
+"hi": "संबलपुर"
+},
+{
+"id": 1257540,
+"name": "Sambhal",
+"lat": 28.585,
+"lon": 78.57,
+"kind": "city",
+"hi": "संभल"
+},
+{
+"id": 1257086,
+"name": "Sasarām",
+"lat": 24.949,
+"lon": 84.016,
+"kind": "city"
+},
+{
+"id": 1257055,
+"name": "Satara",
+"lat": 17.686,
+"lon": 73.993,
+"kind": "city"
+},
+{
+"id": 1257022,
+"name": "Satna",
+"lat": 24.577,
+"lon": 80.827,
+"kind": "city"
+},
+{
+"id": 1257845,
+"name": "Saugor",
+"lat": 23.839,
+"lon": 78.739,
+"kind": "city",
+"hi": "सागर"
+},
+{
+"id": 1256949,
+"name": "Sawai Madhopur",
+"lat": 26.023,
+"lon": 76.344,
+"kind": "city",
+"hi": "सवाईमाधोपुर"
+},
+{
+"id": 1256922,
+"name": "Secunderabad",
+"lat": 17.504,
+"lon": 78.543,
+"kind": "city",
+"hi": "सिकंदराबाद"
+},
+{
+"id": 7302856,
+"name": "Serilingampalle",
+"lat": 17.493,
+"lon": 78.302,
+"kind": "city"
+},
+{
+"id": 12501195,
+"name": "Shahuwadi",
+"lat": 16.91,
+"lon": 73.947,
+"kind": "city"
+},
+{
+"id": 1256523,
+"name": "Shillong",
+"lat": 25.569,
+"lon": 91.883,
+"kind": "city",
+"hi": "शिलाँग"
+},
+{
+"id": 1256237,
+"name": "Shimla",
+"lat": 31.104,
+"lon": 77.167,
+"kind": "city",
+"hi": "शिमला"
+},
+{
+"id": 6943660,
+"name": "Shivaji Nagar",
+"lat": 18.53,
+"lon": 73.853,
+"kind": "city"
+},
+{
+"id": 1256515,
+"name": "Shivamogga",
+"lat": 13.932,
+"lon": 75.568,
+"kind": "city",
+"hi": "शिमोगा"
+},
+{
+"id": 1256451,
+"name": "Shivpuri",
+"lat": 25.424,
+"lon": 77.662,
+"kind": "city",
+"hi": "शिवपुरी"
+},
+{
+"id": 1256436,
+"name": "Sholapur",
+"lat": 17.672,
+"lon": 75.91,
+"kind": "city",
+"hi": "सोलापूर"
+},
+{
+"id": 1256422,
+"name": "Shrīrāmpur",
+"lat": 22.753,
+"lon": 88.342,
+"kind": "city"
+},
+{
+"id": 1256409,
+"name": "Shyamnagar",
+"lat": 22.833,
+"lon": 88.367,
+"kind": "city"
+},
+{
+"id": 1256728,
+"name": "Shāhjānpur",
+"lat": 27.882,
+"lon": 79.909,
+"kind": "city"
+},
+{
+"id": 1256639,
+"name": "Shāntipur",
+"lat": 23.247,
+"lon": 88.433,
+"kind": "city"
+},
+{
+"id": 1256287,
+"name": "Silchar",
+"lat": 24.827,
+"lon": 92.798,
+"kind": "city",
+"hi": "सिलचर"
+},
+{
+"id": 1256525,
+"name": "Siliguri",
+"lat": 26.71,
+"lon": 88.429,
+"kind": "city",
+"hi": "सिलीगुड़ी"
+},
+{
+"id": 7279754,
+"name": "Singrauli",
+"lat": 24.2,
+"lon": 82.675,
+"kind": "city",
+"hi": "सिंगरौली"
+},
+{
+"id": 1256052,
+"name": "Sirsa",
+"lat": 29.535,
+"lon": 75.029,
+"kind": "city",
+"hi": "सिरसा"
+},
+{
+"id": 1255947,
+"name": "Sivakasi",
+"lat": 9.45,
+"lon": 77.798,
+"kind": "city",
+"hi": "चिवकाचि"
+},
+{
+"id": 1255927,
+"name": "Siwān",
+"lat": 26.221,
+"lon": 84.356,
+"kind": "city"
+},
+{
+"id": 1255744,
+"name": "Sonīpat",
+"lat": 28.995,
+"lon": 77.019,
+"kind": "city"
+},
+{
+"id": 1255716,
+"name": "Sopāra",
+"lat": 19.416,
+"lon": 72.801,
+"kind": "city"
+},
+{
+"id": 1255659,
+"name": "Spiti River",
+"lat": 31.805,
+"lon": 78.642,
+"kind": "hotspot"
+},
+{
+"id": 1271685,
+"name": "Sri Ganganagar",
+"lat": 29.92,
+"lon": 73.875,
+"kind": "city"
+},
+{
+"id": 1255647,
+"name": "Srikakulam",
+"lat": 18.299,
+"lon": 83.898,
+"kind": "city",
+"hi": "श्रीकाकुलम"
+},
+{
+"id": 1255634,
+"name": "Srinagar",
+"lat": 34.086,
+"lon": 74.806,
+"kind": "city",
+"hi": "श्रीनगर"
+},
+{
+"id": 13157013,
+"name": "Sultan Pur Majra",
+"lat": 28.69,
+"lon": 77.076,
+"kind": "city"
+},
+{
+"id": -2,
+"name": "Sultanpur National Park",
+"lat": 28.46,
+"lon": 76.89,
+"kind": "hotspot"
+},
+{
+"id": -10,
+"name": "Sundarbans",
+"lat": 21.95,
+"lon": 89.18,
+"kind": "hotspot"
+},
+{
+"id": 1255364,
+"name": "Surat",
+"lat": 21.196,
+"lon": 72.83,
+"kind": "city",
+"hi": "सुरत"
+},
+{
+"id": 1255349,
+"name": "Surendranagar",
+"lat": 22.727,
+"lon": 71.649,
+"kind": "city"
+},
+{
+"id": 1257416,
+"name": "Sāngli",
+"lat": 16.854,
+"lon": 74.564,
+"kind": "city"
+},
+{
+"id": 1256320,
+"name": "Sīkar",
+"lat": 27.612,
+"lon": 75.14,
+"kind": "city"
+},
+{
+"id": 1255969,
+"name": "Sītāpur",
+"lat": 27.562,
+"lon": 80.683,
+"kind": "city"
+},
+{
+"id": 1255560,
+"name": "Sūjāngarh",
+"lat": 27.7,
+"lon": 74.467,
+"kind": "city"
+},
+{
+"id": 1255062,
+"name": "Tambaram",
+"lat": 12.925,
+"lon": 80.127,
+"kind": "city",
+"hi": "तांबरम"
+},
+{
+"id": 1254649,
+"name": "Thanjavur",
+"lat": 10.785,
+"lon": 79.139,
+"kind": "city",
+"hi": "तंजावुर"
+},
+{
+"id": 1254619,
+"name": "Thattakād",
+"lat": 10.126,
+"lon": 76.685,
+"kind": "hotspot"
+},
+{
+"id": 1254757,
+"name": "Thenali",
+"lat": 16.243,
+"lon": 80.64,
+"kind": "city"
+},
+{
+"id": 1254163,
+"name": "Thiruvananthapuram",
+"lat": 8.486,
+"lon": 76.949,
+"kind": "city",
+"hi": "तिरुवनंतपुरम"
+},
+{
+"id": 8629640,
+"name": "Thoothukudi",
+"lat": 8.767,
+"lon": 78.134,
+"kind": "city",
+"hi": "तूतुकुडि"
+},
+{
+"id": 1254187,
+"name": "Thrissur",
+"lat": 10.517,
+"lon": 76.217,
+"kind": "city"
+},
+{
+"id": 1254661,
+"name": "Thāne",
+"lat": 19.197,
+"lon": 72.964,
+"kind": "city",
+"hi": "ठाणे"
+},
+{
+"id": 1254657,
+"name": "Thānesar",
+"lat": 29.973,
+"lon": 76.832,
+"kind": "city"
+},
+{
+"id": 1254388,
+"name": "Tiruchirappalli",
+"lat": 10.816,
+"lon": 78.697,
+"kind": "city",
+"hi": "तिरुचिरापल्ली"
+},
+{
+"id": 1254361,
+"name": "Tirunelveli",
+"lat": 8.727,
+"lon": 77.684,
+"kind": "city",
+"hi": "तिरुनलवेली"
+},
+{
+"id": 1254360,
+"name": "Tirupati",
+"lat": 13.636,
+"lon": 79.42,
+"kind": "city",
+"hi": "तिरुपति"
+},
+{
+"id": 1254348,
+"name": "Tiruppur",
+"lat": 11.115,
+"lon": 77.355,
+"kind": "city",
+"hi": "तिरुपुर"
+},
+{
+"id": 1254327,
+"name": "Tiruvannamalai",
+"lat": 12.227,
+"lon": 79.075,
+"kind": "city"
+},
+{
+"id": 1254320,
+"name": "Tiruvottiyūr",
+"lat": 13.158,
+"lon": 80.302,
+"kind": "city"
+},
+{
+"id": 1254309,
+"name": "Titāgarh",
+"lat": 22.743,
+"lon": 88.373,
+"kind": "city"
+},
+{
+"id": 1254241,
+"name": "Tonk",
+"lat": 26.166,
+"lon": 75.788,
+"kind": "city",
+"hi": "टोंक"
+},
+{
+"id": 1254089,
+"name": "Tumkūr",
+"lat": 13.341,
+"lon": 77.102,
+"kind": "city"
+},
+{
+"id": 1253986,
+"name": "Udaipur",
+"lat": 24.586,
+"lon": 73.713,
+"kind": "city",
+"hi": "उदयपुर"
+},
+{
+"id": 1253952,
+"name": "Udupi",
+"lat": 13.335,
+"lon": 74.746,
+"kind": "city",
+"hi": "उडुपी"
+},
+{
+"id": 1253914,
+"name": "Ujjain",
+"lat": 23.182,
+"lon": 75.776,
+"kind": "city",
+"hi": "उज्जैन"
+},
+{
+"id": 1253894,
+"name": "Ulhasnagar",
+"lat": 19.217,
+"lon": 73.15,
+"kind": "city",
+"hi": "उल्हासनगर"
+},
+{
+"id": 1253880,
+"name": "Uluberiya",
+"lat": 22.476,
+"lon": 88.099,
+"kind": "city"
+},
+{
+"id": 1253747,
+"name": "Unnāo",
+"lat": 26.547,
+"lon": 80.488,
+"kind": "city"
+},
+{
+"id": 1253573,
+"name": "Vadodara",
+"lat": 22.299,
+"lon": 73.208,
+"kind": "city",
+"hi": "वडोदरा"
+},
+{
+"id": 1253468,
+"name": "Valsād",
+"lat": 20.61,
+"lon": 72.934,
+"kind": "city"
+},
+{
+"id": 7279741,
+"name": "Vapi",
+"lat": 20.372,
+"lon": 72.905,
+"kind": "city",
+"hi": "वापि"
+},
+{
+"id": 1253405,
+"name": "Varanasi",
+"lat": 25.317,
+"lon": 83.01,
+"kind": "city",
+"hi": "काशी"
+},
+{
+"id": -6,
+"name": "Vedanthangal",
+"lat": 12.54,
+"lon": 79.85,
+"kind": "hotspot"
+},
+{
+"id": 1253315,
+"name": "Vejalpur",
+"lat": 22.69,
+"lon": 73.563,
+"kind": "city"
+},
+{
+"id": 1253286,
+"name": "Vellore",
+"lat": 12.918,
+"lon": 79.133,
+"kind": "city",
+"hi": "भेल्लोर"
+},
+{
+"id": 1253237,
+"name": "Verāval",
+"lat": 20.908,
+"lon": 70.368,
+"kind": "city"
+},
+{
+"id": 1253200,
+"name": "Vidisha",
+"lat": 23.526,
+"lon": 77.811,
+"kind": "city",
+"hi": "विदिशा"
+},
+{
+"id": 1275701,
+"name": "Vijayapura",
+"lat": 16.824,
+"lon": 75.715,
+"kind": "city",
+"hi": "बीजापुर"
+},
+{
+"id": 1253184,
+"name": "Vijayawada",
+"lat": 16.507,
+"lon": 80.647,
+"kind": "city",
+"hi": "विजयवाडा"
+},
+{
+"id": 1253133,
+"name": "Virār",
+"lat": 19.456,
+"lon": 72.811,
+"kind": "city"
+},
+{
+"id": 1253102,
+"name": "Visakhapatnam",
+"lat": 17.68,
+"lon": 83.202,
+"kind": "city",
+"hi": "विशाखपट्टणम्"
+},
+{
+"id": 1253084,
+"name": "Vizianagaram",
+"lat": 18.117,
+"lon": 83.411,
+"kind": "city",
+"hi": "विजयनगरम"
+},
+{
+"id": 1252948,
+"name": "Warangal",
+"lat": 18.0,
+"lon": 79.583,
+"kind": "city",
+"hi": "वरंगल"
+},
+{
+"id": 1252830,
+"name": "Wular Lake",
+"lat": 34.363,
+"lon": 74.563,
+"kind": "hotspot"
+},
+{
+"id": 1252797,
+"name": "Yamuna Nagar",
+"lat": 30.128,
+"lon": 77.284,
+"kind": "city"
+},
+{
+"id": 1252770,
+"name": "Yavatmāl",
+"lat": 20.393,
+"lon": 78.132,
+"kind": "city"
+},
+{
+"id": 1278314,
+"name": "Āsansol",
+"lat": 23.683,
+"lon": 86.983,
+"kind": "city",
+"hi": "आसनसोल"
+}
+]
