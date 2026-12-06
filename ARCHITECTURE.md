@@ -539,6 +539,10 @@ Only migrant species from `migrants.csv` are counted. Sensitive or EN/CR species
 6. Write PNG with `pillow` (`optimize=True`). Expected sizes: ~60 KB (`R25`), ~90 KB (`G1`).
 7. Write `meta.json`, upload, update manifest.
 
+**Source longitude origin:** NOAA GFS GRIB2 starts at 0°E but ECMWF open data starts at **180°E**. `process/grib.py` reads the first-point longitude of every message and rolls the array to a canonical origin (column 0 = 0°E) before step 2. Skipping this shifts ECMWF wind by 180°; a test covers both origins.
+
+**G1 coarsening:** G1 takes every 4th native grid point (exact model values on whole degrees) instead of a 4 × 4 block mean, which would give 180 rows, not the 181 G1 defines.
+
 **Precision:** 8-bit gives steps of about 0.2–0.3 m/s for typical ranges, which is invisible in particle motion. If spike `S1` shows banding, switch to two 8-bit channels per component (16-bit) — the meta gets `"encoding": "rg16"`.
 
 ### 9.2 Frame count and storage
