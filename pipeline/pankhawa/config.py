@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     public_base_url: str = "https://data.pankhawa.org"
 
     ebird_api_key: str = ""
+    backup_repos: str = ""  # comma-separated restic repository URLs
     reference_override: str = ""  # REFERENCE_OVERRIDE; default <base_dir>/app/data/reference
     r2_account_id: str = ""
     r2_access_key_id: str = ""

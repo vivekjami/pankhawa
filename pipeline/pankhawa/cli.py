@@ -117,6 +117,28 @@ def sightings(dry_run: bool = DryRun) -> None:
 
 
 @app.command()
+def backup(dry_run: bool = DryRun) -> None:
+    """Weekly restic snapshot of state.db and the env file to two repositories (A§15)."""
+    from pathlib import Path
+
+    from pankhawa import backup as backup_mod
+
+    settings = get_settings()
+    state = open_state(settings)
+
+    def job(ctx: JobContext) -> dict[str, Any]:
+        repos = [r.strip() for r in settings.backup_repos.split(",") if r.strip()]
+        if dry_run:
+            typer.echo(f"would back up to {len(repos)} repositories")
+            return {"dryRun": True}
+        return backup_mod.run_backup(
+            settings.state_db, ctx.work_dir, repos, [Path("/etc/pankhawa/env")]
+        )
+
+    run_job("backup", job, settings, state, None, dry_run=dry_run, updates_manifest=False)
+
+
+@app.command()
 def retention(dry_run: bool = DryRun) -> None:
     """Delete expired files from R2 and the VM (ARCHITECTURE §7.5)."""
     settings = get_settings()
