@@ -43,9 +43,10 @@ FILES = {
 
 def test_cache_control_rules() -> None:
     assert r2.cache_control("v1/manifest.json") == "public, max-age=60, stale-while-revalidate=300"
-    for k in ("v1/skill/index.json", "v1/tracks/index.json", "v1/species/index.json"):
-        assert r2.cache_control(k) == "public, max-age=3600"
-    for k in ("v1/wind/x/meta.json", "tiles/southasia.pmtiles", "v1/sightings/2026-12-05.json"):
+    hourly = ("v1/skill/index.json", "v1/tracks/index.json", "v1/sightings/2026-12-05.json")
+    for k in hourly:
+        assert r2.cache_control(k) == "public, max-age=3600" and not r2.is_immutable(k)
+    for k in ("v1/wind/x/meta.json", "tiles/southasia.pmtiles", "v1/outlook/r/night1.png"):
         assert r2.cache_control(k) == "public, max-age=31536000, immutable"
 
 

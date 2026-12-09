@@ -45,10 +45,14 @@ class ImmutableChangedError(RuntimeError):
     """An immutable path already published with different content."""
 
 
+# Daily files that a later run the same day may replace (sightings run twice a day).
+REPLACEABLE_PREFIXES = ("v1/sightings/",)
+
+
 def cache_control(key: str) -> str:
     if key == MANIFEST_KEY:
         return CACHE_MANIFEST
-    if key in HOURLY_KEYS:
+    if key in HOURLY_KEYS or key.startswith(REPLACEABLE_PREFIXES):
         return CACHE_INDEX
     return CACHE_IMMUTABLE
 
