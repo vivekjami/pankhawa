@@ -386,7 +386,8 @@ Failures never delete or overwrite good published data.
 | --- | --- | --- |
 | Raw GRIB2 | VM | 3 days |
 | Wind frames | R2 | 33 days (30-day scrubber + margin), then deleted |
-| Outlook grids and reasons | R2 | Forever (small; used for the skill page) |
+| Outlook nights and meta | R2 | Forever (about 22 KB a run; used for the skill page) |
+| Outlook reasons tiles | R2 | 7 days, except the run the site shows (about 1.3 MB a run) |
 | Sightings files | R2 | 400 days |
 | Run reports | R2 | 90 days |
 | eBird Parquet, ERA5 Zarr | VM | Forever (rebuildable, but slow) |

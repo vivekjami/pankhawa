@@ -175,9 +175,12 @@ def retention(dry_run: bool = DryRun) -> None:
             )
         r2_doomed: list[str] = []
         if client is not None:
-            r2_doomed = retention_mod.plan_r2(
-                retention_mod.list_r2_keys(client, settings.r2_bucket), now, protected
-            )
+            keys = retention_mod.list_r2_keys(client, settings.r2_bucket)
+            # the outlook the site shows keeps its reasons tiles, however old
+            run = m.get("outlook", {}).get("latestRun") if manifest.exists() else None
+            if run:
+                protected |= {k for k in keys if k.startswith(f"v1/outlook/{run}/")}
+            r2_doomed = retention_mod.plan_r2(keys, now, protected)
         local_doomed = retention_mod.plan_local(settings.base_dir_path, now)
         for k in r2_doomed:
             typer.echo(f"r2 delete {k}")

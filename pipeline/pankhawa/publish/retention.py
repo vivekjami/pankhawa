@@ -3,6 +3,7 @@
 | Data                        | Where | Kept for                   |
 | Wind frames (+ run meta)    | R2    | 33 days                    |
 | Sightings files             | R2    | 400 days                   |
+| Outlook reasons tiles       | R2    | 7 days (nights + meta kept) |
 | Run reports                 | R2    | 90 days                    |
 | Raw GRIB2 etc.              | VM    | 3 days (``raw/``)          |
 | Work dirs of failed runs    | VM    | 7 days (``work/``)         |
@@ -26,12 +27,16 @@ from pankhawa.state import State
 WIND_DAYS = 33
 SIGHTINGS_DAYS = 400
 REPORT_DAYS = 90
+OUTLOOK_REASONS_DAYS = 7  # the tap-for-why tiles; 98 % of an outlook run's bytes
 RAW_DAYS = 3
 WORK_DAYS = 7
 
 _WIND_FRAME = re.compile(r"^v1/wind/(?P<run>[^/]+)/(?:r25|g1)/[^/]+/(?P<valid>\d{8}T\d{2}Z)\.png$")
 _WIND_META = re.compile(r"^v1/wind/(?P<run>[^/]+)/meta\.json$")
 _SIGHTINGS = re.compile(r"^v1/sightings/(?P<date>\d{4}-\d{2}-\d{2})\.json$")
+_OUTLOOK_REASONS = re.compile(
+    r"^v1/outlook/(?P<run>[a-z]+-(?P<base>\d{8}T\d{2}Z))/reasons/[^/]+\.json$"
+)
 _REPORT = re.compile(r"^runs/[^/]+/[a-z0-9-]+-(?P<ts>\d{8}T\d{6}Z)(?:-\d+)?\.json$")
 
 
@@ -43,6 +48,7 @@ def plan_r2(
     wind_cut = now - timedelta(days=WIND_DAYS)
     sight_cut = (now - timedelta(days=SIGHTINGS_DAYS)).date()
     report_cut = now - timedelta(days=REPORT_DAYS)
+    reasons_cut = now - timedelta(days=OUTLOOK_REASONS_DAYS)
 
     doomed: set[str] = set()
     frames_by_run: dict[str, list[str]] = {}
@@ -57,6 +63,10 @@ def plan_r2(
             metas[m["run"]] = key
         elif m := _SIGHTINGS.match(key):
             if datetime.strptime(m["date"], "%Y-%m-%d").date() < sight_cut:
+                doomed.add(key)
+        elif m := _OUTLOOK_REASONS.match(key):
+            base = datetime.strptime(m["base"], "%Y%m%dT%HZ").replace(tzinfo=UTC)
+            if base < reasons_cut:
                 doomed.add(key)
         elif m := _REPORT.match(key):
             ts = datetime.strptime(m["ts"], "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
