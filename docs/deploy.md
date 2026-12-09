@@ -14,11 +14,11 @@ Vercel stands in for Cloudflare Pages (ARCHITECTURE §4.2). Nothing in the app d
 
 ## Stage 1: the website on Vercel, with sample data
 
-`vercel.json` (repo root) builds with `pnpm --filter web build:demo`, which runs `vite build` and then copies `data/sample` into the output at `/sample`. Output directory: `apps/web/build`.
+`apps/web/vercel.json` builds with `pnpm build:demo`, which runs `vite build` and then copies `data/sample` into the output at `/sample`. Output directory: `build` (inside `apps/web`).
 
 1. Sign in at <https://vercel.com> with your GitHub account (Hobby plan, free, non-commercial).
 2. **Add New → Project**, pick the `vivekjami/pankhawa` repository, **Import**.
-3. Leave **Root Directory** as the repository root and **Framework Preset** as *Other*. `vercel.json` sets the install command, build command and output directory, so leave those fields empty.
+3. Set **Root Directory** to `apps/web` and **Framework Preset** to *Other*. Keep *Include files outside the root directory in the Build Step* on (the default): the build reads `data/sample` and the workspace lockfile. If Vercel suggests a multi-service setup, decline it: the pipeline is a scheduled job, not a web service. `apps/web/vercel.json` sets the install command, build command and output directory, so leave those fields empty.
 4. No environment variables are needed for this stage. **Deploy**.
 5. Name the project `pankhawa` so the address is `https://pankhawa.vercel.app`. If that name is taken, note the address Vercel gives you: stage 2 needs it.
 
