@@ -17,8 +17,6 @@ from typing import Any
 
 from pankhawa.grids import S05
 
-TOP_N = 3
-
 
 @dataclass(frozen=True)
 class Migrant:
@@ -83,7 +81,7 @@ def build_sightings(
             (c for c in species if not migrants[c].hidden),
             key=lambda c: (-species[c], -birds[cell][c], c),
         )
-        top = named[:TOP_N]
+        top = named  # every species that may be named, best-reported first
         shown.update(top)
         cells.append({"id": cell, "species": len(species), "top": top})
     # the eBird taxonomy's own common name for each named species (the list's name as fallback)

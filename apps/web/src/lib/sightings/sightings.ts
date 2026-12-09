@@ -41,8 +41,13 @@ export function toGeoJSON(s: Sightings): CellFeatureCollection {
 	};
 }
 
-export async function loadSightings(base: string, date: string): Promise<Sightings> {
-	const res = await fetch(`${base}/v1/sightings/${date}.json`);
+/**
+ * A day's sightings file is replaced when a later run the same day finds more, so the request
+ * carries the manifest's `generatedAt`: a new manifest means a fresh fetch, never a stale copy.
+ */
+export async function loadSightings(base: string, date: string, version = ''): Promise<Sightings> {
+	const q = version ? `?v=${encodeURIComponent(version)}` : '';
+	const res = await fetch(`${base}/v1/sightings/${date}.json${q}`);
 	if (!res.ok) throw new Error(`sightings ${date}: HTTP ${res.status}`);
 	return (await res.json()) as Sightings;
 }

@@ -52,6 +52,14 @@
 
 	type WindRow = { level: string; kmh: number; from: string; to: number; tail: number | null };
 	let wind = $state<WindRow[] | null>(null);
+	const SHOW_BIRDS = 8;
+	let allBirds = $state(false);
+	// a new place starts with the short list again
+	$effect(() => {
+		void place.lat;
+		void place.lon;
+		allBirds = false;
+	});
 	const wording = $derived(outlookWording(manifestState.manifest?.outlook?.modelVersion));
 	let nights = $state<{ night: string; rating: string | null; intensity: number }[]>([]);
 	let reasons = $state<{ text: string; up: boolean }[]>([]);
@@ -193,8 +201,22 @@
 			<p><b class="amber">{birds.species}</b> migrant species seen in the last week.</p>
 			{#if birds.top.length}
 				<ul class="chips">
-					{#each birds.top as code (code)}<li>{birds.names[code] ?? speciesName(code)}</li>{/each}
+					{#each allBirds ? birds.top : birds.top.slice(0, SHOW_BIRDS) as code (code)}
+						<li>{birds.names[code] ?? speciesName(code)}</li>
+					{/each}
 				</ul>
+				{#if birds.top.length > SHOW_BIRDS}
+					<button class="more" onclick={() => (allBirds = !allBirds)}>
+						{allBirds ? 'Show fewer' : `Show all ${birds.top.length}`}
+					</button>
+				{/if}
+			{/if}
+			{#if birds.species > birds.top.length}
+				<p class="dim note">
+					{birds.species - birds.top.length} sensitive or threatened
+					{birds.species - birds.top.length === 1 ? 'species is' : 'species are'} counted but not named,
+					to protect them.
+				</p>
 			{/if}
 		{:else}
 			<p class="dim">No recent sightings near here.</p>
@@ -424,6 +446,17 @@
 		flex-wrap: wrap;
 		gap: 0.3rem;
 		margin-top: 0.5rem;
+	}
+	.more {
+		margin-top: 0.45rem;
+		padding: 0.2rem 0;
+		background: none;
+		border: 0;
+		color: #ffd29a;
+		font: inherit;
+		font-size: 0.76rem;
+		text-decoration: underline;
+		cursor: pointer;
 	}
 	.chips li {
 		padding: 0.2rem 0.55rem;
