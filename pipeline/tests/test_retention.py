@@ -123,3 +123,16 @@ def test_list_and_delete_r2_and_ledger() -> None:
 def test_suffixed_report_ids_expire_too() -> None:
     k = "runs/wind/wind-20260801T000000Z-2.json"
     assert rt.plan_r2([k], NOW) == [k]
+
+
+def test_outlook_reasons_go_after_7_days_but_nights_stay() -> None:
+    now = datetime(2026, 12, 20, tzinfo=UTC)
+    old, new = "ifs-20261210T00Z", "ifs-20261218T00Z"
+    keys = [
+        f"v1/outlook/{old}/reasons/15_70.json",
+        f"v1/outlook/{old}/night1.png",
+        f"v1/outlook/{old}/meta.json",
+        f"v1/outlook/{new}/reasons/15_70.json",
+    ]
+    assert rt.plan_r2(keys, now) == [f"v1/outlook/{old}/reasons/15_70.json"]
+    assert rt.plan_r2(keys, now, frozenset(keys)) == []
