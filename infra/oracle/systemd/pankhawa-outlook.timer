@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule for Pankhawa outlook job
+
+[Timer]
+# 00/12 UTC runs are complete about 7-8 h after base time; the job is a no-op until a new one is.
+OnCalendar=*:15,45
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

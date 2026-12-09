@@ -102,8 +102,34 @@ const REASONS: Record<string, string> = {
 	clear_sky: 'Clear skies',
 	rain_night: 'Rain overnight',
 	after_front: 'Just after a weather front',
-	backlog: 'Birds held back by bad weather are ready to go'
+	backlog: 'Birds held back by bad weather are ready to go',
+	light_winds: 'Light winds aloft',
+	strong_winds_p850: 'Strong winds at 1.5 km',
+	cloudy: 'Heavy cloud'
 };
+
+/**
+ * How to name the outlook. Model versions 0.x are weather rules (ADR-013): they score how good
+ * the night's weather is for migrating birds, not how many birds will move. 1.x and later are
+ * the trained model (ARCHITECTURE §10).
+ */
+export function outlookWording(modelVersion: string | undefined): {
+	title: string;
+	sub: string;
+	note: string;
+} {
+	if (!modelVersion || /^outlook-v0\./.test(modelVersion))
+		return {
+			title: 'Flying conditions',
+			sub: 'Night weather for migrants',
+			note: 'Scored from the forecast: tailwind, rain and cloud. Not a bird count.'
+		};
+	return {
+		title: 'Migration outlook',
+		sub: 'Migration forecast',
+		note: 'Predicted from the forecast and years of eBird checklists.'
+	};
+}
 export function reasonText(key: string): string {
 	return REASONS[key] ?? key.replace(/_/g, ' ');
 }

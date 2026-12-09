@@ -283,7 +283,7 @@
 	<div class="search-slot">
 		<PlaceSearch onpick={pickPlace} />
 	</div>
-	<LayerPanel />
+	<LayerPanel hasTracks={tracks.length > 0} />
 	{#if place}
 		<PlaceCard {place} {controller} {outlook} {sightings} onclose={closePlace} />
 	{/if}

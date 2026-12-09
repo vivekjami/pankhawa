@@ -6,7 +6,7 @@ set -euo pipefail
 
 APP=/srv/pankhawa/app
 # Timers to enable. Add `backup` and `doctor` when P1-OPS-01 / P1-OPS-02 land.
-TIMERS="${TIMERS:-wind sightings retention}"
+TIMERS="${TIMERS:-wind outlook sightings retention}"
 
 sudo -u pankhawa git -C "$APP" pull --ff-only
 (cd "$APP/pipeline" && sudo -u pankhawa /usr/local/bin/uv sync --frozen)

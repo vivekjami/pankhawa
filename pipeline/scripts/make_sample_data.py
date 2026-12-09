@@ -225,14 +225,14 @@ def write_outlook(out: Path, run_id: str) -> None:
 def write_misc(out: Path) -> None:
     """SYNTHETIC sightings (0.5 degree cells, no sensitive species) and empty indexes."""
     cells = [
-        ("+27.00+077.50", 31, ["barhea", "demcra", "rosste"]),
+        ("+27.00+077.50", 31, ["bahgoo", "demcra1", "rossta2"]),
         ("+19.50+085.50", 44, ["ruff", "comsan", "gargan"]),
-        ("+23.50+069.50", 52, ["demcra", "grefla2", "norpin"]),
+        ("+23.50+069.50", 52, ["demcra1", "grefla3", "norpin"]),
         ("+22.50+072.00", 38, ["gargan", "norpin", "ruff"]),
-        ("+19.50+073.50", 14, ["barhea", "demcra", "rosste"]),
+        ("+19.50+073.50", 14, ["bahgoo", "demcra1", "rossta2"]),
         ("+26.00+093.50", 9, ["amufal1"]),
         ("+13.00+080.00", 17, ["comsan", "ruff"]),
-        ("+11.00+079.50", 22, ["grefla2", "comsan", "ruff"]),
+        ("+11.00+079.50", 22, ["grefla3", "comsan", "ruff"]),
     ]
     s = {
         "date": "2026-12-05",

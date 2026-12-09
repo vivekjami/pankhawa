@@ -26,6 +26,8 @@
 	});
 	const utcTime = fmt({ timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false });
 	const tickDay = fmt({ timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric' });
+	const tickDate = fmt({ timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' });
+	const MAX_LABELS = 8;
 
 	const nowMs = $derived(manifestState.isSample ? max : Date.now());
 	const isForecast = $derived(timeState.ms > nowMs + HOUR);
@@ -43,14 +45,22 @@
 		return `linear-gradient(90deg, ${stops.join(', ')})`;
 	});
 
-	/** A tick for each IST midnight. */
+	/**
+	 * A tick for each IST midnight. With weeks of history only every few days is labelled
+	 * (counting back from the newest, so the days around now always have one).
+	 */
 	const days = $derived.by(() => {
-		const out: { ms: number; label: string }[] = [];
-		if (!frames.length) return out;
+		const ticks: number[] = [];
+		if (!frames.length) return [];
 		const off = 5.5 * HOUR;
 		let t = Math.ceil((min + off) / (24 * HOUR)) * 24 * HOUR - off;
-		for (; t <= max; t += 24 * HOUR) out.push({ ms: t, label: tickDay.format(t) });
-		return out;
+		for (; t <= max; t += 24 * HOUR) ticks.push(t);
+		const stride = Math.ceil(ticks.length / MAX_LABELS);
+		const f = stride > 1 ? tickDate : tickDay;
+		return ticks.map((ms, i) => ({
+			ms,
+			label: (ticks.length - 1 - i) % stride === 0 ? f.format(ms) : ''
+		}));
 	});
 
 	/** Outlook nights (18:00 to 06:00 IST), where they overlap the track. */

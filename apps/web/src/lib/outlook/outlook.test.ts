@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OutlookMeta } from '$lib/data/types';
-import { decodeOutlook, nightFor, outlookAt, reasonText } from './outlook';
+import { decodeOutlook, nightFor, outlookAt, outlookWording, reasonText } from './outlook';
 
 const meta: OutlookMeta = {
 	run: 'gfs-20261206T00Z',
@@ -52,5 +52,13 @@ describe('outlook', () => {
 	it('words reasons, falling back to the key', () => {
 		expect(reasonText('clear_sky')).toBe('Clear skies');
 		expect(reasonText('new_reason')).toBe('new reason');
+	});
+});
+
+describe('outlookWording', () => {
+	it('calls weather-rule versions flying conditions and trained ones an outlook', () => {
+		expect(outlookWording('outlook-v0.1.0').title).toBe('Flying conditions');
+		expect(outlookWording(undefined).title).toBe('Flying conditions');
+		expect(outlookWording('outlook-v1.2.0').title).toBe('Migration outlook');
 	});
 });

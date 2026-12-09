@@ -75,3 +75,28 @@ def read_wind(path: Path) -> WindFields:
         if required not in fields:
             raise GribLayoutError(f"{path.name}: missing u/v for {required}")
     return fields
+
+
+# Surface fields the weather-rules outlook reads (``process/conditions.py``), by shortName.
+SURFACE_FIELDS = ("tp", "tcc", "msl", "lsm")
+
+
+def read_fields(path: Path) -> dict[str, Array]:
+    """Canonical 2-D fields for the outlook: ``u850``, ``v850`` and :data:`SURFACE_FIELDS`.
+
+    Fields missing from the file are left out; the caller decides which ones it needs.
+    """
+    out: dict[str, Array] = {}
+    with path.open("rb") as f:
+        while (h := eccodes.codes_grib_new_from_file(f)) is not None:
+            try:
+                name = str(eccodes.codes_get(h, "shortName"))
+                type_of_level = str(eccodes.codes_get(h, "typeOfLevel"))
+                level = int(eccodes.codes_get(h, "level"))
+                if name in ("u", "v") and type_of_level == "isobaricInhPa" and level == 850:
+                    out[f"{name}850"] = _canonical_field(h)
+                elif name in SURFACE_FIELDS and type_of_level != "isobaricInhPa":
+                    out[name] = _canonical_field(h)
+            finally:
+                eccodes.codes_release(h)
+    return out

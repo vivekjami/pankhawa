@@ -55,12 +55,12 @@ test('searching a city opens its place card with wind, sunset and birds', async 
 	await expect(page.getByText('Sunset')).toHaveCount(0);
 });
 
-test('shows the migration outlook and the wind colour field', async ({ page }) => {
+test('shows the outlook (flying conditions) and the wind colour field', async ({ page }) => {
 	await page.waitForFunction(() => {
 		const m = (window as unknown as Win).__map;
 		return !!m?.getLayer('outlook') && !!m?.getLayer('wind-heat');
 	});
-	const outlook = page.getByRole('button', { name: /Outlook/ });
+	const outlook = page.getByRole('button', { name: /Flying conditions|Outlook/ });
 	await expect(outlook).toHaveAttribute('aria-pressed', 'true');
 });
 
