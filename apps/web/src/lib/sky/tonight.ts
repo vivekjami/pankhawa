@@ -64,12 +64,15 @@ export function tonight(lat: number, lon: number, day: Date): Tonight {
 	return { sunset, at, moon: moonPhaseName(m.phase), moonPct: Math.round(m.fraction * 100) };
 }
 
-/** Distinct migrant species in the sighting cell containing (lat, lon), plus the nearest few neighbours. */
+/**
+ * Distinct migrant species in the sighting cell containing (lat, lon), or the nearest cell within
+ * 1 degree. `names` are eBird's own common names for the named species, when the file has them.
+ */
 export function nearbyMigrants(
 	s: Sightings,
 	lat: number,
 	lon: number
-): { species: number; top: string[] } | null {
+): { species: number; top: string[]; names: Record<string, string> } | null {
 	const id = cellId(S05, lat, lon);
 	if (!id) return null;
 	const [clat, clon] = parseCellId(id);
@@ -79,5 +82,5 @@ export function nearbyMigrants(
 		const d = Math.hypot(a - clat, b - clon);
 		if (d <= 1.0 && (!best || d < best.d)) best = { d, species: c.species, top: c.top };
 	}
-	return best && { species: best.species, top: best.top };
+	return best && { species: best.species, top: best.top, names: s.names ?? {} };
 }

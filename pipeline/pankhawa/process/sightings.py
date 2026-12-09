@@ -60,6 +60,7 @@ def build_sightings(
 ) -> dict[str, Any]:
     seen: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     birds: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    ebird_names: dict[str, str] = {}
     for o in observations:
         code = o.get("speciesCode")
         if code not in migrants or not usable(o):
@@ -68,10 +69,13 @@ def build_sightings(
         if cell is None:
             continue
         seen[cell][str(code)] += 1
+        if isinstance(o.get("comName"), str) and o["comName"].strip():
+            ebird_names[str(code)] = o["comName"].strip()
         n = o.get("howMany")
         birds[cell][str(code)] += n if isinstance(n, int) and n > 0 else 1
 
-    cells = []
+    cells: list[dict[str, Any]] = []
+    shown: set[str] = set()
     for cell in sorted(seen):
         species = seen[cell]
         # most reports first, then the bigger flock, then the code (stable output)
@@ -79,5 +83,15 @@ def build_sightings(
             (c for c in species if not migrants[c].hidden),
             key=lambda c: (-species[c], -birds[cell][c], c),
         )
-        cells.append({"id": cell, "species": len(species), "top": named[:TOP_N]})
-    return {"date": date, "windowDays": window_days, "grid": "S05", "cells": cells}
+        top = named[:TOP_N]
+        shown.update(top)
+        cells.append({"id": cell, "species": len(species), "top": top})
+    # the eBird taxonomy's own common name for each named species (the list's name as fallback)
+    names = {c: ebird_names.get(c) or migrants[c].name for c in sorted(shown)}
+    return {
+        "date": date,
+        "windowDays": window_days,
+        "grid": "S05",
+        "cells": cells,
+        "names": names,
+    }

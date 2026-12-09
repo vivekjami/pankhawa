@@ -15,13 +15,39 @@
 
 	onMount(() => {
 		// offline support: caches the app shell, the latest manifest and recent wind frames
+		let checkSw: (() => void) | null = null;
 		if (!dev && 'serviceWorker' in navigator) {
-			navigator.serviceWorker.register('/sw.js').catch((e) => console.warn('no offline mode', e));
+			// A new deploy installs a new worker, which takes over at once (skipWaiting +
+			// clientsClaim). Reload then, so the page never keeps running the old build. Not on the
+			// very first install: there was no old build.
+			const hadController = !!navigator.serviceWorker.controller;
+			let reloaded = false;
+			navigator.serviceWorker.addEventListener('controllerchange', () => {
+				if (!hadController || reloaded) return;
+				reloaded = true;
+				location.reload();
+			});
+			navigator.serviceWorker
+				.register('/sw.js')
+				.then((reg) => {
+					checkSw = () => void reg.update().catch(() => {});
+					checkSw();
+				})
+				.catch((e) => console.warn('no offline mode', e));
 		}
 		manifestState.load();
-		// re-check now and then so a long-open tab notices stale data
+		// re-check now and then so a long-open tab notices stale data and new deploys
 		const id = setInterval(() => manifestState.load(), 5 * 60 * 1000);
-		return () => clearInterval(id);
+		const swId = setInterval(() => checkSw?.(), 60 * 60 * 1000);
+		const onVisible = () => {
+			if (document.visibilityState === 'visible') checkSw?.();
+		};
+		document.addEventListener('visibilitychange', onVisible);
+		return () => {
+			clearInterval(id);
+			clearInterval(swId);
+			document.removeEventListener('visibilitychange', onVisible);
+		};
 	});
 </script>
 

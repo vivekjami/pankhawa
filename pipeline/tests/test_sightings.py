@@ -136,3 +136,18 @@ def test_flock_size_breaks_ties_between_equally_reported_species() -> None:
     ]
     doc = build_sightings(obs, migrants, "2026-12-09", 7)
     assert doc["cells"][0]["top"] == ["bbb", "aaa"]
+
+
+def test_names_come_from_ebird_and_cover_only_named_species() -> None:
+    migrants = {
+        "aaa": Migrant("aaa", "List name A", False),
+        "bbb": Migrant("bbb", "List name B", False),
+        "hid": Migrant("hid", "Hidden", True),
+    }
+    obs = [
+        {"speciesCode": "aaa", "comName": "eBird Name A", "lat": 19.5, "lng": 73.5},
+        {"speciesCode": "bbb", "lat": 19.5, "lng": 73.5},
+        {"speciesCode": "hid", "comName": "Secret Bird", "lat": 19.5, "lng": 73.5},
+    ]
+    doc = build_sightings(obs, migrants, "2026-12-09", 7)
+    assert doc["names"] == {"aaa": "eBird Name A", "bbb": "List name B"}
