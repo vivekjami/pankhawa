@@ -64,11 +64,11 @@ def test_manifest_without_outlook_is_valid() -> None:
     assert validator("manifest").is_valid(m)
 
 
-def test_sightings_rejects_exact_style_ids_and_long_top() -> None:
+def test_sightings_rejects_exact_style_ids_and_accepts_long_top() -> None:
     v = validator("sightings")
     s = load(SCHEMAS / "examples" / "sightings.json")
     s["cells"][0]["id"] = "19.5,73.5"
     assert not v.is_valid(s)
     s = load(SCHEMAS / "examples" / "sightings.json")
-    s["cells"][0]["top"] = ["a", "b", "c", "d"]
-    assert not v.is_valid(s)
+    s["cells"][0]["top"] = ["a", "b", "c", "d"]  # every named species, not just three
+    assert v.is_valid(s)

@@ -192,8 +192,9 @@
 	$effect(() => {
 		const map = mapRef;
 		const latest = manifestState.manifest?.sightings?.latest;
+		const version = manifestState.manifest?.generatedAt ?? '';
 		if (!map || !latest) return;
-		loadSightings(DATA_BASE, latest)
+		loadSightings(DATA_BASE, latest, version)
 			.then((d) => {
 				sightings = d;
 				showSightings(map, d);

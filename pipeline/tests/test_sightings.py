@@ -54,7 +54,7 @@ def test_sensitive_counted_never_named() -> None:
     assert "sec" not in json.dumps(doc)
 
 
-def test_top_is_three_most_reported() -> None:
+def test_top_lists_every_named_species_most_reported_first() -> None:
     obs = (
         [ob("aaa", 10, 77)] * 1
         + [ob("bbb", 10, 77)] * 3
@@ -63,7 +63,8 @@ def test_top_is_three_most_reported() -> None:
     )
     cell = build_sightings(obs, MIGRANTS, "2026-12-05")["cells"][0]
     assert cell["species"] == 4
-    assert cell["top"] == ["bbb", "ccc", "aaa"]
+    assert cell["top"][:3] == ["bbb", "ccc", "aaa"]
+    assert len(cell["top"]) == 4 - sum(MIGRANTS[c].hidden for c in ("aaa", "bbb", "ccc", "ddd"))
 
 
 def test_no_exact_coordinates_in_output() -> None:

@@ -147,9 +147,9 @@ export interface Sightings {
 		id: string;
 		species: number;
 		/**
-		 * @maxItems 3
+		 * Every migrant species in the cell that may be named, most reports first, then larger flocks. Sensitive and EN/CR species are counted in `species` but never listed.
 		 */
-		top: [] | [string] | [string, string] | [string, string, string];
+		top: string[];
 	}[];
 	/**
 	 * eBird common name (comName, from the eBird taxonomy) for every code named in a cell's top list.
