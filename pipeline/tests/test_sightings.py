@@ -92,7 +92,9 @@ def test_load_migrants(tmp_path: Path) -> None:
 
 def test_shipped_regions_parse() -> None:
     regions = load_regions(Path(__file__).parents[2] / "data" / "reference" / "ebird_regions.txt")
-    assert "IN-MH" in regions and "NP" in regions and all(" " not in r for r in regions)
+    # India by district, neighbours by province (the API keeps one sighting per species per region)
+    assert "IN-MH-AH" in regions and "NP-3" in regions and "BT" in regions
+    assert len(regions) == len(set(regions)) > 700 and all(" " not in r for r in regions)
 
 
 class FakeHttp:
@@ -124,3 +126,13 @@ def test_ebird_throttles_and_skips_failures() -> None:
 def test_ebird_needs_key() -> None:
     with pytest.raises(ValueError):
         EBird(FakeHttp(), "")
+
+
+def test_flock_size_breaks_ties_between_equally_reported_species() -> None:
+    migrants = {c: Migrant(c, c.upper(), False) for c in ("aaa", "bbb")}
+    obs = [
+        {"speciesCode": "aaa", "lat": 19.5, "lng": 73.5, "howMany": 2},
+        {"speciesCode": "bbb", "lat": 19.5, "lng": 73.5, "howMany": 40},
+    ]
+    doc = build_sightings(obs, migrants, "2026-12-09", 7)
+    assert doc["cells"][0]["top"] == ["bbb", "aaa"]

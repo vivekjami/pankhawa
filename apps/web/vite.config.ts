@@ -56,8 +56,17 @@ export default defineConfig({
 						options: { cacheName: 'manifest', networkTimeoutSeconds: 4 }
 					},
 					{
-						// wind frames and sightings never change once published
-						urlPattern: /\/v1\/(wind|sightings)\//,
+						// sightings are replaced when a later run the same day finds more
+						urlPattern: /\/v1\/sightings\//,
+						handler: 'StaleWhileRevalidate',
+						options: {
+							cacheName: 'sightings',
+							expiration: { maxEntries: 8, maxAgeSeconds: 7 * 24 * 3600 }
+						}
+					},
+					{
+						// wind frames never change once published
+						urlPattern: /\/v1\/wind\//,
 						handler: 'CacheFirst',
 						options: {
 							cacheName: 'frames',

@@ -59,6 +59,7 @@ def build_sightings(
     window_days: int = 7,
 ) -> dict[str, Any]:
     seen: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    birds: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for o in observations:
         code = o.get("speciesCode")
         if code not in migrants or not usable(o):
@@ -67,12 +68,16 @@ def build_sightings(
         if cell is None:
             continue
         seen[cell][str(code)] += 1
+        n = o.get("howMany")
+        birds[cell][str(code)] += n if isinstance(n, int) and n > 0 else 1
 
     cells = []
     for cell in sorted(seen):
         species = seen[cell]
+        # most reports first, then the bigger flock, then the code (stable output)
         named = sorted(
-            (c for c in species if not migrants[c].hidden), key=lambda c: (-species[c], c)
+            (c for c in species if not migrants[c].hidden),
+            key=lambda c: (-species[c], -birds[cell][c], c),
         )
         cells.append({"id": cell, "species": len(species), "top": named[:TOP_N]})
     return {"date": date, "windowDays": window_days, "grid": "S05", "cells": cells}
