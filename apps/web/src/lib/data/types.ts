@@ -137,7 +137,7 @@ export interface Night {
 
 // ---- sightings.schema.json ----
 /**
- * ARCHITECTURE §8.6. /v1/sightings/{date}.json. Privacy: `species` counts every migrant species in the cell, but sensitive or EN/CR species must never appear in `top`.
+ * ARCHITECTURE §8.6. /v1/sightings/{date}.json. Privacy: `species` counts every migrant species in the cell, but sensitive or EN/CR species must never appear in `top`. `names` maps each named code to its eBird common name.
  */
 export interface Sightings {
 	date: string;
@@ -151,6 +151,12 @@ export interface Sightings {
 		 */
 		top: [] | [string] | [string, string] | [string, string, string];
 	}[];
+	/**
+	 * eBird common name (comName, from the eBird taxonomy) for every code named in a cell's top list.
+	 */
+	names?: {
+		[k: string]: string;
+	};
 }
 
 // ---- skill.schema.json ----

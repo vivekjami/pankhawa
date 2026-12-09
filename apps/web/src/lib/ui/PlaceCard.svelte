@@ -193,7 +193,7 @@
 			<p><b class="amber">{birds.species}</b> migrant species seen in the last week.</p>
 			{#if birds.top.length}
 				<ul class="chips">
-					{#each birds.top as code (code)}<li>{speciesName(code)}</li>{/each}
+					{#each birds.top as code (code)}<li>{birds.names[code] ?? speciesName(code)}</li>{/each}
 				</ul>
 			{/if}
 		{:else}

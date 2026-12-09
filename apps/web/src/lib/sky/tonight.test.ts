@@ -48,3 +48,17 @@ describe('nearbyMigrants', () => {
 		expect(nearbyMigrants(s, 60, 77)).toBeNull();
 	});
 });
+
+describe('nearbyMigrants names', () => {
+	it("passes on eBird's common names from the sightings file", () => {
+		const s = {
+			date: '2026-12-09',
+			windowDays: 7,
+			grid: 'S05' as const,
+			cells: [{ id: '+19.50+085.50', species: 5, top: ['bkhgul'] as [string] }],
+			names: { bkhgul: 'Black-headed Gull' }
+		};
+		expect(nearbyMigrants(s, 19.6, 85.4)?.names.bkhgul).toBe('Black-headed Gull');
+		expect(nearbyMigrants({ ...s, names: undefined }, 19.6, 85.4)?.names).toEqual({});
+	});
+});
