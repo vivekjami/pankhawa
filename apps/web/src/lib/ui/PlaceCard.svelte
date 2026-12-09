@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Sightings } from '$lib/data/types';
 	import { speciesName } from '$lib/data/species';
-	import { reasonText, type OutlookLayer, RATINGS } from '$lib/outlook/outlook';
+	import { outlookWording, reasonText, type OutlookLayer, RATINGS } from '$lib/outlook/outlook';
 	import { nearbyMigrants, tonight, windSummary } from '$lib/sky/tonight';
 	import { timeState } from '$lib/state/time.svelte';
 	import { manifestState } from '$lib/state/manifest.svelte';
@@ -52,6 +52,7 @@
 
 	type WindRow = { level: string; kmh: number; from: string; to: number; tail: number | null };
 	let wind = $state<WindRow[] | null>(null);
+	const wording = $derived(outlookWording(manifestState.manifest?.outlook?.modelVersion));
 	let nights = $state<{ night: string; rating: string | null; intensity: number }[]>([]);
 	let reasons = $state<{ text: string; up: boolean }[]>([]);
 
@@ -154,7 +155,7 @@
 
 	{#if manifestState.manifest?.outlook}
 		<section>
-			<h3>Migration outlook <span class="beta">beta</span></h3>
+			<h3>{wording.title} <span class="beta">beta</span></h3>
 			{#if nights.length}
 				<div class="nights">
 					{#each nights as n (n.night)}
@@ -179,6 +180,9 @@
 				{/if}
 			{:else}
 				<p class="dim">No outlook for this spot.</p>
+			{/if}
+			{#if nights.length}
+				<p class="dim note">{wording.note}</p>
 			{/if}
 		</section>
 	{/if}
@@ -340,6 +344,10 @@
 	.tag.bad {
 		background: rgba(248, 113, 113, 0.14);
 		color: var(--head);
+	}
+	.note {
+		margin-top: 8px;
+		font-size: 12px;
 	}
 	.beta {
 		margin-left: 0.25rem;

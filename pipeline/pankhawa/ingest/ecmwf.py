@@ -209,3 +209,36 @@ def fetch(
         )
         log.info("%s step %d done", run.run_id, step)
     return paths
+
+
+def fetch_land_sea_mask(run: Run, dest: Path, http: Http, mirrors: Mirrors | None = None) -> Path:
+    """Download the land-sea mask (``lsm``, step 0) of ``run`` once into ``dest``.
+
+    The mask does not change between runs, so the outlook job keeps one copy.
+    """
+    if dest.exists():
+        return dest
+    mirrors = mirrors or DEFAULT_MIRRORS
+    last: Exception | None = None
+    for base in list(mirrors.urls):
+        try:
+            entries = [
+                e
+                for e in parse_index(http.get(run.url(0, "index", base)).decode())
+                if e.get("param") == "lsm" and e.get("levtype") == "sfc"
+            ]
+            if not entries:
+                raise NotFound(f"{run.run_id}: no lsm in the step 0 index")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            tmp = dest.with_suffix(".part")
+            tmp.write_bytes(
+                http_mod.download_ranges(
+                    http, run.url(0, "grib2", base), merge_ranges(entries[:1]), 1
+                )
+            )
+            tmp.replace(dest)
+            return dest
+        except (ConnectionError, NotFound) as e:
+            last = e
+            mirrors.demote(base)
+    raise ConnectionError(f"{run.run_id}: land-sea mask unavailable ({last})")

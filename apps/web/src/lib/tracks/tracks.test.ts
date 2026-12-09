@@ -6,7 +6,7 @@ const track: Track = {
 	info: {
 		study: 's',
 		individual: 'b1',
-		species: 'barhea',
+		species: 'bahgoo',
 		start: '2026-11-01T00:00:00Z',
 		end: '2026-11-01T03:00:00Z',
 		distanceKm: 0,

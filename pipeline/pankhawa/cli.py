@@ -10,6 +10,7 @@ from typing import Any, cast
 import typer
 
 from pankhawa import __version__
+from pankhawa import outlook_job as outlook_mod
 from pankhawa import wind_job as wind_mod
 from pankhawa.config import Settings, get_settings
 from pankhawa.ingest.http import Http, UrllibHttp
@@ -71,6 +72,21 @@ def wind(dry_run: bool = DryRun) -> None:
     run_job(
         "wind",
         wind_mod.wind_job(make_http()),
+        settings,
+        state,
+        publisher_for(settings, state, dry_run),
+        dry_run=dry_run,
+    )
+
+
+@app.command()
+def outlook(dry_run: bool = DryRun) -> None:
+    """Score the next three nights for migration from the newest 00/12 UTC ECMWF run."""
+    settings = get_settings()
+    state = open_state(settings)
+    run_job(
+        "outlook",
+        outlook_mod.outlook_job(make_http(), settings.reference_dir / "outlook_mask.png"),
         settings,
         state,
         publisher_for(settings, state, dry_run),

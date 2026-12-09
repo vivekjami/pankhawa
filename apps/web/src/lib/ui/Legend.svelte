@@ -5,7 +5,7 @@
 	import { timeState } from '$lib/state/time.svelte';
 	import { cssGradient, SPEED_STOPS, TAIL_STOPS, TAIL_STOPS_CB } from '$lib/wind/heat';
 	import { defaultHeading } from '$lib/wind/tailwind';
-	import { nightFor, OUTLOOK_STOPS } from '$lib/outlook/outlook';
+	import { nightFor, OUTLOOK_STOPS, outlookWording } from '$lib/outlook/outlook';
 	import type { Track } from '$lib/tracks/tracks';
 
 	let { tracks = [], onselect }: { tracks?: Track[]; onselect?: (t: Track) => void } = $props();
@@ -23,6 +23,7 @@
 	const night = $derived(
 		timeState.ms ? nightFor(timeState.ms, manifestState.manifest?.outlook?.nights ?? []) : null
 	);
+	const wording = $derived(outlookWording(manifestState.manifest?.outlook?.modelVersion));
 	const nightLabel = $derived(
 		night
 			? new Intl.DateTimeFormat('en-GB', {
@@ -64,18 +65,18 @@
 			{#if layerState.has('outlook') && manifestState.manifest?.outlook}
 				<div class="item">
 					<span class="name">
-						Migration outlook <span class="beta">beta</span>
+						{wording.title} <span class="beta">beta</span>
 					</span>
 					<span class="bar" style:background={outlook}></span>
 					<span class="scale"><span>Normal</span><span>Good</span><span>Big</span></span>
 					{#if nightLabel}<span class="dim small">Night of {nightLabel}</span>{/if}
 				</div>
 			{/if}
-			{#if layerState.has('birds')}
+			{#if layerState.has('birds') && manifestState.manifest?.sightings}
 				<div class="item row">
 					<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
 					<span>
-						<span class="name">Sighting hotspots</span>
+						<span class="name">Sighting hotspots <span class="beta">beta</span></span>
 						<span class="dim small">Bigger = more migrant species, last 7 days</span>
 					</span>
 				</div>

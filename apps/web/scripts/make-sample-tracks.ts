@@ -37,7 +37,7 @@ const journeys: { individual: string; species: string; stops: Stop[] }[] = [
 	{
 		// Bar-headed Goose: Mongolia, over the Tibetan plateau and the Himalaya, to Bharatpur
 		individual: 'sample-goose-1',
-		species: 'barhea',
+		species: 'bahgoo',
 		stops: [
 			[100.5, 47.0, '2026-10-20T00:00:00Z'],
 			[97.5, 40.5, '2026-10-28T00:00:00Z'],
@@ -51,7 +51,7 @@ const journeys: { individual: string; species: string; stops: Stop[] }[] = [
 	{
 		// Demoiselle Crane: Kazakhstan, through Afghanistan and Pakistan, to Khichan in Rajasthan
 		individual: 'sample-crane-1',
-		species: 'demcra',
+		species: 'demcra1',
 		stops: [
 			[68.0, 47.0, '2026-09-25T00:00:00Z'],
 			[66.2, 40.2, '2026-10-05T00:00:00Z'],

@@ -5,6 +5,9 @@
 	import { timeState } from '$lib/state/time.svelte';
 	import { defaultHeading } from '$lib/wind/tailwind';
 	import type { Layer } from '$lib/state/urlState';
+	import { outlookWording } from '$lib/outlook/outlook';
+
+	let { hasTracks = false }: { hasTracks?: boolean } = $props();
 
 	let open = $state(true);
 
@@ -25,6 +28,14 @@
 		)
 	);
 	const hasOutlook = $derived(!!manifestState.manifest?.outlook);
+	const wording = $derived(outlookWording(manifestState.manifest?.outlook?.modelVersion));
+	/** A layer row shows only when there is data behind it. */
+	function hasData(id: Layer): boolean {
+		if (id === 'outlook') return hasOutlook;
+		if (id === 'birds') return !!manifestState.manifest?.sightings;
+		if (id === 'tracks') return hasTracks;
+		return true;
+	}
 	const month = $derived(timeState.ms ? new Date(timeState.ms).getUTCMonth() + 1 : 0);
 	const canTail = $derived(month > 0 && defaultHeading(month) !== null);
 
@@ -48,7 +59,7 @@
 		<div class="body">
 			<div class="rows" role="group" aria-label="Show on map">
 				{#each items as it (it.id)}
-					{#if it.id !== 'outlook' || hasOutlook}
+					{#if hasData(it.id)}
 						<button
 							class="row {it.id}"
 							class:on={layerState.has(it.id)}
@@ -57,11 +68,13 @@
 						>
 							<span class="dot" aria-hidden="true"></span>
 							<span class="txt">
-								<span class="label">{it.label}</span>
+								<span class="label">{it.id === 'outlook' ? wording.title : it.label}</span>
 								<span class="sub">
 									{it.id === 'tracks' && manifestState.isSample
 										? 'Sample journeys (synthetic)'
-										: it.sub}
+										: it.id === 'outlook'
+											? wording.sub
+											: it.sub}
 								</span>
 							</span>
 							<span class="switch" aria-hidden="true"><span></span></span>
